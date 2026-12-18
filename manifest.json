@@ -1,10 +1,10 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "11.0.6",
+  "version": "11.0.7",
   "type": "prompt-architecture-documentation-and-behavioral-test-runner",
   "language": "pt-BR",
-  "status": "resource-aware-validation-strategy-documented-behavioral-agent-validation-pending",
+  "status": "incremental-checkpoint-runner-unit-tested-behavioral-agent-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
   "directories": [
     "prompts",
