@@ -24,6 +24,8 @@ required = [
     "scripts/run_behavioral_tests.py",
     "tests/test_run_behavioral_tests.py",
     "docs/BEHAVIORAL_RUNNER.md",
+    "docs/INCREMENTAL_BEHAVIORAL_EXECUTION.md",
+    "docs/RESOURCE_AWARE_VALIDATION.md",
     "manifest.json",
 ]
 for name in required:
