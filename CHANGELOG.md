@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.0.5] - 2026-12-18
+- Added an OpenAI-compatible behavioral test runner with isolated conversations and raw response evidence capture.
+- Kept expected criteria out of model inputs and scoring outside the runner.
+- Added runner unit tests and execution documentation for Ollama and compatible endpoints.
+- Evidence and result files are generated locally; no credentials or test outputs are committed automatically.
+- Real-model behavioral execution and independent scoring remain pending.
+
 ## [11.0.4] - 2026-12-18
 - Added unit tests for the behavioral-results evaluator.
 - Fixed duplicate detection for incomplete records and restricted runs to the exact planned schedule.
