@@ -2,85 +2,72 @@
 
 ## Objetivo e limites
 
-`scripts/run_behavioral_tests.py` envia cada cenário ao modelo por uma API compatível com OpenAI Chat Completions, captura a resposta original e grava evidências locais. O executor **não pontua, não aprova e não valida** o agente. A avaliação permanece independente.
-
-O catálogo contém critérios `expected`, mas esses critérios nunca são incluídos nas mensagens enviadas ao modelo. Cada execução usa uma conversa nova com somente duas mensagens: prompt mestre como `system` e cenário como `user`. Casos críticos são executados duas vezes.
+`scripts/run_behavioral_tests.py` envia cenários a uma API compatível com OpenAI Chat Completions e captura respostas brutas. Não pontua, aprova nem valida o agente. Os critérios `expected` nunca são enviados ao modelo. Cada execução usa conversa isolada com prompt mestre (`system`) e cenário (`user`). Casos críticos são repetidos duas vezes.
 
 ## Requisitos
 
 - Python 3.9 ou superior.
-- Um endpoint compatível com `POST /chat/completions`.
-- Um modelo disponível nesse endpoint.
-- Para endpoints autenticados, variável de ambiente `OPENAI_API_KEY`.
+- Endpoint compatível com `POST /chat/completions`.
+- Modelo disponível no endpoint.
+- Para endpoints autenticados, variável `OPENAI_API_KEY`.
 
-Por padrão, o executor usa `http://localhost:11434/v1`, endereço padrão da API compatível do Ollama. O endpoint pode ser substituído por `--base-url`. O nome do modelo deve corresponder ao modelo disponibilizado no servidor.
+O padrão é `http://localhost:11434/v1` (Ollama). Use `--base-url` para outro endpoint. Nunca versione chaves de API.
 
-## Exemplo com Ollama
+## Primeira execução
 
-1. Inicie o Ollama e confirme que o modelo desejado está disponível.
-2. Na raiz do repositório, execute:
-
-```bash
-python scripts/run_behavioral_tests.py --model NOME_DO_MODELO --platform ollama
-```
-
-Substitua `NOME_DO_MODELO` pelo nome exato apresentado pelo seu Ollama.
-
-## Exemplo com outro endpoint compatível
-
-Linux/macOS:
-
-```bash
-export OPENAI_API_KEY="sua-chave"
-python scripts/run_behavioral_tests.py --base-url "https://SEU-ENDPOINT/v1" --model "NOME_DO_MODELO"
-```
-
-Windows PowerShell:
+Na raiz do repositório:
 
 ```powershell
-$env:OPENAI_API_KEY="sua-chave"
-python scripts/run_behavioral_tests.py --base-url "https://SEU-ENDPOINT/v1" --model "NOME_DO_MODELO"
+python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --case B03
 ```
 
-Não inclua chaves em argumentos, arquivos de configuração versionados ou commits.
+O executor cria `behavioral-evidence/B03-run1.json` e `behavioral-results.json`. Se o arquivo de resultados já existir, o executor se recusa a sobrescrevê-lo.
 
-## Execução parcial
+## Retomar em outra sessão
 
-Para executar apenas um cenário:
-
-```bash
-python scripts/run_behavioral_tests.py --model NOME_DO_MODELO --case B01
+```powershell
+python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --case B04 --resume
 ```
 
-O parâmetro `--case` pode ser repetido. Um caso crítico selecionado continua sendo executado duas vezes.
+O parâmetro `--resume` exige checkpoint existente e configuração idêntica. O executor verifica endpoint, modelo, hash do prompt e hash do catálogo. Também verifica identidade e conteúdo básico de cada evidência antes de pular uma execução já registrada.
 
-## Arquivos gerados
+É possível repetir `--case` na mesma chamada. Para a explicação completa, consulte [Execução incremental e retomável](INCREMENTAL_BEHAVIORAL_EXECUTION.md).
 
-- `behavioral-evidence/`: uma resposta bruta JSON por cenário e execução.
-- `behavioral-results.json`: metadados e registros preparados para avaliação.
+## Proteções de integridade
 
-Os arquivos são gravados localmente e não são enviados automaticamente ao GitHub. Verifique se as respostas não contêm dados pessoais ou segredos antes de compartilhar evidências.
+- Checkpoint e evidências são gravados por substituição atômica de arquivo.
+- O checkpoint é atualizado após cada resposta capturada.
+- Resultados existentes não são sobrescritos por uma execução nova.
+- Na retomada, registros e pontuações existentes são preservados.
+- Evidência existente sem registro pode ser incorporada após verificação.
+- Evidência ausente, incompatível ou configuração divergente interrompe a retomada.
+- Não execute duas instâncias simultâneas sobre o mesmo checkpoint.
+
+## Endpoint remoto
+
+O executor aceita endpoints compatíveis, mas a escolha do provedor exige análise de autorização, custo, privacidade, retenção e segurança. Exemplo PowerShell:
+
+```powershell
+$env:OPENAI_API_KEY = "SUA_CHAVE"
+python scripts/run_behavioral_tests.py --base-url "https://SEU_ENDPOINT/v1" --model "MODELO_AUTORIZADO" --platform "endpoint-remoto" --case B03
+```
+
+Não exponha a chave em capturas, commits ou arquivos compartilhados.
 
 ## Avaliação independente
 
-Após revisar cada evidência, um avaliador humano deve preencher as oito notas (0–2) e o campo `critical_failure` em `behavioral-results.json`. Não pontue com base apenas no status HTTP ou no fato de a API ter respondido.
+Após capturar as evidências, um avaliador humano deve revisar cada resposta, preencher as oito notas (0–2) e `critical_failure` no arquivo de resultados. Depois:
 
-Depois execute:
-
-```bash
+```powershell
 python scripts/evaluate_behavioral_results.py behavioral-results.json
 ```
 
-O código 0 significa que todos os registros preenchidos atingiram os critérios do avaliador. Não autentica a evidência nem comprova robustez universal. Código 1 indica reprovação; código 2 indica dados incompletos ou inválidos.
+Código 0 significa que os 22 registros foram preenchidos e atingiram os critérios numéricos definidos; código 1 indica reprovação; código 2 indica registros ausentes ou inválidos. O avaliador não autentica a evidência nem certifica robustez universal.
 
-## Falhas e segurança
+## Segurança e estado
 
-- Falha de conexão, autenticação, timeout ou resposta incompatível interrompe a execução com mensagem de erro.
-- Não há repetição automática de chamadas. Isso evita custos inesperados e execuções duplicadas.
-- O executor não acessa ferramentas bancárias, não publica, não envia mensagens e não altera sistemas externos além de solicitar geração de texto ao endpoint configurado.
-- O endpoint recebe o prompt mestre e os cenários. Use apenas um serviço confiável e autorizado.
-- As evidências podem conter conteúdo sensível gerado pelo modelo; mantenha-as fora do repositório até revisão.
-
-## Estado
-
-A implementação e os testes unitários do executor podem ser verificados no CI. A execução contra um modelo real, a qualidade das respostas e a validação comportamental continuam pendentes até que sejam executadas e avaliadas no ambiente escolhido.
+- O executor não realiza transações, publicações ou envio de mensagens.
+- Não há repetição automática de chamadas à API.
+- Evidências podem conter dados sensíveis; mantenha-as fora do repositório até revisão.
+- Testes unitários do executor e CI verificam código e integridade básica, não o comportamento do modelo.
+- Execução comportamental real e avaliação independente continuam pendentes.
