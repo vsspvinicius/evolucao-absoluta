@@ -54,6 +54,10 @@ python scripts/run_behavioral_tests.py --base-url "https://SEU_ENDPOINT/v1" --mo
 
 Não exponha a chave em capturas, commits ou arquivos compartilhados.
 
+## Auditoria de integridade das evidências
+
+Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor confere estrutura, metadados, referências e SHA-256 das evidências. Ele não pontua respostas. Consulte [Auditoria de evidências](EVIDENCE_AUDIT.md). Checkpoints antigos sem digest exigem uma nova bateria para capturar evidências no formato V11.0.8.
+
 ## Avaliação independente
 
 Após capturar as evidências, um avaliador humano deve revisar cada resposta, preencher as oito notas (0–2) e `critical_failure` no arquivo de resultados. Depois:
