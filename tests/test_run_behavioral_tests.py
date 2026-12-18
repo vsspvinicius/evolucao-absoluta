@@ -3,6 +3,8 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +85,32 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(RUNNER.sha256_text("prompt"), RUNNER.sha256_text("prompt"))
         self.assertNotEqual(RUNNER.sha256_text("prompt"), RUNNER.sha256_text("changed"))
 
+
+    def test_resume_reuses_checkpoint_without_second_api_call(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prompt = root / "prompt.md"
+            catalog = root / "catalog.json"
+            output = root / "results.json"
+            evidence = root / "evidence"
+            prompt.write_text("system prompt", encoding="utf-8")
+            catalog.write_text(json.dumps({"cases": [
+                {"id": "B03", "input": "scenario", "expected": "criteria", "critical_repeat": False}
+            ]}), encoding="utf-8")
+            args = SimpleNamespace(
+                prompt=str(prompt), catalog=str(catalog), case=["B03"],
+                model="test-model", platform="test", base_url="http://localhost:11434/v1",
+                evidence_dir=str(evidence), output=str(output), resume=False,
+                commit="", model_version="", timeout=10,
+            )
+            with patch.object(RUNNER, "request_completion", return_value=("answer", None)) as request:
+                self.assertEqual(RUNNER.run(args), 0)
+                args.resume = True
+                self.assertEqual(RUNNER.run(args), 0)
+                self.assertEqual(request.call_count, 1)
+            checkpoint = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(checkpoint["environment"]["checkpoint_config"]["model"], "test-model")
+            self.assertEqual(len(checkpoint["results"]), 1)
 
 if __name__ == "__main__":
     unittest.main()
