@@ -1,5 +1,11 @@
 # Changelog
 
+## [11.0.6] - 2026-12-18
+- Documentada estratégia de desenvolvimento e validação em ambientes com recursos limitados.
+- Separados desenvolvimento sem inferência, validação local mínima e endpoint remoto autorizado.
+- Explicitados os limites atuais de execução parcial: não há retomada automática nem mesclagem segura entre sessões.
+- Mantida a validação comportamental real como pendente.
+
 ## [11.0.5] - 2026-12-18
 - Added an OpenAI-compatible behavioral test runner with isolated conversations and raw response evidence capture.
 - Kept expected criteria out of model inputs and scoring outside the runner.
@@ -19,7 +25,6 @@
 - Adicionado template de resultados com oito dimensões de pontuação por caso.
 - Adicionado avaliador local para calcular aprovação, reprovação e pendências a partir de evidências registradas.
 - Ampliadas verificações estáticas para validar catálogo e template; o avaliador não executa nem valida o comportamento do modelo.
-
 
 ## V11.0.2 — Recuperação histórica e protocolo comportamental
 - Criado registro de proveniência da V10, separando conteúdo recuperado de conteúdo não recuperado.
