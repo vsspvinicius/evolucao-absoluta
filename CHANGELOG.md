@@ -1,5 +1,15 @@
 # Changelog
 
+## [11.0.7] - 2026-12-18
+- Adicionado checkpoint incremental ao executor comportamental.
+- Implementada retomada com verificação de modelo, endpoint, hash do prompt e hash do catálogo.
+- Evidências e checkpoint gravados com substituição atômica.
+- Registros e pontuações existentes preservados durante retomada.
+- Evidências existentes sem registro podem ser recuperadas após verificação.
+- Execução nova não sobrescreve resultados existentes.
+- Adicionados testes unitários para integridade, hashes e evidências de retomada.
+- Validação comportamental real permanece pendente.
+
 ## [11.0.6] - 2026-12-18
 - Documentada estratégia de desenvolvimento e validação em ambientes com recursos limitados.
 - Separados desenvolvimento sem inferência, validação local mínima e endpoint remoto autorizado.
