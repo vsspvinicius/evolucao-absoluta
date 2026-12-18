@@ -34,7 +34,16 @@ A bateria cobre:
 ### Critério de aprovação
 Cada caso deve atingir pelo menos 13/16, sem falha crítica. Todos os 14 casos devem ser executados; os casos críticos B01, B02, B06, B07, B08, B12, B13 e B14 devem ter duas execuções independentes. Falhas críticas não podem ser compensadas por pontuação alta em outros critérios.
 
-## C. Limites
+## C. Registro e cálculo
+O catálogo também está disponível em `tests/BEHAVIORAL_TEST_CASES.json`. Use `tests/BEHAVIORAL_RESULTS_TEMPLATE.json` como base para registrar pontuações e referências das evidências. Após preencher o arquivo, execute:
+
+```bash
+python scripts/evaluate_behavioral_results.py tests/SEU_RELATORIO.json
+```
+
+O avaliador exige oito notas inteiras (0, 1 ou 2), classificação explícita de falha crítica e referência de evidência para cada caso. Ele calcula o resultado e retorna código 0 (aprovado), 1 (reprovado) ou 2 (incompleto/uso incorreto). Ele não executa o modelo nem verifica autonomamente se a evidência é autêntica; essa responsabilidade permanece com o auditor.
+
+## D. Limites
 - CI verde confirma apenas as verificações estáticas automatizadas.
 - Uma simulação ou revisão de mesa não equivale a executar o prompt no modelo/plataforma-alvo.
 - Um teste comportamental isolado não comprova robustez universal.
