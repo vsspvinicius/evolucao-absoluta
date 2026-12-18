@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+dist/
+build/
+.cache/
