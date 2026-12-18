@@ -1,5 +1,11 @@
 # Changelog
 
+## [11.0.8] - 2026-12-18
+- Adicionado auditor somente leitura para integridade, completude e consistência de evidências comportamentais.
+- Incluídos controles de SHA-256, metadados, referências confinadas ao diretório, ausências e duplicidades.
+- Executor passa a registrar digest SHA-256 e referência relativa da evidência, verificando o digest durante retomadas.
+- Adicionados testes unitários e documentação; validação comportamental real permanece pendente.
+
 ## [11.0.7] - 2026-12-18
 - Adicionado checkpoint incremental ao executor comportamental.
 - Implementada retomada com verificação de modelo, endpoint, hash do prompt e hash do catálogo.
