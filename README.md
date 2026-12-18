@@ -22,7 +22,7 @@ Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho
 - `prompts/`: prompts mestres e versões.
 - `docs/`: arquitetura, governança, instalação, auditoria e histórico.
 - `tests/`: plano, casos comportamentais e registros de execução.
-- `scripts/`: verificações estáticas reproduzíveis.
+- `scripts/`: verificações estáticas e executor de testes comportamentais.
 - `.github/workflows/`: automação de verificações no GitHub Actions.
 - `manifest.json`: metadados da versão.
 
@@ -40,6 +40,9 @@ Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md)
 - Copie `tests/BEHAVIORAL_RESULTS_TEMPLATE.json`, preencha ambiente, commit, notas, oito pontuações (0–2), falha crítica e referência de evidência.
 - Execute `python scripts/evaluate_behavioral_results.py caminho/para/resultados.json` para calcular o resultado. Código 0 = bateria completa aprovada; 1 = reprovação; 2 = dados incompletos ou uso incorreto.
 - O avaliador verifica os registros inseridos; não chama um modelo, não gera respostas e não autentica a veracidade das evidências. As respostas devem ser coletadas no modelo/plataforma que está sendo testado.
+
+## Executor comportamental
+Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md). O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Ele não avalia nem valida o agente.
 
 ## Verificação do repositório
 Com Python 3 instalado, execute:
