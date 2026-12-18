@@ -42,9 +42,9 @@ Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md)
 - O avaliador verifica os registros inseridos; não chama um modelo, não gera respostas e não autentica a veracidade das evidências. As respostas devem ser coletadas no modelo/plataforma que está sendo testado.
 
 ## Executor comportamental
-Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md). O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Ele não avalia nem valida o agente.
+Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incremental e retomável](docs/INCREMENTAL_BEHAVIORAL_EXECUTION.md) e [validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md). O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Ele não avalia nem valida o agente.
 
-É possível selecionar um cenário por chamada com `--case B01`. O executor atual ainda não oferece retomada automática nem mesclagem segura de resultados de sessões diferentes. Consulte a estratégia de validação com recursos limitados antes de planejar execuções parciais.
+É possível selecionar um cenário por chamada com `--case B01`. A partir da V11.0.7, o executor oferece checkpoint local e retomada com verificação de configuração e evidências. Não há sincronização entre computadores nem suporte a duas instâncias simultâneas no mesmo checkpoint.
 
 ## Verificação do repositório
 Com Python 3 instalado, execute:
