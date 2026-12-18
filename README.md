@@ -5,11 +5,9 @@
 O EVOLUÇÃO ABSOLUTA é um sistema de instruções e métodos para analisar, desenvolver e aprimorar projetos, negócios, processos, agentes de IA, produtos, serviços, estratégias e decisões.
 
 ## Princípio central
-
 Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho; e (3) a arquitetura que coordena a evolução. O objetivo é produzir melhorias reais, mensuráveis e sustentáveis — não apenas aumentar a complexidade ou afirmar que evoluiu.
 
 ## Capacidades especificadas
-
 - Diagnóstico e análise profunda proporcional à tarefa.
 - Proatividade e autonomia responsável.
 - Pensamento sistêmico e análise de efeitos indiretos.
@@ -21,40 +19,33 @@ Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho
 - Adaptação a diferentes plataformas, sujeita a testes em cada ambiente.
 
 ## Estrutura
-
 - `prompts/`: prompts mestres e versões.
 - `docs/`: arquitetura, governança, instalação, auditoria e histórico.
-- `tests/`: plano de testes e critérios de aceitação.
+- `tests/`: plano, casos comportamentais e registros de execução.
 - `scripts/`: verificações estáticas reproduzíveis.
 - `.github/workflows/`: automação de verificações no GitHub Actions.
 - `manifest.json`: metadados da versão.
 
 ## Como utilizar
-
 1. Abra `prompts/EVOLUCAO_ABSOLUTA_V11.md`.
 2. Copie o conteúdo para as instruções do modelo ou agente.
 3. Informe objetivo, contexto, restrições e critérios de sucesso.
 4. Disponibilize ferramentas e permissões somente quando necessárias.
 5. Exija evidências para qualquer alegação de execução ou validação.
 
-Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md) e [Plano de testes](tests/TEST_PLAN.md).
+Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Recuperação da V10](docs/V10_RECOVERY_RECORD.md) e [Plano de testes](tests/TEST_PLAN.md).
 
 ## Verificação do repositório
-
 Com Python 3 instalado, execute:
-
 ```bash
 python scripts/validate_repo.py
 ```
-
-O GitHub Actions também executa as verificações estáticas em pushes para `main` e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
+O GitHub Actions também executa verificações estáticas em pushes para `main` e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
 
 ## Estado de maturidade
+Este repositório contém arquitetura, prompts e documentação, além de verificações estáticas e uma bateria de testes comportamentais projetada. A bateria comportamental ainda precisa ser executada e registrada no ambiente-alvo. O repositório não representa, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção.
 
-Este repositório contém arquitetura, prompts e documentação, além de uma verificação estática básica. Não representa, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção. Essas capacidades dependem de implementação, ferramentas, permissões e testes no ambiente de destino.
-
-## Princípios de integridade
-
+## Integridade
 - Não afirmar que uma ação foi executada sem confirmação observável.
 - Distinguir proposta, análise, teste, validação e monitoramento.
 - Não contornar permissões, políticas, segurança ou privacidade.
@@ -62,9 +53,7 @@ Este repositório contém arquitetura, prompts e documentação, além de uma ve
 - Não adicionar módulos sem benefício justificável.
 
 ## Versionamento
-
 Consulte [CHANGELOG](CHANGELOG.md) e [Histórico de versões](docs/VERSION_HISTORY.md).
 
 ## Licença
-
 Nenhuma licença de uso foi atribuída ainda. Até que uma licença seja escolhida, não presuma concessão de direitos além dos aplicáveis por lei.
