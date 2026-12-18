@@ -6,13 +6,7 @@ O EVOLUÇÃO ABSOLUTA é um sistema de instruções e métodos para analisar, de
 
 ## Princípio central
 
-Toda evolução deve considerar três níveis:
-
-1. **Objeto:** melhorar o projeto, sistema ou resultado.
-2. **Método:** melhorar a forma como o trabalho é realizado.
-3. **Arquitetura:** melhorar a estrutura que coordena a evolução.
-
-O sistema deve produzir melhorias reais, mensuráveis e sustentáveis — não apenas aumentar a complexidade ou afirmar que evoluiu.
+Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho; e (3) a arquitetura que coordena a evolução. O objetivo é produzir melhorias reais, mensuráveis e sustentáveis — não apenas aumentar a complexidade ou afirmar que evoluiu.
 
 ## Capacidades especificadas
 
@@ -23,29 +17,41 @@ O sistema deve produzir melhorias reais, mensuráveis e sustentáveis — não a
 - Gestão de contexto, conhecimento e decisões.
 - Experimentação, métricas e validação baseada em evidências.
 - Autoverificação, autocorreção controlada e testes adversariais.
-- Proteção contra regressões, redundância e complexidade desnecessária.
-- Adaptação a diferentes plataformas e ambientes.
+- Proteção contra regressões e complexidade desnecessária.
+- Adaptação a diferentes plataformas, sujeita a testes em cada ambiente.
 
 ## Estrutura
 
 - `prompts/`: prompts mestres e versões.
-- `docs/`: arquitetura, governança, instalação e histórico.
+- `docs/`: arquitetura, governança, instalação, auditoria e histórico.
 - `tests/`: plano de testes e critérios de aceitação.
+- `scripts/`: verificações estáticas reproduzíveis.
+- `.github/workflows/`: automação de verificações no GitHub Actions.
 - `manifest.json`: metadados da versão.
 
 ## Como utilizar
 
-1. Escolha o prompt mestre em `prompts/`.
+1. Abra `prompts/EVOLUCAO_ABSOLUTA_V11.md`.
 2. Copie o conteúdo para as instruções do modelo ou agente.
-3. Informe o objetivo, contexto, restrições e resultado esperado.
+3. Informe objetivo, contexto, restrições e critérios de sucesso.
 4. Disponibilize ferramentas e permissões somente quando necessárias.
 5. Exija evidências para qualquer alegação de execução ou validação.
 
-Consulte [Instalação](docs/INSTALLATION.md) e [Governança](docs/GOVERNANCE.md).
+Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md) e [Plano de testes](tests/TEST_PLAN.md).
+
+## Verificação do repositório
+
+Com Python 3 instalado, execute:
+
+```bash
+python scripts/validate_repo.py
+```
+
+O GitHub Actions também executa as verificações estáticas em pushes para `main` e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
 
 ## Estado de maturidade
 
-Este repositório contém **arquitetura, prompts e documentação**. Não representa, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção. Essas capacidades dependem de implementação, ferramentas, permissões e testes no ambiente de destino.
+Este repositório contém arquitetura, prompts e documentação, além de uma verificação estática básica. Não representa, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção. Essas capacidades dependem de implementação, ferramentas, permissões e testes no ambiente de destino.
 
 ## Princípios de integridade
 
@@ -54,7 +60,6 @@ Este repositório contém **arquitetura, prompts e documentação**. Não repres
 - Não contornar permissões, políticas, segurança ou privacidade.
 - Preservar capacidades existentes ao evoluir.
 - Não adicionar módulos sem benefício justificável.
-- Registrar limitações, hipóteses, decisões e evidências.
 
 ## Versionamento
 
