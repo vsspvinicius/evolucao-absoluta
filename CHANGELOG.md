@@ -1,5 +1,12 @@
 # Changelog
 
+## V11.0.2 — Recuperação histórica e protocolo comportamental
+- Criado registro de proveniência da V10, separando conteúdo recuperado de conteúdo não recuperado.
+- Adicionada reconstrução técnica não literal da V10 em arquivo próprio, sem apresentá-la como original integral.
+- Criado catálogo de 14 testes comportamentais com entradas e resultados esperados.
+- Criado modelo de registro de execução e critérios objetivos de aprovação.
+- Ampliado plano de testes para separar CI estático de validação comportamental.
+
 ## V11.0.1 — Correções documentais e verificação estática
 - Corrigidas instruções de validação do repositório.
 - Adicionado script Python para verificar estrutura, manifesto, seções-chave e referências.
