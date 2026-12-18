@@ -1,11 +1,17 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "11.0.2",
+  "version": "11.0.3",
   "type": "prompt-architecture-documentation-and-static-checks",
   "language": "pt-BR",
-  "status": "specified-static-checks-added-behavioral-test-suite-pending-execution",
+  "status": "static-checks-passing-behavioral-suite-structured-execution-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-  "directories": ["prompts", "docs", "tests", "scripts", ".github/workflows"],
+  "directories": [
+    "prompts",
+    "docs",
+    "tests",
+    "scripts",
+    ".github/workflows"
+  ],
   "license": "UNLICENSED_PENDING_DECISION"
 }
