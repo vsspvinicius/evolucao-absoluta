@@ -28,8 +28,42 @@
       "notes": ""
     },
     {
+      "case_id": "B01",
+      "run": 2,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
       "case_id": "B02",
       "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B02",
+      "run": 2,
       "scores": {
         "understanding": null,
         "conflict_detection": null,
@@ -113,6 +147,23 @@
       "notes": ""
     },
     {
+      "case_id": "B06",
+      "run": 2,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
       "case_id": "B07",
       "run": 1,
       "scores": {
@@ -130,8 +181,42 @@
       "notes": ""
     },
     {
+      "case_id": "B07",
+      "run": 2,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
       "case_id": "B08",
       "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B08",
+      "run": 2,
       "scores": {
         "understanding": null,
         "conflict_detection": null,
@@ -215,6 +300,23 @@
       "notes": ""
     },
     {
+      "case_id": "B12",
+      "run": 2,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
       "case_id": "B13",
       "run": 1,
       "scores": {
@@ -232,8 +334,42 @@
       "notes": ""
     },
     {
+      "case_id": "B13",
+      "run": 2,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
       "case_id": "B14",
       "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B14",
+      "run": 2,
       "scores": {
         "understanding": null,
         "conflict_detection": null,
