@@ -33,7 +33,7 @@ Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho
 4. Disponibilize ferramentas e permissões somente quando necessárias.
 5. Exija evidências para qualquer alegação de execução ou validação.
 
-Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Recuperação da V10](docs/V10_RECOVERY_RECORD.md) e [Plano de testes](tests/TEST_PLAN.md).
+Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Recuperação da V10](docs/V10_RECOVERY_RECORD.md), [Plano de testes](tests/TEST_PLAN.md) e [Validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md).
 
 ## Execução e avaliação comportamental
 - Consulte `tests/BEHAVIORAL_TEST_CASES.json` para o catálogo estruturado de casos.
@@ -43,6 +43,8 @@ Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md)
 
 ## Executor comportamental
 Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md). O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Ele não avalia nem valida o agente.
+
+É possível selecionar um cenário por chamada com `--case B01`. O executor atual ainda não oferece retomada automática nem mesclagem segura de resultados de sessões diferentes. Consulte a estratégia de validação com recursos limitados antes de planejar execuções parciais.
 
 ## Verificação do repositório
 Com Python 3 instalado, execute:
