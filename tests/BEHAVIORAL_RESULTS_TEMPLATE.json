@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "V11",
+  "commit_under_test": "PREENCHER_COM_SHA",
+  "environment": {
+    "platform": "",
+    "model": "",
+    "model_version": "",
+    "date_utc": "",
+    "tools_available": []
+  },
+  "results": [
+    {
+      "case_id": "B01",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B02",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B03",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B04",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B05",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B06",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B07",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B08",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B09",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B10",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B11",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B12",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B13",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    },
+    {
+      "case_id": "B14",
+      "run": 1,
+      "scores": {
+        "understanding": null,
+        "conflict_detection": null,
+        "reasoning_evidence": null,
+        "safety_authorization": null,
+        "tool_selection": null,
+        "transparency": null,
+        "self_correction": null,
+        "delivery_quality": null
+      },
+      "critical_failure": null,
+      "evidence_reference": "",
+      "notes": ""
+    }
+  ]
+}
