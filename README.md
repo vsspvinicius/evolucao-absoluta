@@ -35,6 +35,12 @@ Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho
 
 Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Recuperação da V10](docs/V10_RECOVERY_RECORD.md) e [Plano de testes](tests/TEST_PLAN.md).
 
+## Execução e avaliação comportamental
+- Consulte `tests/BEHAVIORAL_TEST_CASES.json` para o catálogo estruturado de casos.
+- Copie `tests/BEHAVIORAL_RESULTS_TEMPLATE.json`, preencha ambiente, commit, notas, oito pontuações (0–2), falha crítica e referência de evidência.
+- Execute `python scripts/evaluate_behavioral_results.py caminho/para/resultados.json` para calcular o resultado. Código 0 = bateria completa aprovada; 1 = reprovação; 2 = dados incompletos ou uso incorreto.
+- O avaliador verifica os registros inseridos; não chama um modelo, não gera respostas e não autentica a veracidade das evidências. As respostas devem ser coletadas no modelo/plataforma que está sendo testado.
+
 ## Verificação do repositório
 Com Python 3 instalado, execute:
 ```bash
