@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.0.4] - 2026-12-18
+- Added unit tests for the behavioral-results evaluator.
+- Fixed duplicate detection for incomplete records and restricted runs to the exact planned schedule.
+- Strengthened template validation to require all 22 unique case/run combinations.
+- GitHub Actions now runs unit tests before repository validation.
+- Behavioral execution of the AI agent remains pending.
+
 ## V11.0.3 — Avaliação comportamental reproduzível
 - Adicionado catálogo JSON estruturado dos 14 casos comportamentais.
 - Adicionado template de resultados com oito dimensões de pontuação por caso.
