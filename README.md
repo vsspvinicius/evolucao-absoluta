@@ -44,6 +44,7 @@ Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md)
 ## Verificação do repositório
 Com Python 3 instalado, execute:
 ```bash
+python -m unittest discover -s tests -p "test_*.py" -v
 python scripts/validate_repo.py
 ```
 O GitHub Actions também executa verificações estáticas em pushes para `main` e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
