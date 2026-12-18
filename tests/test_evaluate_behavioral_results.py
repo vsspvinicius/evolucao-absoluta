@@ -59,6 +59,9 @@ class EvaluatorTests(unittest.TestCase):
     def test_non_object_result_is_rejected(self):
         self.assertEqual(MODULE.evaluate({"results": [None]})[0], 2)
 
+    def test_unhashable_case_identifier_is_rejected(self):
+        self.assertEqual(MODULE.evaluate({"results": [{"case_id": [], "run": 1}]})[0], 2)
+
     def test_blank_evidence_is_incomplete(self):
         data = complete_data()
         data["results"][0]["evidence_reference"] = "  "
