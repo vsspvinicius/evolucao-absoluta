@@ -46,6 +46,10 @@ Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incrementa
 
 É possível selecionar um cenário por chamada com `--case B01`. A partir da V11.0.7, o executor oferece checkpoint local e retomada com verificação de configuração e evidências. Não há sincronização entre computadores nem suporte a duas instâncias simultâneas no mesmo checkpoint.
 
+## Auditoria das evidências
+
+Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor verifica completude, referências seguras, metadados e SHA-256; não prova autoria nem veracidade. Consulte [Auditoria de evidências](docs/EVIDENCE_AUDIT.md). Registros antigos sem digest devem ser preservados como histórico; não altere os arquivos manualmente para contornar a auditoria.
+
 ## Verificação do repositório
 Com Python 3 instalado, execute:
 ```bash
