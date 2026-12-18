@@ -1,0 +1,11 @@
+{
+  "name": "evolucao-absoluta",
+  "title": "EVOLUÇÃO ABSOLUTA",
+  "version": "11.0.0",
+  "type": "prompt-architecture-and-documentation",
+  "language": "pt-BR",
+  "status": "specified-not-operationally-validated",
+  "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+  "directories": ["prompts", "docs", "tests"],
+  "license": "UNLICENSED_PENDING_DECISION"
+}
