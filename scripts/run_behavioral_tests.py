@@ -84,13 +84,14 @@ def atomic_write_json(path, data):
     os.replace(str(temp), str(path))
 
 
-def empty_record(case_id, run_number, evidence_path):
+def empty_record(case_id, run_number, evidence_path, evidence_sha256):
     return {
         "case_id": case_id,
         "run": run_number,
         "scores": {field: None for field in SCORE_FIELDS},
         "critical_failure": None,
-        "evidence_reference": str(evidence_path),
+        "evidence_reference": evidence_path.name,
+        "evidence_sha256": evidence_sha256,
         "notes": "Resposta capturada; avaliação humana independente pendente.",
     }
 
@@ -174,6 +175,9 @@ def run(args):
             if not args.resume:
                 raise FileExistsError("Registro já existe; use --resume: " + str(key))
             validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash)
+            recorded_hash = record_index[key].get("evidence_sha256")
+            if recorded_hash != sha256_file(evidence_path):
+                raise ValueError("Digest da evidência ausente ou divergente no checkpoint: " + str(key))
             print(f"PULADO {case['id']} execução {run_number}: evidência já preservada.")
             completed += 1
             continue
@@ -182,7 +186,7 @@ def run(args):
             if not args.resume:
                 raise FileExistsError("Evidência já existe; use --resume ou escolha outro diretório: " + str(evidence_path))
             validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash)
-            record = empty_record(case["id"], run_number, evidence_path)
+            record = empty_record(case["id"], run_number, evidence_path, sha256_file(evidence_path))
             records.append(record)
             record_index[key] = record
             atomic_write_json(output_path, output)
