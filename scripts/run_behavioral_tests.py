@@ -148,6 +148,7 @@ def run(args):
             "commit_under_test": args.commit or "NAO_INFORMADO",
             "environment": {
                 **config,
+                "checkpoint_config": config,
                 "model_version": args.model_version or "NAO_INFORMADA",
                 "date_utc": datetime.now(timezone.utc).isoformat(),
                 "tools_available": ["OpenAI-compatible chat-completions API"],
