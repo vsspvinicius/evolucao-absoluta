@@ -21,6 +21,9 @@ required = [
     "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py",
     "tests/test_evaluate_behavioral_results.py",
+    "scripts/run_behavioral_tests.py",
+    "tests/test_run_behavioral_tests.py",
+    "docs/BEHAVIORAL_RUNNER.md",
     "manifest.json",
 ]
 for name in required:
