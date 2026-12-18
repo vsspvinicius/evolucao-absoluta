@@ -26,6 +26,9 @@ required = [
     "docs/BEHAVIORAL_RUNNER.md",
     "docs/INCREMENTAL_BEHAVIORAL_EXECUTION.md",
     "docs/RESOURCE_AWARE_VALIDATION.md",
+    "docs/EVIDENCE_AUDIT.md",
+    "scripts/audit_behavioral_evidence.py",
+    "tests/test_audit_behavioral_evidence.py",
     "manifest.json",
 ]
 for name in required:
