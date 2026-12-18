@@ -20,7 +20,7 @@ def evaluate(data):
             return 2, [f"Registro {index}: deve ser um objeto."]
         case_id, run = item.get("case_id"), item.get("run")
         key = (case_id, run)
-        if case_id not in EXPECTED or type(run) is not int or run not in REQUIRED_RUNS.get(case_id, set()):
+        if not isinstance(case_id, str) or case_id not in EXPECTED or type(run) is not int or run not in REQUIRED_RUNS.get(case_id, set()):
             return 2, [f"ID/execução desconhecido ou não permitido: {key}"]
         if key in seen:
             return 2, [f"ID/execução duplicado: {key}"]
