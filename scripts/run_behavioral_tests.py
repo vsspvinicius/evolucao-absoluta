@@ -209,7 +209,7 @@ def run(args):
             "note": "Resposta bruta capturada; não avaliada nem validada.",
         }
         atomic_write_json(evidence_path, evidence)
-        record = empty_record(case["id"], run_number, evidence_path)
+        record = empty_record(case["id"], run_number, evidence_path, sha256_file(evidence_path))
         records.append(record)
         record_index[key] = record
         atomic_write_json(output_path, output)
