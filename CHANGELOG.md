@@ -1,5 +1,12 @@
 # Changelog
 
+## V11.0.3 — Avaliação comportamental reproduzível
+- Adicionado catálogo JSON estruturado dos 14 casos comportamentais.
+- Adicionado template de resultados com oito dimensões de pontuação por caso.
+- Adicionado avaliador local para calcular aprovação, reprovação e pendências a partir de evidências registradas.
+- Ampliadas verificações estáticas para validar catálogo e template; o avaliador não executa nem valida o comportamento do modelo.
+
+
 ## V11.0.2 — Recuperação histórica e protocolo comportamental
 - Criado registro de proveniência da V10, separando conteúdo recuperado de conteúdo não recuperado.
 - Adicionada reconstrução técnica não literal da V10 em arquivo próprio, sem apresentá-la como original integral.
