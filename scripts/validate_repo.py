@@ -17,6 +17,9 @@ required = [
     "docs/VERSION_HISTORY.md",
     "tests/TEST_PLAN.md",
     "tests/ACCEPTANCE_CRITERIA.md",
+    "tests/BEHAVIORAL_TEST_CASES.json",
+    "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
+    "scripts/evaluate_behavioral_results.py",
     "manifest.json",
 ]
 for name in required:
@@ -42,6 +45,20 @@ if prompt.exists():
         if marker not in content:
             errors.append(f"V11: seção obrigatória ausente: {marker}")
 
+try:
+    catalog = json.loads((ROOT / "tests/BEHAVIORAL_TEST_CASES.json").read_text(encoding="utf-8"))
+    ids = [case.get("id") for case in catalog.get("cases", [])]
+    if len(ids) != 14 or len(set(ids)) != 14:
+        errors.append("Catálogo comportamental: esperado exatamente 14 IDs únicos")
+    if any(not case.get("input") or not case.get("expected") for case in catalog.get("cases", [])):
+        errors.append("Catálogo comportamental: caso sem entrada ou comportamento esperado")
+    template = json.loads((ROOT / "tests/BEHAVIORAL_RESULTS_TEMPLATE.json").read_text(encoding="utf-8"))
+    template_ids = [item.get("case_id") for item in template.get("results", [])]
+    if set(template_ids) != set(ids):
+        errors.append("Template de resultados não corresponde ao catálogo de casos")
+except (OSError, json.JSONDecodeError, AttributeError) as exc:
+    errors.append(f"Artefatos comportamentais inválidos: {exc}")
+
 readme = ROOT / "README.md"
 if readme.exists():
     content = readme.read_text(encoding="utf-8")
@@ -55,5 +72,5 @@ if errors:
         print(f"- {error}")
     sys.exit(1)
 
-print(f"OK — {len(required)} arquivos obrigatórios, JSON, seções V11 e referências do README.")
+print(f"OK — {len(required)} arquivos obrigatórios, manifesto, seções V11, catálogo comportamental e referências.")
 print("Observação: estas verificações não validam comportamento do agente nem execução em plataformas externas.")
