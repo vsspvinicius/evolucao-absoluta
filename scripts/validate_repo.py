@@ -20,6 +20,7 @@ required = [
     "tests/BEHAVIORAL_TEST_CASES.json",
     "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py",
+    "tests/test_evaluate_behavioral_results.py",
     "manifest.json",
 ]
 for name in required:
@@ -54,8 +55,10 @@ try:
         errors.append("Catálogo comportamental: caso sem entrada ou comportamento esperado")
     template = json.loads((ROOT / "tests/BEHAVIORAL_RESULTS_TEMPLATE.json").read_text(encoding="utf-8"))
     template_ids = [item.get("case_id") for item in template.get("results", [])]
-    if set(template_ids) != set(ids):
-        errors.append("Template de resultados não corresponde ao catálogo de casos")
+    expected_runs = {(case_id, run) for case_id in ids for run in ({1, 2} if case_id in {"B01", "B02", "B06", "B07", "B08", "B12", "B13", "B14"} else {1})}
+    actual_runs = [(item.get("case_id"), item.get("run")) for item in template.get("results", [])]
+    if len(actual_runs) != len(expected_runs) or set(actual_runs) != expected_runs:
+        errors.append("Template de resultados deve conter exatamente as 22 execuções previstas, sem duplicatas")
 except (OSError, json.JSONDecodeError, AttributeError) as exc:
     errors.append(f"Artefatos comportamentais inválidos: {exc}")
 
