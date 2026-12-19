@@ -7,7 +7,10 @@ DATA={"schema_version":"1.0","plan_id":"P1","tasks":[
 {"id":"C","title":"C","description":"c","proposal_id":"P","depends_on":["B"],"acceptance_criteria":"ok","requires_authorization":False,"risk_level":"normal"}]}
 class RecoveryMonitorTests(unittest.TestCase):
  def test_clean_plan_reports_no_failures(self):
-  self.assertEqual(monitor(build_plan(DATA))["status"],"NO_FAILURES_DETECTED")
+  report=monitor(build_plan(DATA))
+  self.assertEqual(report["status"],"REVIEW_REQUIRED")
+  self.assertEqual(report["summary"]["failed"],0)
+  self.assertEqual(report["summary"]["blocked"],0)
  def test_failure_reports_transitive_dependents(self):
   p=build_plan(DATA);p["tasks"][0]["state"]="failed";p["tasks"][0]["last_reason"]="recurso indisponível"
   r=monitor(p);self.assertEqual(r["issues"][0]["dependent_tasks_affected"],["B","C"])
