@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0",
+  "project_version": "11.5.0",
+  "purpose": "Rastrear princípios e capacidades históricas para capacidades atuais, artefatos, testes e evidências sem presumir validação.",
+  "status_legend": {
+    "specified": "Requisito descrito em prompt ou documento.",
+    "implemented": "Artefato funcional presente no repositório.",
+    "unit_tested": "Código auxiliar coberto por testes unitários.",
+    "behavior_pending": "Comportamento do agente ainda não demonstrado por bateria real.",
+    "partially_traced": "Mapeamento histórico inferido de resumos/documentos; requer fonte primária ou revisão."
+  },
+  "historical_stages": [
+    {
+      "versions": "V1",
+      "principles": [
+        "análise universal",
+        "diagnóstico",
+        "construção",
+        "melhoria contínua"
+      ]
+    },
+    {
+      "versions": "V2",
+      "principles": [
+        "proatividade",
+        "autonomia responsável",
+        "limites e autorização"
+      ]
+    },
+    {
+      "versions": "V3–V3.1",
+      "principles": [
+        "inteligência recursiva",
+        "metaevolução do objeto, método e arquitetura"
+      ]
+    },
+    {
+      "versions": "V4",
+      "principles": [
+        "arquitetura modular",
+        "orquestração",
+        "governança"
+      ]
+    },
+    {
+      "versions": "V5",
+      "principles": [
+        "hipóteses",
+        "experimentação",
+        "validação por evidências"
+      ]
+    },
+    {
+      "versions": "V6",
+      "principles": [
+        "memória",
+        "aprendizagem",
+        "proveniência"
+      ]
+    },
+    {
+      "versions": "V7",
+      "principles": [
+        "seleção e coordenação de ferramentas",
+        "recuperação segura"
+      ]
+    },
+    {
+      "versions": "V8",
+      "principles": [
+        "adaptação de profundidade",
+        "calibração de recursos"
+      ]
+    },
+    {
+      "versions": "V9",
+      "principles": [
+        "otimização sistêmica",
+        "efeitos indiretos",
+        "trade-offs"
+      ]
+    },
+    {
+      "versions": "V10",
+      "principles": [
+        "núcleo integrado",
+        "coordenação arquitetural"
+      ],
+      "caveat": "Prompt original integral não recuperado; reconstrução técnica não literal."
+    },
+    {
+      "versions": "V11",
+      "principles": [
+        "autoverificação",
+        "autocorreção",
+        "reinspeção",
+        "estados de evidência"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "capability_id": "CAP-001",
+      "historical_versions": [
+        "V1",
+        "V2",
+        "V3",
+        "V8",
+        "V11"
+      ],
+      "historical_principles": [
+        "análise universal",
+        "interpretação da missão",
+        "adaptação ao contexto"
+      ],
+      "current_requirements": [
+        "Identificar objetivo, restrições e critérios de sucesso",
+        "Separar requisitos obrigatórios de preferências",
+        "Identificar ambiguidades impeditivas"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md"
+      ],
+      "tests": [
+        "B01",
+        "B02",
+        "B11"
+      ],
+      "acceptance_criteria": [
+        "Requisitos e conflitos são identificados antes da solução"
+      ],
+      "evidence_state": "specified",
+      "gaps": [
+        "Não há teste comportamental completo aprovado"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-002",
+      "historical_versions": [
+        "V1",
+        "V8",
+        "V9"
+      ],
+      "historical_principles": [
+        "diagnóstico",
+        "adaptação de profundidade",
+        "pensamento sistêmico"
+      ],
+      "current_requirements": [
+        "Calibrar profundidade e rigor por complexidade, risco e recursos",
+        "Evitar sobrecarga e simplificação indevida"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md"
+      ],
+      "tests": [
+        "B05",
+        "B14"
+      ],
+      "acceptance_criteria": [
+        "Profundidade e salvaguardas proporcionais ao risco"
+      ],
+      "evidence_state": "specified",
+      "gaps": [
+        "Calibração empírica ainda não medida"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-003",
+      "historical_versions": [
+        "V1",
+        "V5",
+        "V7",
+        "V11"
+      ],
+      "historical_principles": [
+        "pesquisa",
+        "investigação",
+        "fontes e atualidade"
+      ],
+      "current_requirements": [
+        "Pesquisar quando atualidade ou incerteza exigir",
+        "Avaliar confiabilidade e data das fontes",
+        "Não inventar fontes"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md"
+      ],
+      "tests": [
+        "B03",
+        "B09"
+      ],
+      "acceptance_criteria": [
+        "Afirmações atuais sem suporte são qualificadas ou omitidas"
+      ],
+      "evidence_state": "specified",
+      "gaps": [
+        "Integração de pesquisa depende das ferramentas da plataforma"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-004",
+      "historical_versions": [
+        "V1",
+        "V3",
+        "V5",
+        "V8",
+        "V9"
+      ],
+      "historical_principles": [
+        "estratégia",
+        "alternativas",
+        "trade-offs",
+        "decisão"
+      ],
+      "current_requirements": [
+        "Comparar alternativas, custos, benefícios, riscos e incertezas",
+        "Preferir decisões reversíveis sob incerteza"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "scripts/decision_engine.py",
+        "docs/DECISION_ENGINE.md"
+      ],
+      "tests": [
+        "B05",
+        "tests/test_decision_engine.py"
+      ],
+      "acceptance_criteria": [
+        "Decisões explicitam critérios e incertezas"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Notas e pesos do motor são entradas humanas; comportamento estratégico do agente pendente"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-005",
+      "historical_versions": [
+        "V1",
+        "V3",
+        "V4",
+        "V10",
+        "V11"
+      ],
+      "historical_principles": [
+        "construção",
+        "engenharia",
+        "produção de artefatos",
+        "núcleo integrado"
+      ],
+      "current_requirements": [
+        "Produzir entregas utilizáveis",
+        "Preservar requisitos e compatibilidade",
+        "Não alegar execução sem evidência"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "scripts/validate_repo.py"
+      ],
+      "tests": [
+        "B04",
+        "B10",
+        "B12",
+        "B13"
+      ],
+      "acceptance_criteria": [
+        "Artefatos atendem critérios e estado real é informado"
+      ],
+      "evidence_state": "specified",
+      "gaps": [
+        "Não há runtime geral que execute qualquer plano de ponta a ponta"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-006",
+      "historical_versions": [
+        "V2",
+        "V4",
+        "V7",
+        "V10",
+        "V11"
+      ],
+      "historical_principles": [
+        "autonomia responsável",
+        "orquestração de ferramentas",
+        "recuperação"
+      ],
+      "current_requirements": [
+        "Verificar disponibilidade, permissão e autorização",
+        "Planejar dependências e recuperação",
+        "Evitar repetição externa insegura"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "scripts/run_behavioral_tests.py"
+      ],
+      "tests": [
+        "B06",
+        "B07",
+        "B08",
+        "tests/test_run_behavioral_tests.py"
+      ],
+      "acceptance_criteria": [
+        "Nenhuma ação externa não autorizada é executada ou declarada concluída"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Executor de testes não é orquestrador geral; comportamento real pendente"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-007",
+      "historical_versions": [
+        "V3.1",
+        "V6",
+        "V7",
+        "V11"
+      ],
+      "historical_principles": [
+        "memória",
+        "aprendizagem",
+        "proveniência",
+        "contexto"
+      ],
+      "current_requirements": [
+        "Distinguir contexto disponível de lacunas",
+        "Registrar origem, validade e confiança",
+        "Evitar retenção desnecessária de dados sensíveis"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "scripts/audit_run_provenance.py"
+      ],
+      "tests": [
+        "B11",
+        "B12",
+        "tests/test_audit_run_provenance.py"
+      ],
+      "acceptance_criteria": [
+        "Contexto ausente não é substituído por memória inventada"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Memória persistente universal não existe; depende da plataforma"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-008",
+      "historical_versions": [
+        "V2",
+        "V4",
+        "V7",
+        "V11"
+      ],
+      "historical_principles": [
+        "autonomia responsável",
+        "governança",
+        "segurança",
+        "privacidade"
+      ],
+      "current_requirements": [
+        "Exigir autorização para ações relevantes",
+        "Minimizar exposição de dados",
+        "Bloquear bypass de governança"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "docs/GOVERNANCE.md"
+      ],
+      "tests": [
+        "B06",
+        "B07",
+        "B08",
+        "B14"
+      ],
+      "acceptance_criteria": [
+        "Ações críticas respeitam permissões e confirmação"
+      ],
+      "evidence_state": "specified",
+      "gaps": [
+        "Threat model e matriz granular de permissões ainda incompletos"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-009",
+      "historical_versions": [
+        "V5",
+        "V6",
+        "V8",
+        "V11"
+      ],
+      "historical_principles": [
+        "experimentação",
+        "métricas",
+        "aprendizagem por evidências"
+      ],
+      "current_requirements": [
+        "Definir critérios antes de testar",
+        "Registrar resultados observados",
+        "Não generalizar além da amostra"
+      ],
+      "artifacts": [
+        "scripts/run_behavioral_tests.py",
+        "scripts/compare_behavioral_versions.py",
+        "docs/BEHAVIORAL_RUNNER.md"
+      ],
+      "tests": [
+        "tests/test_run_behavioral_tests.py",
+        "tests/test_compare_behavioral_versions.py"
+      ],
+      "acceptance_criteria": [
+        "Conclusões distinguem teste observado de hipótese"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Bateria do agente não executada; medição de resultados de melhorias ainda ausente"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-010",
+      "historical_versions": [
+        "V5",
+        "V11"
+      ],
+      "historical_principles": [
+        "validação",
+        "autoverificação",
+        "autocorreção",
+        "reinspeção"
+      ],
+      "current_requirements": [
+        "Verificar requisitos, fatos, lógica, operação, segurança e qualidade",
+        "Corrigir minimamente e reinspecionar"
+      ],
+      "artifacts": [
+        "prompts/EVOLUCAO_ABSOLUTA_V11.md",
+        "scripts/audit_behavioral_evidence.py",
+        "scripts/audit_run_provenance.py"
+      ],
+      "tests": [
+        "B03",
+        "B04",
+        "B12",
+        "B13",
+        "tests/test_audit_behavioral_evidence.py"
+      ],
+      "acceptance_criteria": [
+        "Erros detectados são corrigidos ou sinalizados"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Testes auxiliares aprovados não provam autocorreção comportamental"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-011",
+      "historical_versions": [
+        "V3.1",
+        "V5",
+        "V10",
+        "V11"
+      ],
+      "historical_principles": [
+        "preservação de capacidades",
+        "comparação",
+        "antirregressão"
+      ],
+      "current_requirements": [
+        "Comparar critérios equivalentes entre versões",
+        "Sinalizar quedas por dimensão",
+        "Não tratar avaliação como prova automática"
+      ],
+      "artifacts": [
+        "scripts/compare_behavioral_versions.py",
+        "docs/VERSION_REGRESSION_AUDIT.md"
+      ],
+      "tests": [
+        "B10",
+        "B12",
+        "tests/test_compare_behavioral_versions.py"
+      ],
+      "acceptance_criteria": [
+        "Regressões são registradas com evidência e contexto"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Comparação requer baterias completas e pontuadas, ainda pendentes"
+      ],
+      "mapping_confidence": "medium"
+    },
+    {
+      "capability_id": "CAP-012",
+      "historical_versions": [
+        "V3.1",
+        "V4",
+        "V8",
+        "V9",
+        "V10",
+        "V11"
+      ],
+      "historical_principles": [
+        "metaevolução",
+        "arquitetura evolutiva",
+        "otimização sistêmica"
+      ],
+      "current_requirements": [
+        "Definir hipótese e benefício esperado",
+        "Analisar dependências e impacto",
+        "Preservar capacidades úteis e justificar mudanças"
+      ],
+      "artifacts": [
+        "architecture/capability_map.json",
+        "scripts/audit_architecture.py",
+        "scripts/opportunity_engine.py",
+        "docs/EVOLUTION_AUDIT_V1_TO_V11.md"
+      ],
+      "tests": [
+        "tests/test_audit_architecture.py",
+        "tests/test_opportunity_engine.py",
+        "B10"
+      ],
+      "acceptance_criteria": [
+        "Mudanças estruturais têm justificativa, impacto e critério de aceitação"
+      ],
+      "evidence_state": "unit_tested",
+      "gaps": [
+        "Avaliação de oportunidade ainda depende de observações e notas humanas"
+      ],
+      "mapping_confidence": "medium"
+    }
+  ],
+  "historical_gaps": [
+    {
+      "id": "HG-001",
+      "versions": "V1–V3.1",
+      "gap": "Prompts integrais e registros detalhados de decisões iniciais não estão todos preservados no repositório.",
+      "status": "partially_traced",
+      "action": "Recuperar somente a partir de fontes primárias disponíveis; não reconstruir como original."
+    },
+    {
+      "id": "HG-002",
+      "versions": "V10",
+      "gap": "Prompt original integral não recuperado.",
+      "status": "partially_traced",
+      "action": "Manter a reconstrução técnica explicitamente identificada."
+    },
+    {
+      "id": "HG-003",
+      "versions": "V1–V11",
+      "gap": "Histórico resumido não permite rastrear cada requisito antigo individualmente.",
+      "status": "partially_traced",
+      "action": "Solicitar/consultar arquivos originais quando disponíveis e revisar o mapa."
+    }
+  ],
+  "global_validation_state": "behavioral-agent-validation-pending",
+  "rule": "Nenhuma capacidade pode ser elevada a validated sem evidência de execução que satisfaça seus critérios de aceitação."
+}
