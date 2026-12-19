@@ -63,6 +63,11 @@ A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades
 ## Auditoria integral e roadmap — V11.4.1
 A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
 
+## Núcleo de orquestração — V12.0.0
+O motor scripts/orchestration_engine.py recebe um contrato de missão, coordena diagnóstico, decisão, análise de resultados, planejamento e monitoramento, e consolida um relatório por etapas. Não executa tarefas externas nem autoriza propostas. Consulte docs/ORCHESTRATION_ENGINE.md.
+
+Comandos: python scripts/orchestration_engine.py e python -m unittest tests.test_orchestration_engine -v.
+
 ## Monitoramento e recuperação — V11.9.0
 O `scripts/recovery_monitor.py` analisa estados registrados, identifica falhas/bloqueios, dependentes afetados e recomenda alternativas de recuperação sujeitas à revisão humana. Não monitora sistemas em tempo real nem executa retries ou rollbacks. Consulte [Monitoramento e recuperação](docs/RECOVERY_MONITOR.md).
 
