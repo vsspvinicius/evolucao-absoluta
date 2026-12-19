@@ -1,17 +1,11 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "11.1.0",
+  "version": "11.1.1",
   "type": "prompt-architecture-documentation-and-behavioral-test-runner",
   "language": "pt-BR",
-  "status": "integrity-anchor-tool-and-tests-added-ci-unconfirmed-behavioral-agent-validation-pending",
+  "status": "run-provenance-capture-and-auditor-added-ci-pending-behavioral-agent-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-  "directories": [
-    "prompts",
-    "docs",
-    "tests",
-    "scripts",
-    ".github/workflows"
-  ],
+  "directories": ["prompts", "docs", "tests", "scripts", ".github/workflows"],
   "license": "UNLICENSED_PENDING_DECISION"
 }
