@@ -19,3 +19,4 @@
 - **V11.5.1:** auditoria cruzada de referências, artefatos e estados de evidência.
 
 Este histórico é um resumo, não substitui prompts integrais de versões anteriores não presentes no repositório.
+- **V11.6.0:** registro e análise determinística de resultados previstos versus observados, com proveniência e revisão humana.
