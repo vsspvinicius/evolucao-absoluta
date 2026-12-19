@@ -43,25 +43,30 @@ Consulte `tests/BEHAVIORAL_TEST_CASES.json` para os 14 cenários e `tests/BEHAVI
 O inventário `architecture/capability_map.json` descreve 12 capacidades e suas dependências. Execute `python scripts/audit_architecture.py`. Consulte [Auditoria arquitetural](docs/ARCHITECTURE_CAPABILITY_AUDIT.md).
 
 ## Decisão e alocação de recursos — V11.3.0
-O motor `scripts/decision_engine.py` pontua propostas e sugere um portfólio dentro de um orçamento de esforço, respeitando dependências e excluindo itens que exigem autorização. Exemplo em `architecture/improvement_proposals.example.json`.
+O motor `scripts/decision_engine.py` pontua propostas e sugere um portfólio dentro de um orçamento de esforço, respeitando dependências e excluindo itens que exigem autorização. Consulte [Motor de decisão](docs/DECISION_ENGINE.md).
+
+## Diagnóstico de oportunidades — V11.4.0
+O motor `scripts/opportunity_engine.py` organiza observações e hipóteses, mede alavancagem estrutural do grafo e gera propostas rastreáveis compatíveis com V11.3.0.
 
 ```powershell
-python scripts/decision_engine.py
+python scripts/opportunity_engine.py
+python scripts/decision_engine.py opportunity-proposals.json
 ```
 
-Consulte [Motor de decisão e alocação de recursos](docs/DECISION_ENGINE.md). As notas são julgamentos informados pelo operador; o resultado é recomendação, não previsão financeira nem autorização de execução.
+Consulte [Diagnóstico de oportunidades e gargalos](docs/OPPORTUNITY_DIAGNOSTIC.md). O sistema não descobre fatos autonomamente, não comprova causas e não executa propostas.
 
 ## Verificação do repositório
 ```powershell
 python -m unittest discover -s tests -p "test_*.py" -v
 python scripts/validate_repo.py
 python scripts/audit_architecture.py
+python scripts/opportunity_engine.py
 python scripts/decision_engine.py
 ```
 CI aprovado confirma apenas os testes e verificações implementados, não o comportamento real do agente.
 
 ## Estado de maturidade
-Os scripts e a arquitetura estão versionados. A bateria comportamental real ainda precisa ser executada e avaliada no ambiente-alvo. O motor de decisão é determinístico e usa notas fornecidas pelo operador; não descobre automaticamente oportunidades nem executa mudanças.
+Os scripts e a arquitetura estão versionados. A bateria comportamental real ainda precisa ser executada e avaliada no ambiente-alvo. Os motores de decisão e diagnóstico são determinísticos e dependem de dados e avaliações fornecidos; não substituem investigação, julgamento humano ou autorização.
 
 ## Integridade
 - Não afirmar execução sem confirmação observável.
