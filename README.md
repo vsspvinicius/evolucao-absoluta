@@ -63,6 +63,14 @@ A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades
 ## Auditoria integral e roadmap — V11.4.1
 A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
 
+## Planejamento de execução controlada — V11.8.0
+O `scripts/execution_planner.py` cria planos ordenados por dependências e valida eventos de autorização, início, conclusão, bloqueio e falha. Não executa tarefas externas. Consulte [Planejador de execução](docs/EXECUTION_PLANNER.md).
+
+```powershell
+python scripts/execution_planner.py
+python -m unittest tests.test_execution_planner -v
+```
+
 ## Pipeline integrado — V11.7.0
 O `scripts/pipeline_engine.py` conecta diagnóstico de oportunidades, seleção de propostas e análise de resultados, verificando referências entre etapas. A execução produz relatório rastreável, mas não executa propostas nem altera pesos automaticamente. Consulte [Pipeline integrado](docs/INTEGRATED_PIPELINE.md).
 
