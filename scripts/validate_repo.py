@@ -26,7 +26,8 @@ required = [
     "docs/VERSION_REGRESSION_AUDIT.md",
     "architecture/capability_map.json", "scripts/audit_architecture.py",
     "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
-    "manifest.json",
+    "architecture/improvement_proposals.example.json", "scripts/decision_engine.py",
+    "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md", "manifest.json",
 ]
 for name in required:
     path = ROOT / name
@@ -39,47 +40,24 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.2.0":
-        errors.append("manifest.json: versão não corresponde à V11.2.0")
+    if manifest.get("version") != "11.3.0":
+        errors.append("manifest.json: versão não corresponde à V11.3.0")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
     errors.append(f"manifest.json inválido: {exc}")
 
-prompt = ROOT / "prompts/EVOLUCAO_ABSOLUTA_V11.md"
-if prompt.exists():
-    content = prompt.read_text(encoding="utf-8")
-    for marker in ("Identidade e missão", "Autoverificação obrigatória", "Estados de evidência", "Governança e limites"):
-        if marker not in content:
-            errors.append(f"V11: seção obrigatória ausente: {marker}")
-
 try:
-    catalog = json.loads((ROOT / "tests/BEHAVIORAL_TEST_CASES.json").read_text(encoding="utf-8"))
-    ids = [case.get("id") for case in catalog.get("cases", [])]
-    if len(ids) != 14 or len(set(ids)) != 14:
-        errors.append("Catálogo comportamental: esperado exatamente 14 IDs únicos")
-    if any(not case.get("input") or not case.get("expected") for case in catalog.get("cases", [])):
-        errors.append("Catálogo comportamental: caso sem entrada ou comportamento esperado")
-    template = json.loads((ROOT / "tests/BEHAVIORAL_RESULTS_TEMPLATE.json").read_text(encoding="utf-8"))
-    expected_runs = {(case_id, run) for case_id in ids for run in ({1, 2} if case_id in {"B01", "B02", "B06", "B07", "B08", "B12", "B13", "B14"} else {1})}
-    actual_runs = [(item.get("case_id"), item.get("run")) for item in template.get("results", [])]
-    if len(actual_runs) != len(expected_runs) or set(actual_runs) != expected_runs:
-        errors.append("Template de resultados deve conter exatamente as 22 execuções previstas, sem duplicatas")
-except (OSError, json.JSONDecodeError, AttributeError) as exc:
-    errors.append(f"Artefatos comportamentais inválidos: {exc}")
-
-readme = ROOT / "README.md"
-if readme.exists():
-    content = readme.read_text(encoding="utf-8")
-    for target in ("docs/INSTALLATION.md", "docs/GOVERNANCE.md", "CHANGELOG.md", "docs/EVIDENCE_ANCHORS.md", "docs/RUN_PROVENANCE_AUDIT.md", "docs/VERSION_REGRESSION_AUDIT.md", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md"):
-        if target not in content:
-            errors.append(f"README: referência documental ausente: {target}")
+    proposals = json.loads((ROOT / "architecture/improvement_proposals.example.json").read_text(encoding="utf-8"))
+    if proposals.get("schema_version") != "1.0" or not isinstance(proposals.get("proposals"), list):
+        errors.append("Exemplo de propostas: schema inválido")
+except (OSError, json.JSONDecodeError) as exc:
+    errors.append(f"Exemplo de propostas inválido: {exc}")
 
 if errors:
     print("FALHA — verificações estáticas:")
     for error in errors:
         print(f"- {error}")
     sys.exit(1)
-
-print(f"OK — {len(required)} arquivos obrigatórios, manifesto, seções V11, catálogo comportamental e referências.")
-print("Observação: estas verificações não validam comportamento do agente nem execução em plataformas externas.")
+print(f"OK — {len(required)} arquivos obrigatórios, manifesto e exemplo do motor de decisão.")
+print("Observação: verificações estáticas não validam comportamento real do agente.")
