@@ -1,0 +1,103 @@
+# Programa de revisão e aprimoramento dos prompts históricos
+
+## Objetivo
+
+Revisar os prompts do EVOLUÇÃO ABSOLUTA em ordem cronológica, começando pelo núcleo fundador da V1, preservando a intenção original e corrigindo problemas de clareza, aplicabilidade, consistência e verificabilidade.
+
+A revisão dos prompts é uma trilha de engenharia distinta da evolução dos motores Python. Melhorar um prompt não implica automaticamente que o comportamento de um modelo foi validado.
+
+## Inventário inicial confirmado
+
+Na branch principal consultada em 19/12/2026, a pasta `prompts/` contém:
+
+- `EVOLUCAO_ABSOLUTA_V10.md`: síntese técnica, não transcrição literal do prompt V10 original.
+- `EVOLUCAO_ABSOLUTA_V10_RECONSTRUIDA.md`: reconstrução técnica identificada como tal.
+- `EVOLUCAO_ABSOLUTA_V11.md`: prompt mestre V11.
+
+Os prompts integrais V1–V9 não estão presentes no inventário atual do repositório. A ausência no branch consultado não prova que nunca tenham existido em outros chats, arquivos ou cópias locais.
+
+## Primeira entrega
+
+- `prompts/EVOLUCAO_ABSOLUTA_V1_1_RECONSTRUIDA_APRIMORADA.md`
+
+Este artefato reconstrói e aprimora o núcleo fundador da V1 a partir do registro histórico disponível: análise universal, diagnóstico, construção e melhoria de objetos variados.
+
+**Não é o original literal.** Também não incorpora como se fossem capacidades originais da V1 os mecanismos introduzidos depois, como metaevolução, memória estruturada, orquestração de ferramentas ou validação comportamental automatizada.
+
+## Método obrigatório por versão
+
+1. **Proveniência:** classificar a fonte como original integral, original parcial, síntese, reconstrução ou inferência.
+2. **Intenção histórica:** identificar missão, princípios e capacidades que a versão pretendia introduzir.
+3. **Auditoria textual:** procurar ambiguidades, conflitos, instruções vagas, repetições, omissões e dependências implícitas.
+4. **Auditoria operacional:** verificar se as instruções podem ser seguidas por um modelo com capacidades e ferramentas declaradas.
+5. **Aprimoramento:** produzir uma versão revisada, preservando a identidade histórica e identificando mudanças.
+6. **Teste comparativo:** definir cenários e critérios antes de comparar prompt anterior e revisado.
+7. **Rastreabilidade:** registrar origem, mudanças, evidências, limitações e dependências.
+8. **Promoção controlada:** não substituir o prompt padrão nem declarar superioridade comportamental sem resultados comparáveis.
+
+## Estados de maturidade
+
+- `inventory-confirmed`: arquivo localizado e origem identificada.
+- `reconstructed`: conteúdo recomposto a partir de fontes secundárias.
+- `reviewed`: auditoria documentada.
+- `improved`: nova redação criada.
+- `unit-checked`: estrutura e artefatos verificados por testes estáticos ou automatizados.
+- `behavior-tested`: executado em cenários comportamentais declarados.
+- `validated`: critérios de aceitação definidos previamente foram satisfeitos.
+- `deprecated`: substituído com justificativa e histórico preservado.
+
+Estados não podem ser promovidos por inferência. Um prompt escrito não é um prompt testado.
+
+## Critérios mínimos de qualidade
+
+Cada prompt revisado deve:
+
+- declarar identidade, missão e escopo;
+- explicar como interpretar objetivo, contexto e restrições;
+- diferenciar fato, hipótese, inferência e desconhecido;
+- adaptar profundidade à complexidade e ao risco;
+- oferecer um método de trabalho executável;
+- definir critérios de qualidade proporcionais;
+- preservar elementos válidos das versões anteriores;
+- evitar redundância e complexidade sem benefício;
+- explicitar limites de ferramenta, memória e execução;
+- evitar alegações sem evidência;
+- produzir saídas úteis e acionáveis;
+- manter compatibilidade conceitual com a evolução posterior, sem anacronismo histórico.
+
+## Regras de preservação e segurança
+
+- Não apagar nem sobrescrever originais recuperados.
+- Não rotular reconstruções como originais.
+- Manter nomes e versões sem ambiguidade.
+- Não promover um prompt revisado a padrão automaticamente.
+- Não alegar que um prompt funciona melhor sem teste comparativo.
+- Não ampliar autonomia ou permissões só por melhorar a redação.
+- Registrar incompatibilidades e decisões de arquitetura.
+- Quando uma fonte primária surgir, comparar com a reconstrução e corrigir proveniência e conteúdo.
+
+## Sequência de trabalho
+
+1. V1 — análise universal: reconstrução aprimorada inicial concluída; testes comportamentais pendentes.
+2. V2 — proatividade e autonomia responsável.
+3. V3 e V3.1 — inteligência recursiva e metaevolução.
+4. V4 — modularidade, orquestração e governança.
+5. V5 — experimentação e validação.
+6. V6 — memória e aprendizagem.
+7. V7 — ferramentas.
+8. V8 — adaptação.
+9. V9 — otimização sistêmica.
+10. V10 — revisar síntese e reconstrução sem atribuir autenticidade ao original ausente.
+11. V11 — auditar e aprimorar o prompt mestre atual.
+12. Integrar a linhagem revisada e definir, somente após testes, se haverá um prompt mestre consolidado posterior.
+
+## Estado inicial
+
+- Programa de revisão: documentado.
+- V1.1: reconstruída e aprimorada.
+- Original integral V1: não localizado no repositório consultado.
+- Comparação comportamental V1 original versus V1.1: impossível até recuperar o original; teste da reconstrução ainda pendente.
+- V2–V9: registros históricos resumidos disponíveis; prompts integrais não constam no inventário atual.
+- V10: síntese e reconstrução disponíveis, original integral não recuperado.
+- V11: prompt mestre integral disponível.
+- Comportamento real dos prompts revisados: não validado por esta entrega.
