@@ -14,6 +14,7 @@ required = [
     "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
     "scripts/audit_traceability.py", "tests/test_audit_traceability.py", "docs/TRACEABILITY_AUDIT.md",
     "scripts/outcome_engine.py", "tests/test_outcome_engine.py", "architecture/outcome_records.example.json", "docs/OUTCOME_LEARNING.md",
+    "scripts/pipeline_engine.py", "tests/test_pipeline_engine.py", "docs/INTEGRATED_PIPELINE.md",
     "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
     "tests/BEHAVIORAL_TEST_CASES.json", "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py", "tests/test_evaluate_behavioral_results.py",
