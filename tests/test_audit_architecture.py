@@ -16,7 +16,7 @@ class ArchitectureAuditTests(unittest.TestCase):
         report = AUDIT.audit(INVENTORY)
         self.assertNotEqual(report["status"], "BLOCKED", report["errors"])
         self.assertEqual(report["summary"]["capabilities"], 12)
-        self.assertEqual(report["summary"]["dependency_edges"], 22)
+        self.assertEqual(report["summary"]["dependency_edges"], 23)
 
     def test_unknown_dependency_blocks(self):
         data = json.loads(json.dumps(INVENTORY))
