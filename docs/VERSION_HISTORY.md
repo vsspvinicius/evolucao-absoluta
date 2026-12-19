@@ -22,3 +22,4 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V11.6.0:** registro e análise determinística de resultados previstos versus observados, com proveniência e revisão humana.
 - **V11.7.0:** pipeline integrado de diagnóstico de oportunidades, seleção de propostas e análise de resultados, com referências cruzadas e bloqueios por etapa.
 - **V11.8.0:** planejador de execução controlada, ordenação por dependências, máquina de estados e validação de referências de autorização/evidência; sem execução externa.
+- **V11.9.0:** monitoramento de estados registrados, impacto estrutural em dependentes e recomendações de recuperação sujeitas à autorização humana.
