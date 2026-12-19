@@ -1,0 +1,34 @@
+# Roadmap priorizado — EVOLUÇÃO ABSOLUTA
+
+Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orientativas e devem ser reavaliadas quando novas evidências surgirem.
+
+## P0 — Fechar lacunas que impedem comprovação
+- [ ] Criar matriz de rastreabilidade V1–V11: princípio, requisito, capacidade, artefato, teste e estado de evidência.
+- [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
+- [ ] Executar a bateria comportamental em ambiente autorizado e viável; não exigir execução local completa no equipamento de recursos limitados.
+- [ ] Registrar resultados previstos e observados de decisões/melhorias, com baseline e proveniência.
+- [ ] Definir ciclo de execução com autorização, verificação, rollback e medição.
+
+## P1 — Segurança, confiabilidade e observabilidade
+- [ ] Threat model incluindo prompt injection, exfiltração, abuso de ferramentas, credenciais e cadeia de dependências.
+- [ ] Matriz de permissões por ferramenta/ação, privilégio mínimo e política de confirmação.
+- [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
+- [ ] Revisão da confiabilidade das avaliações e concordância entre avaliadores.
+- [ ] Testes de integração e de falha para cada adaptador de plataforma.
+
+## P2 — Consolidação e distribuição
+- [ ] Consolidar scripts em interface/relatório unificado sem esconder evidências.
+- [ ] Versionar esquemas e criar migrações compatíveis.
+- [ ] Releases assinadas ou processo verificável de publicação; âncoras externas quando justificadas.
+- [ ] Decidir licença e política de contribuição.
+- [ ] Documentar matriz de compatibilidade por plataforma/modelo.
+
+## Fora do escopo até haver evidência
+- Autonomia externa irrestrita.
+- Ajuste automático e opaco de pesos ou critérios.
+- Promessas de memória universal ou compatibilidade universal.
+- Adição de módulos sem problema observado, hipótese testável e critério de aceitação.
+- Declarar aprendizagem autônoma quando houver apenas análise determinística assistida.
+
+## Regra de entrada para cada nova melhoria
+Uma proposta só entra na fila de implementação quando tiver: problema observado ou hipótese claramente marcada; evidência/proveniência; benefício esperado; risco; esforço; dependências; critério de aceitação; plano de reversão; e justificativa de por que não é redundante.
