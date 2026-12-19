@@ -14,5 +14,6 @@
 - **V11.1.0–V11.1.2:** âncoras, proveniência e comparação de regressões.
 - **V11.2.0:** inventário de capacidades, grafo de dependências e auditoria arquitetural.
 - **V11.3.0:** motor de decisão e alocação de recursos com seleção de portfólio.
+- **V11.4.0:** diagnóstico rastreável de oportunidades, hipóteses e alavancagem estrutural.
 
 Este histórico é um resumo, não substitui prompts integrais de versões anteriores não presentes no repositório.
