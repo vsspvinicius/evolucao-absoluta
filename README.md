@@ -50,6 +50,17 @@ Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incrementa
 
 Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor verifica completude, referências seguras, metadados e SHA-256; não prova autoria nem veracidade. Consulte [Auditoria de evidências](docs/EVIDENCE_AUDIT.md). Registros antigos sem digest devem ser preservados como histórico; não altere os arquivos manualmente para contornar a auditoria.
 
+## Livro-razão de evidências
+
+Após uma auditoria estrutural sem erros, é possível criar e verificar um ledger encadeado por SHA-256:
+
+```bash
+python scripts/evidence_ledger.py create behavioral-results.json --evidence-dir behavioral-evidence --output behavioral-ledger.json
+python scripts/evidence_ledger.py verify behavioral-ledger.json behavioral-results.json --evidence-dir behavioral-evidence
+```
+
+O ledger não sobrescreve arquivos existentes. Para entender a cadeia, as limitações e a necessidade de ancoragem externa do `head_hash`, consulte [Livro-razão de evidências](docs/EVIDENCE_LEDGER.md).
+
 ## Verificação do repositório
 Com Python 3 instalado, execute:
 ```bash
