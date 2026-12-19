@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN-EX-001",
+  "source_decision_id": "DEC-EX-001",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Definir protocolo",
+      "description": "Documentar limites de custo, privacidade e autorização para validação remota.",
+      "proposal_id": "OPP-001",
+      "depends_on": [],
+      "acceptance_criteria": "Documento revisado e aprovado pelo responsável.",
+      "requires_authorization": true,
+      "risk_level": "normal"
+    },
+    {
+      "id": "TASK-002",
+      "title": "Preparar ambiente de validação",
+      "description": "Selecionar endpoint e confirmar controles de acesso e dados.",
+      "proposal_id": "OPP-001",
+      "depends_on": [
+        "TASK-001"
+      ],
+      "acceptance_criteria": "Configuração documentada; nenhum segredo registrado no arquivo.",
+      "requires_authorization": true,
+      "risk_level": "high"
+    },
+    {
+      "id": "TASK-003",
+      "title": "Executar bateria autorizada",
+      "description": "Executar casos comportamentais somente após aprovação explícita.",
+      "proposal_id": "OPP-001",
+      "depends_on": [
+        "TASK-002"
+      ],
+      "acceptance_criteria": "Evidências e metadados armazenados e auditáveis.",
+      "requires_authorization": true,
+      "risk_level": "high"
+    }
+  ]
+}
