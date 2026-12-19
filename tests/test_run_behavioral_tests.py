@@ -79,7 +79,7 @@ class RunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "missing.json"
             with self.assertRaises(ValueError):
-                RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc")
+                RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc", "def", "NAO_INFORMADO")
 
     def test_prompt_hash_is_deterministic(self):
         self.assertEqual(RUNNER.sha256_text("prompt"), RUNNER.sha256_text("prompt"))
