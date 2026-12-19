@@ -1,3 +1,12 @@
+## [11.6.0] - 2026-12-19
+- Adicionado motor determinístico de registro e comparação de resultados previstos e observados.
+- Incluídos baseline, métrica, unidade, janela, fonte, nível de evidência, confiança, efeitos colaterais e custo de oportunidade.
+- Estados planejado, observado, confirmado, contestado e invalidado, com regras explícitas.
+- Desvios são calculados sem inferir causalidade ou sucesso global.
+- Nenhum peso do motor de decisão é alterado automaticamente.
+- Adicionados dez testes unitários, exemplo JSON e documentação.
+- Medições reais e validação comportamental do agente permanecem pendentes.
+
 ## [11.5.1] - 2026-12-19
 - Adicionado auditor cruzado da matriz de rastreabilidade contra inventário, catálogo comportamental e arquivos reais.
 - Separadas e verificadas referências a cenários Bxx e arquivos de testes unitários.
