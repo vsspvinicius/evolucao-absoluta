@@ -1,18 +1,11 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "11.3.0",
-  "type": "prompt-architecture-documentation-and-decision-engine",
+  "version": "11.4.0",
+  "type": "prompt-architecture-documentation-diagnostic-and-decision-engines",
   "language": "pt-BR",
-  "status": "decision-engine-and-resource-allocation-added-unit-tests-added-ci-passed-behavioral-agent-validation-pending",
+  "status": "opportunity-diagnostic-engine-added-unit-tests-added-ci-pending-behavioral-agent-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-  "directories": [
-    "architecture",
-    "prompts",
-    "docs",
-    "tests",
-    "scripts",
-    ".github/workflows"
-  ],
+  "directories": ["architecture", "prompts", "docs", "tests", "scripts", ".github/workflows"],
   "license": "UNLICENSED_PENDING_DECISION"
 }
