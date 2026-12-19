@@ -10,7 +10,8 @@ required = [
     "README.md", "CHANGELOG.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
     "docs/ARCHITECTURE.md", "docs/GOVERNANCE.md", "docs/INSTALLATION.md",
-    "docs/VERSION_HISTORY.md", "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
+    "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",
+    "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
     "tests/BEHAVIORAL_TEST_CASES.json", "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py", "tests/test_evaluate_behavioral_results.py",
     "scripts/run_behavioral_tests.py", "tests/test_run_behavioral_tests.py",
@@ -42,8 +43,8 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.4.0":
-        errors.append("manifest.json: versão não corresponde à V11.4.0")
+    if manifest.get("version") != "11.4.1":
+        errors.append("manifest.json: versão não corresponde à V11.4.1")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
