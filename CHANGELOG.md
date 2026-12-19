@@ -1,11 +1,20 @@
 # Changelog
 
+## [11.1.2] - 2026-12-18
+- Adicionado comparador de duas baterias comportamentais completas e pontuadas.
+- Comparação por execução, oito dimensões, pontuação total e falhas críticas.
+- Qualquer queda em dimensão é sinalizada como regressão, mesmo se o total não cair.
+- Nova falha crítica também sinaliza regressão; falha crítica resolvida pode ser registrada como melhoria.
+- Entradas incompletas, duplicadas ou com pontuações inválidas são bloqueadas.
+- Adicionados dez testes unitários e documentação de interpretação/comparabilidade.
+- Não declara superioridade universal e não substitui revisão técnica de arquitetura, custos ou complexidade.
+
 ## [11.1.1] - 2026-12-18
 - Executor passa a registrar proveniência completa por evidência: hashes do prompt e catálogo, commit declarado, modelo/versão, plataforma e timestamp.
 - Configuração de retomada passa a incluir commit declarado e rejeita checkpoints com configuração incompatível.
 - Adicionado auditor somente leitura para comparar hashes locais, metadados do ambiente e evidências individuais.
 - Incluída opção para comparar o commit declarado com o HEAD Git local.
-- Adicionados oito testes unitários de proveniência; execução/CI ainda aguardam confirmação.
+- Adicionados oito testes unitários de proveniência.
 - Evidências anteriores sem os novos metadados permanecem históricas e não devem ser editadas para simular proveniência.
 
 ## [11.1.0] - 2026-12-18
