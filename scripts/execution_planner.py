@@ -33,6 +33,8 @@ def build_plan(data):
             errors.append(f"{tid}: requires_authorization deve ser booleano.")
         if t.get("risk_level","normal") not in {"low","normal","high","critical"}:
             errors.append(f"{tid}: risk_level inválido.")
+        elif t.get("risk_level","normal") in {"high","critical"} and t.get("requires_authorization") is not True:
+            errors.append(f"{tid}: risco alto/crítico exige autorização explícita.")
     if errors:return {"status":"BLOCKED","errors":errors}
     for tid,t in by_id.items():
         for dep in t.get("depends_on",[]):
@@ -98,7 +100,7 @@ def apply_events(plan,events):
             task["state"]="blocked" if action=="block" else "failed"
             task["last_reason"]=reason
         out["execution_events"].append(event)
-    if errors:return {"status":"BLOCKED","errors":errors,"plan":out}
+    if errors:return {"status":"BLOCKED","errors":errors,"plan":json.loads(json.dumps(plan)),"applied_events":0}
     out["status"]="COMPLETED" if all(t["state"]=="completed" for t in out["tasks"]) else "IN_PROGRESS" if any(t["state"]=="in_progress" for t in out["tasks"]) else "REVIEW_REQUIRED"
     out["execution_claim"]="Estados refletem eventos registrados; evidências e autorizações não foram autenticadas pelo motor."
     return out
