@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.1.0] - 2026-12-18
+- Adicionado criador/verificador de âncoras de integridade para ledgers de evidências.
+- Âncora registra SHA-256 do arquivo ledger, head_hash, event_count, timestamp UTC e commit opcional declarado.
+- Criação exclusiva impede sobrescrita; verificação confere integridade, metadados e referência relativa confinada.
+- Documentados modelos de confiança, preservação externa e limites de autenticidade; nenhuma assinatura digital é simulada.
+- Adicionados testes unitários de integridade, divergência, traversal, timestamp e proteção contra sobrescrita.
+- CI e validação comportamental do agente permanecem pendentes de confirmação.
+
 ## [11.0.9] - 2026-12-18
 - Adicionado livro-razão de evidências com encadeamento SHA-256 por evento.
 - Incluídos comandos separados para criação sem sobrescrita e verificação da cadeia.
