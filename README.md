@@ -40,7 +40,8 @@ Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md)
 Consulte `tests/BEHAVIORAL_TEST_CASES.json` para os 14 cenários e `tests/BEHAVIORAL_RESULTS_TEMPLATE.json` para o modelo de avaliação. O avaliador calcula a pontuação dos registros preenchidos; não chama um modelo e não autentica a veracidade das evidências.
 
 ## Auditoria arquitetural — V11.2.0
-O inventário `architecture/capability_map.json` descreve 12 capacidades e suas dependências. Execute `python scripts/audit_architecture.py`. Consulte [Auditoria arquitetural](docs/ARCHITECTURE_CAPABILITY_AUDIT.md).
+O inventário `architecture/capability_map.json` descreve 12 capacidades e suas dependências. Execute `python scripts/audit_traceability.py
+python scripts/audit_architecture.py`. Consulte [Auditoria arquitetural](docs/ARCHITECTURE_CAPABILITY_AUDIT.md).
 
 ## Decisão e alocação de recursos — V11.3.0
 O motor `scripts/decision_engine.py` pontua propostas e sugere um portfólio dentro de um orçamento de esforço, respeitando dependências e excluindo itens que exigem autorização. Consulte [Motor de decisão](docs/DECISION_ENGINE.md).
@@ -55,8 +56,8 @@ python scripts/decision_engine.py opportunity-proposals.json
 
 Consulte [Diagnóstico de oportunidades e gargalos](docs/OPPORTUNITY_DIAGNOSTIC.md). O sistema não descobre fatos autonomamente, não comprova causas e não executa propostas.
 
-## Rastreabilidade histórica — V11.5.0
-A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades atuais aos princípios das versões V1–V11, requisitos, artefatos, testes, critérios e lacunas. Consulte [Matriz de rastreabilidade](docs/CAPABILITY_TRACEABILITY.md). A associação histórica é inicial e não substitui fontes primárias ausentes.
+## Rastreabilidade histórica — V11.5.1
+A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades atuais aos princípios das versões V1–V11, requisitos, artefatos, testes, critérios e lacunas. Consulte [Matriz de rastreabilidade](docs/CAPABILITY_TRACEABILITY.md). A associação histórica é inicial e não substitui fontes primárias ausentes. O auditor `scripts/audit_traceability.py` confere IDs, arquivos, cenários e estados de evidência; consulte [Auditoria cruzada](docs/TRACEABILITY_AUDIT.md).
 
 ## Auditoria integral e roadmap — V11.4.1
 A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
