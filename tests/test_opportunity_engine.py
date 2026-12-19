@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("opportunity_engine", ROOT / "scripts/opportunity_engine.py")
 ENGINE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(ENGINE)
+DECISION_SPEC = importlib.util.spec_from_file_location("decision_engine", ROOT / "scripts/decision_engine.py")
+DECISION = importlib.util.module_from_spec(DECISION_SPEC)
+DECISION_SPEC.loader.exec_module(DECISION)
 DATA = json.loads((ROOT / "architecture/opportunity_diagnostic.example.json").read_text(encoding="utf-8"))
 INVENTORY = json.loads((ROOT / "architecture/capability_map.json").read_text(encoding="utf-8"))
 
@@ -23,6 +26,12 @@ class OpportunityEngineTests(unittest.TestCase):
         self.assertEqual(payload["schema_version"], "1.0")
         self.assertEqual(len(payload["proposals"]), len(DATA["opportunities"]))
         self.assertTrue(all("evidence_note" in p for p in payload["proposals"]))
+
+    def test_generated_proposals_are_accepted_by_decision_engine(self):
+        result = ENGINE.diagnose(DATA, INVENTORY)
+        decision = DECISION.evaluate(result["decision_engine_input"])
+        self.assertNotEqual(decision["status"], "BLOCKED")
+        self.assertLessEqual(decision["portfolio"]["total_effort"], DATA["budget"])
 
     def test_hypothesis_is_not_promoted_to_fact(self):
         result = ENGINE.diagnose(DATA, INVENTORY)
