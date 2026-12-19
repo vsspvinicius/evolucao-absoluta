@@ -1,3 +1,11 @@
+## [12.0.0] - 2026-12-19
+- Adicionado núcleo central de orquestração orientado a missão.
+- Integra pipeline de diagnóstico/decisão/resultados, planejador de execução e monitor de estados.
+- Introduz relatório unificado com etapas, bloqueios e fronteira explícita de autorização.
+- Adicionados seis testes unitários, contrato de missão de exemplo e documentação.
+- Não executa tarefas externas, não concede autorizações e não autentica evidências.
+- O núcleo coordena motores determinísticos; não constitui runtime autônomo geral.
+
 ## [11.9.0] - 2026-12-19
 - Adicionado monitor de estados de tarefas e análise de dependentes transitivos.
 - Identifica tarefas bloqueadas/falhas, pré-requisitos pendentes e motivos ausentes.
