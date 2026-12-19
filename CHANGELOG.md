@@ -1,5 +1,14 @@
 # Changelog
 
+## [11.4.0] - 2026-12-19
+- Adicionado sistema de diagnóstico de oportunidades com observações rastreáveis, classificação de evidências e confiança conservadora.
+- Separados problema observado, hipótese de causa e mudança proposta.
+- Adicionada análise de alavancagem estrutural por dependentes transitivos no grafo de capacidades, explicitamente distinta de gargalo operacional medido.
+- Adicionada geração de propostas compatíveis com o motor V11.3.0.
+- Incluídos limites de entrada, validação de referências, fontes e classificações.
+- Adicionados doze testes unitários e documentação.
+- O sistema não descobre fatos autonomamente, não comprova causas e não executa mudanças.
+
 ## [11.3.0] - 2026-12-19
 - Adicionado motor determinístico para pontuar propostas de melhoria por impacto, urgência, confiança, alavancagem, alinhamento estratégico, esforço e risco.
 - Adicionada seleção de portfólio dentro de orçamento, respeitando dependências entre propostas.
@@ -10,7 +19,7 @@
 - O resultado é uma recomendação para decisão humana, não autorização de execução.
 
 ## [11.2.0] - 2026-12-18
-- Adicionado inventário arquitetural com 12 capacidades, IDs estáveis, responsabilidades, requisitos, criticidade, dependências e casos de teste associados.
+- Adicionado inventário arquitetural com 12 capacidades, IDs estáveis, responsabilidades, criticidade, dependências e casos de teste associados.
 - Adicionado auditor estrutural para detectar IDs duplicados, dependências inexistentes, ciclos e referências de teste inválidas.
 - Incluída análise de dependentes diretos e impacto transitivo para avaliar consequências de alterações.
 - Incluídos indicadores simples de escala e alertas para revisão humana de redundância/cobertura.
