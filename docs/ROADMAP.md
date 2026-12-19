@@ -7,7 +7,7 @@ Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orienta
 - [x] Auditar referências cruzadas entre capacidades, artefatos, cenários e testes unitários; auditoria semântica e revisão por fontes primárias continuam abertas.
 - [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
 - [ ] Executar a bateria comportamental em ambiente autorizado e viável; não exigir execução local completa no equipamento de recursos limitados.
-- [ ] Registrar resultados previstos e observados de decisões/melhorias, com baseline e proveniência.
+- [x] Criar motor determinístico para registrar e comparar resultados previstos/observados, baseline e proveniência; a coleta e medição de resultados reais permanece pendente.
 - [ ] Definir ciclo de execução com autorização, verificação, rollback e medição.
 
 ## P1 — Segurança, confiabilidade e observabilidade
