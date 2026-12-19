@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.0.9] - 2026-12-18
+- Adicionado livro-razão de evidências com encadeamento SHA-256 por evento.
+- Incluídos comandos separados para criação sem sobrescrita e verificação da cadeia.
+- Ledger relaciona caso, execução, evidência, digest e metadados de contexto disponíveis.
+- Documentada a necessidade de ancoragem externa do hash final para maior resistência a reescrita integral.
+- Adicionados testes unitários; CI e validação comportamental permanecem pendentes de confirmação.
+
 ## [11.0.8] - 2026-12-18
 - Adicionado auditor somente leitura para integridade, completude e consistência de evidências comportamentais.
 - Incluídos controles de SHA-256, metadados, referências confinadas ao diretório, ausências e duplicidades.
