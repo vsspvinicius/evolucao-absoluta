@@ -96,7 +96,7 @@ def empty_record(case_id, run_number, evidence_path, evidence_sha256):
     }
 
 
-def validate_existing_evidence(path, case, run_number, model, prompt_hash):
+def validate_existing_evidence(path, case, run_number, model, prompt_hash, catalog_hash, commit):
     if not path.is_file():
         raise ValueError("Checkpoint inconsistente: evidência ausente: " + str(path))
     evidence = load_json(path)
@@ -104,6 +104,8 @@ def validate_existing_evidence(path, case, run_number, model, prompt_hash):
             evidence.get("run") != run_number or
             evidence.get("model") != model or
             evidence.get("prompt_sha256") != prompt_hash or
+            evidence.get("catalog_sha256") != catalog_hash or
+            evidence.get("commit_under_test") != commit or
             evidence.get("scenario_input") != case["input"] or
             not isinstance(evidence.get("response"), str)):
         raise ValueError("Evidência existente não corresponde ao cenário/configuração: " + str(path))
@@ -122,6 +124,7 @@ def run(args):
     catalog_hash = sha256_file(catalog_path)
     evidence_dir = Path(args.evidence_dir)
     output_path = Path(args.output)
+    commit_under_test = args.commit or "NAO_INFORMADO"
     config = {
         "platform": args.platform,
         "model": args.model,
@@ -129,6 +132,7 @@ def run(args):
         "temperature": 0,
         "prompt_sha256": prompt_hash,
         "catalog_sha256": catalog_hash,
+        "commit_under_test": commit_under_test,
     }
 
     if args.resume:
@@ -136,7 +140,7 @@ def run(args):
             raise ValueError("--resume solicitado, mas o arquivo de checkpoint não existe: " + str(output_path))
         output = load_json(output_path)
         if output.get("environment", {}).get("checkpoint_config") != config:
-            raise ValueError("Configuração incompatível com o checkpoint. Não altere modelo, endpoint, prompt ou catálogo ao retomar.")
+            raise ValueError("Configuração incompatível com o checkpoint. Não altere modelo, endpoint, prompt, catálogo ou commit ao retomar.")
         records = output.get("results")
         if not isinstance(records, list):
             raise ValueError("Checkpoint inválido: results não é uma lista.")
@@ -144,9 +148,9 @@ def run(args):
         if output_path.exists():
             raise FileExistsError("Arquivo de resultados já existe. Use --resume ou escolha outro --output: " + str(output_path))
         output = {
-            "schema_version": "1.1",
+            "schema_version": "1.2",
             "prompt_version": "V11",
-            "commit_under_test": args.commit or "NAO_INFORMADO",
+            "commit_under_test": commit_under_test,
             "environment": {
                 **config,
                 "checkpoint_config": config,
@@ -174,7 +178,7 @@ def run(args):
         if key in record_index:
             if not args.resume:
                 raise FileExistsError("Registro já existe; use --resume: " + str(key))
-            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash)
+            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test)
             recorded_hash = record_index[key].get("evidence_sha256")
             if recorded_hash != sha256_file(evidence_path):
                 raise ValueError("Digest da evidência ausente ou divergente no checkpoint: " + str(key))
@@ -185,7 +189,7 @@ def run(args):
         if evidence_path.exists():
             if not args.resume:
                 raise FileExistsError("Evidência já existe; use --resume ou escolha outro diretório: " + str(evidence_path))
-            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash)
+            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test)
             record = empty_record(case["id"], run_number, evidence_path, sha256_file(evidence_path))
             records.append(record)
             record_index[key] = record
@@ -202,8 +206,11 @@ def run(args):
             "case_id": case["id"], "run": run_number,
             "captured_at_utc": datetime.now(timezone.utc).isoformat(),
             "platform": args.platform, "base_url": args.base_url,
-            "model": args.model, "temperature": 0,
+            "model": args.model, "model_version": args.model_version or "NAO_INFORMADA",
+            "temperature": 0, "prompt_version": "V11",
             "prompt_file": str(prompt_path), "prompt_sha256": prompt_hash,
+            "catalog_file": str(catalog_path), "catalog_sha256": catalog_hash,
+            "commit_under_test": commit_under_test,
             "scenario_input": case["input"], "response": response_text,
             "usage": usage,
             "note": "Resposta bruta capturada; não avaliada nem validada.",
