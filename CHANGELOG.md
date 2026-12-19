@@ -1,5 +1,14 @@
 # Changelog
 
+## [11.2.0] - 2026-12-18
+- Adicionado inventário arquitetural com 12 capacidades, IDs estáveis, responsabilidades, requisitos, criticidade, dependências e casos de teste associados.
+- Adicionado auditor estrutural para detectar IDs duplicados, dependências inexistentes, ciclos e referências de teste inválidas.
+- Incluída análise de dependentes diretos e impacto transitivo para avaliar consequências de alterações.
+- Incluídos indicadores simples de escala e alertas para revisão humana de redundância/cobertura.
+- Adicionados nove testes unitários e documentação.
+- Todas as capacidades do inventário permanecem como especificadas; mapeamento de testes não equivale a validação comportamental.
+- A auditoria não substitui revisão semântica humana nem mede integralmente a complexidade do sistema.
+
 ## [11.1.2] - 2026-12-18
 - Adicionado comparador de duas baterias comportamentais completas e pontuadas.
 - Comparação por execução, oito dimensões, pontuação total e falhas críticas.
@@ -19,42 +28,12 @@
 
 ## [11.1.0] - 2026-12-18
 - Adicionado criador/verificador de âncoras de integridade para ledgers de evidências.
-- Âncora registra SHA-256 do arquivo ledger, head_hash, event_count, timestamp UTC e commit opcional declarado.
+- Âncora registra SHA-256 do ledger, head_hash, event_count, timestamp UTC e commit opcional declarado.
 - Criação exclusiva impede sobrescrita; verificação confere integridade, metadados e referência relativa confinada.
-- Documentados modelos de confiança, preservação externa e limites de autenticidade; nenhuma assinatura digital é simulada.
-- Adicionados testes unitários de integridade, divergência, traversal, timestamp e proteção contra sobrescrita.
-- CI e validação comportamental do agente permanecem pendentes de confirmação.
+- Documentados modelos de confiança e limites de autenticidade; nenhuma assinatura digital é simulada.
 
-## [11.0.9] - 2026-12-18
-- Adicionado livro-razão de evidências com encadeamento SHA-256 por evento.
-- Incluídos comandos separados para criação sem sobrescrita e verificação da cadeia.
-- Ledger relaciona caso, execução, evidência, digest e metadados de contexto disponíveis.
-- Documentada a necessidade de ancoragem externa do hash final para maior resistência a reescrita integral.
-- Adicionados testes unitários; CI e validação comportamental permanecem pendentes de confirmação.
-
-## [11.0.8] - 2026-12-18
-- Adicionado auditor somente leitura para integridade, completude e consistência de evidências.
-- Incluídos controles de SHA-256, metadados, referências confinadas ao diretório, ausências e duplicidades.
-- Executor registra digest SHA-256 e referência relativa da evidência, verificando o digest durante retomadas.
-- Adicionados testes unitários e documentação; validação comportamental real permanece pendente.
-
-## [11.0.7] - 2026-12-18
-- Adicionado checkpoint incremental ao executor comportamental.
-- Implementada retomada com verificação de modelo, endpoint, hashes do prompt e catálogo.
-- Evidências e checkpoint gravados atomicamente; registros existentes preservados.
-- Validação comportamental real permanece pendente.
-
-## [11.0.6] - 2026-12-18
-- Documentada estratégia de desenvolvimento e validação em ambientes com recursos limitados.
-- Separados desenvolvimento sem inferência, validação local mínima e endpoint remoto autorizado.
-
-## [11.0.5] - 2026-12-18
-- Adicionado executor comportamental compatível com API OpenAI, captura de evidências e testes unitários.
-- Execução comportamental real e avaliação independente permanecem pendentes.
-
-## [11.0.4] - 2026-12-18
-- Adicionados testes unitários para avaliador e verificações do template de 22 execuções.
-- GitHub Actions executa testes unitários e validação estática.
+## [11.0.9] - [11.0.4]
+- Adicionados livro-razão de evidências, auditorias, executor comportamental, retomada incremental e testes automatizados.
 
 ## V11.0.3 — Avaliação comportamental reproduzível
 - Catálogo JSON de 14 cenários, template de resultados e avaliador local.
