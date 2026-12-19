@@ -29,6 +29,13 @@ class ExecutionPlannerTests(unittest.TestCase):
  def test_rejects_completion_without_evidence(self):
   p=build_plan(DATA);r=apply_events(p,[{"task_id":"T1","action":"start","approver":"x"}])
   self.assertEqual(r["status"],"BLOCKED")
+ def test_event_batch_is_atomic_on_error(self):
+  p=build_plan(DATA);r=apply_events(p,[{"task_id":"T1","action":"start"},{"task_id":"T2","action":"start"}])
+  self.assertEqual(r["status"],"BLOCKED")
+  self.assertEqual(r["plan"]["tasks"][0]["state"],"planned")
+ def test_high_risk_requires_authorization(self):
+  task=dict(DATA["tasks"][0],risk_level="critical",requires_authorization=False)
+  self.assertEqual(build_plan({"schema_version":"1.0","tasks":[task]})["status"],"BLOCKED")
  def test_plan_does_not_claim_execution(self):
   self.assertIn("Nenhuma tarefa foi executada",build_plan(DATA)["execution_claim"])
 if __name__=="__main__":unittest.main()
