@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade histórica — V1 a V11
 
-**Versão do projeto:** V11.5.0  
+**Versão do projeto:** V12.0.0  
 **Natureza:** rastreabilidade documental inicial, sujeita a revisão por fontes primárias.
 
 ## Objetivo
