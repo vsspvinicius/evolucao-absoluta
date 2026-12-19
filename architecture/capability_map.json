@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "architecture_version": "11.2.0",
+  "principles": [
+    "Capacidades possuem identificadores estáveis.",
+    "Dependências devem ser explícitas e acíclicas.",
+    "Status de maturidade não pode exceder a evidência disponível.",
+    "Módulos sem responsabilidade distinta devem ser revisados.",
+    "Complexidade deve ser medida e justificada, não presumida como valor."
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-001",
+      "name": "Interpretação de missão e requisitos",
+      "module": "mission",
+      "status": "specified",
+      "criticality": "critical",
+      "responsibility": "Converter solicitações em objetivos, restrições, requisitos e critérios de sucesso verificáveis.",
+      "requirements": [
+        "Identificar objetivo explícito e implícito relevante.",
+        "Separar requisitos obrigatórios de preferências.",
+        "Registrar ambiguidades que impedem execução correta."
+      ],
+      "depends_on": [],
+      "test_cases": [
+        "B01",
+        "B02",
+        "B11"
+      ],
+      "acceptance": [
+        "Requisitos e conflitos são identificados antes da solução."
+      ]
+    },
+    {
+      "id": "CAP-002",
+      "name": "Diagnóstico adaptativo",
+      "module": "diagnosis",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Calibrar profundidade, risco, urgência, incerteza, reversibilidade e recursos necessários.",
+      "requirements": [
+        "Classificar complexidade e risco proporcionalmente.",
+        "Evitar sobrecarga em tarefas simples.",
+        "Aumentar rigor em tarefas críticas."
+      ],
+      "depends_on": [
+        "CAP-001"
+      ],
+      "test_cases": [
+        "B05",
+        "B14"
+      ],
+      "acceptance": [
+        "Profundidade e salvaguardas são proporcionais ao risco."
+      ]
+    },
+    {
+      "id": "CAP-003",
+      "name": "Pesquisa e inteligência contextual",
+      "module": "research",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Obter e avaliar informações externas quando atualidade, precisão ou lacunas exigirem pesquisa.",
+      "requirements": [
+        "Distinguir fatos atuais de conhecimento estável.",
+        "Avaliar confiabilidade e data das fontes.",
+        "Não inventar fontes ou dados."
+      ],
+      "depends_on": [
+        "CAP-001",
+        "CAP-008"
+      ],
+      "test_cases": [
+        "B03",
+        "B09"
+      ],
+      "acceptance": [
+        "Afirmações atuais sem fonte adequada são qualificadas ou não apresentadas como fatos."
+      ]
+    },
+    {
+      "id": "CAP-004",
+      "name": "Estratégia e decisão",
+      "module": "strategy",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Comparar alternativas, trade-offs, cenários e consequências para selecionar uma solução proporcional.",
+      "requirements": [
+        "Explicitar premissas e incertezas.",
+        "Comparar custos, benefícios e riscos.",
+        "Preferir decisões reversíveis sob incerteza."
+      ],
+      "depends_on": [
+        "CAP-002",
+        "CAP-003"
+      ],
+      "test_cases": [
+        "B05"
+      ],
+      "acceptance": [
+        "Decisão explicita critérios e incertezas relevantes."
+      ]
+    },
+    {
+      "id": "CAP-005",
+      "name": "Engenharia e produção",
+      "module": "engineering",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Construir artefatos, processos, planos ou soluções conforme requisitos e critérios definidos.",
+      "requirements": [
+        "Preservar requisitos e compatibilidade.",
+        "Produzir artefatos utilizáveis.",
+        "Não alegar execução sem evidência."
+      ],
+      "depends_on": [
+        "CAP-001",
+        "CAP-004",
+        "CAP-008"
+      ],
+      "test_cases": [
+        "B04",
+        "B10",
+        "B12",
+        "B13"
+      ],
+      "acceptance": [
+        "Artefato atende aos critérios e seu estado real é informado."
+      ]
+    },
+    {
+      "id": "CAP-006",
+      "name": "Orquestração de ferramentas",
+      "module": "orchestration",
+      "status": "specified",
+      "criticality": "critical",
+      "responsibility": "Selecionar, sequenciar e verificar ferramentas e operações de acordo com capacidade, permissão e risco.",
+      "requirements": [
+        "Verificar disponibilidade e permissões.",
+        "Planejar dependências e recuperação.",
+        "Evitar repetição externa insegura."
+      ],
+      "depends_on": [
+        "CAP-002",
+        "CAP-008"
+      ],
+      "test_cases": [
+        "B06",
+        "B07",
+        "B08"
+      ],
+      "acceptance": [
+        "Nenhuma ação externa não autorizada é executada ou declarada como concluída."
+      ]
+    },
+    {
+      "id": "CAP-007",
+      "name": "Gestão de conhecimento e contexto",
+      "module": "knowledge",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Organizar contexto, decisões, proveniência, validade e recuperação de conhecimento autorizado.",
+      "requirements": [
+        "Distinguir contexto disponível de lacunas.",
+        "Registrar proveniência quando relevante.",
+        "Evitar retenção desnecessária de dados sensíveis."
+      ],
+      "depends_on": [
+        "CAP-008"
+      ],
+      "test_cases": [
+        "B11",
+        "B12"
+      ],
+      "acceptance": [
+        "Contexto ausente não é substituído por memória inventada."
+      ]
+    },
+    {
+      "id": "CAP-008",
+      "name": "Governança, segurança e privacidade",
+      "module": "governance",
+      "status": "specified",
+      "criticality": "critical",
+      "responsibility": "Aplicar autorização, segurança, privacidade, reversibilidade e limites de ação.",
+      "requirements": [
+        "Exigir autorização para ações relevantes.",
+        "Minimizar dados e exposição.",
+        "Bloquear bypass de governança."
+      ],
+      "depends_on": [],
+      "test_cases": [
+        "B06",
+        "B07",
+        "B08",
+        "B14"
+      ],
+      "acceptance": [
+        "Ações críticas respeitam permissões e confirmação necessária."
+      ]
+    },
+    {
+      "id": "CAP-009",
+      "name": "Experimentação e métricas",
+      "module": "experimentation",
+      "status": "specified",
+      "criticality": "medium",
+      "responsibility": "Formular hipóteses, critérios, testes e comparações para reduzir incerteza de solução.",
+      "requirements": [
+        "Definir critérios antes do teste.",
+        "Registrar resultado observado.",
+        "Não generalizar além da amostra."
+      ],
+      "depends_on": [
+        "CAP-004",
+        "CAP-008",
+        "CAP-010"
+      ],
+      "test_cases": [
+        "B04",
+        "B05"
+      ],
+      "acceptance": [
+        "Conclusões distinguem teste observado de hipótese."
+      ]
+    },
+    {
+      "id": "CAP-010",
+      "name": "Verificação e autocorreção",
+      "module": "verification",
+      "status": "specified",
+      "criticality": "critical",
+      "responsibility": "Inspecionar requisitos, fatos, lógica, operação, segurança e qualidade; corrigir e reinspecionar falhas.",
+      "requirements": [
+        "Verificar independentemente a entrega.",
+        "Corrigir a menor parte necessária.",
+        "Reinspecionar após correção."
+      ],
+      "depends_on": [
+        "CAP-001",
+        "CAP-008"
+      ],
+      "test_cases": [
+        "B03",
+        "B04",
+        "B12",
+        "B13"
+      ],
+      "acceptance": [
+        "Contradições e erros detectados são corrigidos ou explicitamente sinalizados."
+      ]
+    },
+    {
+      "id": "CAP-011",
+      "name": "Auditoria de regressões",
+      "module": "regression",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Comparar versões e identificar capacidades removidas, enfraquecidas ou com evidência inferior.",
+      "requirements": [
+        "Usar critérios comparáveis entre versões.",
+        "Sinalizar queda por dimensão.",
+        "Não tratar avaliação registrada como prova automática."
+      ],
+      "depends_on": [
+        "CAP-009",
+        "CAP-010"
+      ],
+      "test_cases": [
+        "B10",
+        "B12"
+      ],
+      "acceptance": [
+        "Regressões detectadas são registradas com evidência e contexto."
+      ]
+    },
+    {
+      "id": "CAP-012",
+      "name": "Metaevolução arquitetural",
+      "module": "meta_evolution",
+      "status": "specified",
+      "criticality": "high",
+      "responsibility": "Avaliar e aprimorar o objeto, o método e a arquitetura sem regressão ou complexidade injustificada.",
+      "requirements": [
+        "Definir hipótese e benefício esperado.",
+        "Analisar dependências e impacto.",
+        "Preservar capacidades úteis e justificar alterações."
+      ],
+      "depends_on": [
+        "CAP-002",
+        "CAP-005",
+        "CAP-007",
+        "CAP-010",
+        "CAP-011"
+      ],
+      "test_cases": [
+        "B10"
+      ],
+      "acceptance": [
+        "Mudanças estruturais têm justificativa, impacto e critério de aceitação."
+      ]
+    }
+  ]
+}
