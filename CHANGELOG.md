@@ -1,3 +1,11 @@
+## [11.5.1] - 2026-12-19
+- Adicionado auditor cruzado da matriz de rastreabilidade contra inventário, catálogo comportamental e arquivos reais.
+- Separadas e verificadas referências a cenários Bxx e arquivos de testes unitários.
+- Bloqueados estados de evidência inválidos e referências quebradas; mantida validação comportamental global pendente.
+- Adicionados cinco testes unitários e documentação.
+- Corrigida a validação estática para reconhecer a versão 11.5.1 e executar a auditoria cruzada.
+- A auditoria confirma consistência referencial, não comprova implementação semântica nem comportamento real do agente.
+
 # Changelog
 
 ## [11.5.0] - 2026-12-19
