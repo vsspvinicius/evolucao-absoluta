@@ -1,0 +1,14 @@
+{
+  "mission_id": "MISSION-EX-001",
+  "objective": "Analisar oportunidades, priorizar melhorias e preparar um plano auditável de trabalho.",
+  "constraints": [
+    "Não executar ações externas",
+    "Não assumir custos ou compromissos",
+    "Exigir autorização humana para ações de risco"
+  ],
+  "success_criteria": [
+    "Diagnóstico e decisão rastreáveis",
+    "Dependências explícitas",
+    "Nenhuma alegação de execução sem evidência"
+  ]
+}
