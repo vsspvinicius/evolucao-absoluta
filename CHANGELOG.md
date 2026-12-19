@@ -1,3 +1,12 @@
+## [11.8.0] - 2026-12-19
+- Adicionado planejador de execução controlada com ordenação topológica de tarefas.
+- Criada máquina de estados para autorização, início, conclusão, bloqueio e falha.
+- Dependências devem estar concluídas antes de iniciar tarefas dependentes.
+- Conclusão exige referência de evidência.
+- Adicionados oito testes unitários, plano de exemplo e documentação.
+- Corrigida versão esperada pelo validador estático para V11.8.0.
+- O motor não executa tarefas externas e não autentica autorizações ou evidências.
+
 ## [11.7.0] - 2026-12-19
 - Adicionado pipeline integrado para diagnóstico, decisão e análise de resultados.
 - Incluída validação de bloqueios entre etapas e referências cruzadas de propostas.
