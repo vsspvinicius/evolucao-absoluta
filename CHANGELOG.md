@@ -1,3 +1,10 @@
+## [11.7.0] - 2026-12-19
+- Adicionado pipeline integrado para diagnóstico, decisão e análise de resultados.
+- Incluída validação de bloqueios entre etapas e referências cruzadas de propostas.
+- Alertas para resultados vinculados a propostas ausentes ou não selecionadas no portfólio atual.
+- Adicionados cinco testes unitários e documentação de uso.
+- O pipeline não executa propostas, não altera pesos e não comprova causalidade.
+
 ## [11.6.0] - 2026-12-19
 - Adicionado motor determinístico de registro e comparação de resultados previstos e observados.
 - Incluídos baseline, métrica, unidade, janela, fonte, nível de evidência, confiança, efeitos colaterais e custo de oportunidade.
