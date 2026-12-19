@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "project_version": "11.5.0",
+  "project_version": "11.6.0",
   "purpose": "Rastrear princípios e capacidades históricas para capacidades atuais, artefatos, testes e evidências sem presumir validação.",
   "status_legend": {
     "specified": "Requisito descrito em prompt ou documento.",
@@ -411,18 +411,22 @@
       "artifacts": [
         "scripts/run_behavioral_tests.py",
         "scripts/compare_behavioral_versions.py",
-        "docs/BEHAVIORAL_RUNNER.md"
+        "docs/BEHAVIORAL_RUNNER.md",
+        "scripts/outcome_engine.py",
+        "docs/OUTCOME_LEARNING.md"
       ],
       "tests": [
         "tests/test_run_behavioral_tests.py",
-        "tests/test_compare_behavioral_versions.py"
+        "tests/test_compare_behavioral_versions.py",
+        "tests/test_outcome_engine.py"
       ],
       "acceptance_criteria": [
         "Conclusões distinguem teste observado de hipótese"
       ],
       "evidence_state": "unit_tested",
       "gaps": [
-        "Bateria do agente não executada; medição de resultados de melhorias ainda ausente"
+        "Bateria do agente não executada; medição de resultados de melhorias ainda ausente",
+        "Motor de resultados implementado; medições reais e avaliação longitudinal ainda não realizadas."
       ],
       "mapping_confidence": "medium"
     },
