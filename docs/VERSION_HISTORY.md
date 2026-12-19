@@ -15,5 +15,7 @@
 - **V11.2.0:** inventário de capacidades, grafo de dependências e auditoria arquitetural.
 - **V11.3.0:** motor de decisão e alocação de recursos com seleção de portfólio.
 - **V11.4.0:** diagnóstico rastreável de oportunidades, hipóteses e alavancagem estrutural.
+- **V11.4.1–V11.5.0:** auditoria evolutiva e matriz de rastreabilidade histórica.
+- **V11.5.1:** auditoria cruzada de referências, artefatos e estados de evidência.
 
 Este histórico é um resumo, não substitui prompts integrais de versões anteriores não presentes no repositório.
