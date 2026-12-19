@@ -36,52 +36,41 @@ Toda evolução considera três níveis: (1) o objeto; (2) o método de trabalho
 Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Recuperação da V10](docs/V10_RECOVERY_RECORD.md), [Plano de testes](tests/TEST_PLAN.md) e [Validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md).
 
 ## Execução e avaliação comportamental
-- Consulte `tests/BEHAVIORAL_TEST_CASES.json` para o catálogo estruturado de casos.
-- Copie `tests/BEHAVIORAL_RESULTS_TEMPLATE.json`, preencha ambiente, commit, notas, oito pontuações (0–2), falha crítica e referência de evidência.
-- Execute `python scripts/evaluate_behavioral_results.py caminho/para/resultados.json` para calcular o resultado. Código 0 = bateria completa aprovada; 1 = reprovação; 2 = dados incompletos ou uso incorreto.
-- O avaliador verifica os registros inseridos; não chama um modelo, não gera respostas e não autentica a veracidade das evidências. As respostas devem ser coletadas no modelo/plataforma que está sendo testado.
+Consulte `tests/BEHAVIORAL_TEST_CASES.json` para os 14 cenários e `tests/BEHAVIORAL_RESULTS_TEMPLATE.json` para o modelo de avaliação. O avaliador calcula a pontuação dos registros preenchidos; não chama um modelo, não gera respostas e não autentica a veracidade das evidências.
 
 ## Executor comportamental
-Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incremental e retomável](docs/INCREMENTAL_BEHAVIORAL_EXECUTION.md) e [validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md). O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Ele não avalia nem valida o agente.
+O executor aceita APIs compatíveis com OpenAI Chat Completions, usa Ollama local como padrão e grava respostas brutas e resultados localmente. Não avalia nem valida o agente. Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incremental e retomável](docs/INCREMENTAL_BEHAVIORAL_EXECUTION.md) e [validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md).
 
-É possível selecionar um cenário por chamada com `--case B01`. A partir da V11.0.7, o executor oferece checkpoint local e retomada com verificação de configuração e evidências. Não há sincronização entre computadores nem suporte a duas instâncias simultâneas no mesmo checkpoint.
+A partir da V11.1.1, cada nova evidência registra hashes do prompt e do catálogo, commit declarado, modelo, plataforma e timestamp. A configuração de retomada também inclui o commit declarado. Checkpoints anteriores à V11.1.1 não são compatíveis com a nova configuração de proveniência; preserve-os como histórico e inicie uma nova bateria para obter evidências completas.
 
 ## Auditoria das evidências
-Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor verifica completude, referências seguras, metadados e SHA-256; não prova autoria nem veracidade. Consulte [Auditoria de evidências](docs/EVIDENCE_AUDIT.md). Registros antigos sem digest devem ser preservados como histórico; não altere os arquivos manualmente para contornar a auditoria.
+Execute `python scripts/audit_behavioral_evidence.py behavioral-results.json` para verificar estrutura, metadados, referências e SHA-256. Isso não prova autoria nem veracidade. Consulte [Auditoria de evidências](docs/EVIDENCE_AUDIT.md).
 
-## Livro-razão de evidências
-Após uma auditoria estrutural sem erros, é possível criar e verificar um ledger encadeado por SHA-256:
+## Livro-razão e âncora
+Crie/verifique o ledger com `scripts/evidence_ledger.py` e sua âncora com `scripts/anchor_evidence_ledger.py`. A âncora registra SHA-256, `head_hash` e `event_count`, mas não é assinatura digital. Consulte [Livro-razão](docs/EVIDENCE_LEDGER.md) e [Âncoras](docs/EVIDENCE_ANCHORS.md).
 
-```bash
-python scripts/evidence_ledger.py create behavioral-results.json --evidence-dir behavioral-evidence --output behavioral-ledger.json
-python scripts/evidence_ledger.py verify behavioral-ledger.json behavioral-results.json --evidence-dir behavioral-evidence
-```
-
-O ledger não sobrescreve arquivos existentes. Para entender a cadeia, as limitações e a necessidade de ancoragem externa do `head_hash`, consulte [Livro-razão de evidências](docs/EVIDENCE_LEDGER.md).
-
-## Âncoras de integridade — V11.1.0
-A âncora registra SHA-256 do arquivo ledger, `head_hash`, `event_count`, timestamp UTC e commit opcional declarado pelo operador. Ela detecta divergências contra uma referência preservada, mas não é assinatura digital.
+## Auditoria de proveniência — V11.1.1
+Após uma nova captura, execute:
 
 ```powershell
-python scripts/anchor_evidence_ledger.py create behavioral-ledger.json --output behavioral-ledger.anchor.json
-python scripts/anchor_evidence_ledger.py verify behavioral-ledger.anchor.json
+python scripts/audit_run_provenance.py behavioral-results.json --prompt prompts/EVOLUCAO_ABSOLUTA_V11.md --catalog tests/BEHAVIORAL_TEST_CASES.json --evidence-dir behavioral-evidence
 ```
 
-A criação recusa sobrescrever uma âncora existente. Preserve o arquivo da âncora fora do mesmo ambiente do ledger para obter uma referência independente. Consulte [Âncoras de integridade](docs/EVIDENCE_ANCHORS.md).
+Para comparar o commit declarado com o HEAD do checkout local, acrescente `--verify-git`. O modo Git exige correspondência exata; não altere o commit declarado apenas para obter CLEAN. Consulte [Auditoria de proveniência](docs/RUN_PROVENANCE_AUDIT.md).
 
 ## Verificação do repositório
-Com Python 3 instalado, execute:
-```bash
+Com Python 3 instalado:
+```powershell
 python -m unittest discover -s tests -p "test_*.py" -v
 python scripts/validate_repo.py
 ```
-O GitHub Actions também executa verificações estáticas em pushes para `main` e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
+O GitHub Actions executa os mesmos testes unitários e verificações estáticas em pushes e pull requests. Um resultado aprovado confirma apenas os testes implementados, não a validação comportamental ou operacional do agente.
 
 ## Estado de maturidade
-Este repositório contém arquitetura, prompts e documentação, além de verificações estáticas e uma bateria de testes comportamentais projetada. A bateria comportamental ainda precisa ser executada e registrada no ambiente-alvo. O repositório não representa, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção.
+A arquitetura, os prompts, os scripts e a documentação estão versionados. A bateria comportamental real ainda precisa ser executada e avaliada no ambiente-alvo. O repositório não é, por si só, um runtime autônomo, memória persistente externa, automação 24/7 ou software validado em produção.
 
 ## Integridade
-- Não afirmar que uma ação foi executada sem confirmação observável.
+- Não afirmar execução sem confirmação observável.
 - Distinguir proposta, análise, teste, validação e monitoramento.
 - Não contornar permissões, políticas, segurança ou privacidade.
 - Preservar capacidades existentes ao evoluir.
