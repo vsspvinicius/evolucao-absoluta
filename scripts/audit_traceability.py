@@ -49,7 +49,7 @@ def audit(root=ROOT):
         for ref in tests:
             if not isinstance(ref, str):
                 errors.append(f"{cid}: referência de teste não textual: {ref!r}")
-            elif re.fullmatch(r"B\\d{2}", ref):
+            elif re.fullmatch(r"B\d{2}", ref):
                 if ref not in behavioral_ids:
                     errors.append(f"{cid}: cenário comportamental inexistente: {ref}")
             elif ref.startswith("tests/"):
