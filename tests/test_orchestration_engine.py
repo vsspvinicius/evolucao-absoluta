@@ -6,7 +6,7 @@ PLAN={"schema_version":"1.0","plan_id":"P1","tasks":[{"id":"T1","title":"Tarefa"
 class OrchestrationTests(unittest.TestCase):
  def test_integrates_pipeline_and_plan(self):
   r=orchestrate(MISSION,OPPS,INVENTORY,OUT,PLAN)
-  self.assertEqual(r["status"],"REVIEW_REQUIRED")
+  self.assertEqual(r["status"],"READY_FOR_HUMAN_REVIEW")
   self.assertEqual([x["name"] for x in r["stages"]],["mission_contract","diagnosis_decision_outcomes","execution_planning","initial_state_monitoring"])
  def test_blocks_invalid_mission(self):
   r=orchestrate({"mission_id":"","objective":"x"},OPPS,INVENTORY,OUT)
