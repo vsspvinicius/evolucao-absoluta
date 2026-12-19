@@ -1,5 +1,13 @@
 # Changelog
 
+## [11.5.0] - 2026-12-19
+- Adicionada matriz estruturada de rastreabilidade V1–V11 para as 12 capacidades atuais.
+- Documentados requisitos, artefatos, testes, critérios de aceitação, lacunas e confiança do mapeamento.
+- Registradas limitações de recuperação histórica, inclusive a ausência do prompt original integral V10.
+- Atualizados README, roadmap, manifesto e validador.
+- A matriz é rastreabilidade documental inicial; não comprova equivalência integral nem valida comportamento do agente.
+
+
 ## [11.4.1] - 2026-12-19
 - Adicionada auditoria evolutiva documental de V1 a V11.4.0, com contribuições, lacunas, riscos e limitações.
 - Adicionado roadmap priorizado que orienta consolidação, validação operacional e aprendizagem por resultados antes de expansão adicional.
