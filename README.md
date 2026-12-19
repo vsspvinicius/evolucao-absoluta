@@ -55,6 +55,9 @@ python scripts/decision_engine.py opportunity-proposals.json
 
 Consulte [Diagnóstico de oportunidades e gargalos](docs/OPPORTUNITY_DIAGNOSTIC.md). O sistema não descobre fatos autonomamente, não comprova causas e não executa propostas.
 
+## Auditoria integral e roadmap — V11.4.1
+A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
+
 ## Verificação do repositório
 ```powershell
 python -m unittest discover -s tests -p "test_*.py" -v
