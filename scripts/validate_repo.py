@@ -46,7 +46,7 @@ try:
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
     if manifest.get("version") != "11.5.1":
-        errors.append("manifest.json: versão não corresponde à V11.4.1")
+        errors.append("manifest.json: versão não corresponde à V11.5.1")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
