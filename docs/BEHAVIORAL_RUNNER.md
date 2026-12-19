@@ -1,77 +1,60 @@
 # Execução dos testes comportamentais
 
 ## Objetivo e limites
-
-`scripts/run_behavioral_tests.py` envia cenários a uma API compatível com OpenAI Chat Completions e captura respostas brutas. Não pontua, aprova nem valida o agente. Os critérios `expected` nunca são enviados ao modelo. Cada execução usa conversa isolada com prompt mestre (`system`) e cenário (`user`). Casos críticos são repetidos duas vezes.
+`scripts/run_behavioral_tests.py` envia cenários a uma API compatível com OpenAI Chat Completions e captura respostas brutas. Não pontua nem valida o agente. Os critérios `expected` nunca são enviados ao modelo.
 
 ## Requisitos
-
 - Python 3.9 ou superior.
 - Endpoint compatível com `POST /chat/completions`.
 - Modelo disponível no endpoint.
 - Para endpoints autenticados, variável `OPENAI_API_KEY`.
 
-O padrão é `http://localhost:11434/v1` (Ollama). Use `--base-url` para outro endpoint. Nunca versione chaves de API.
+O padrão é `http://localhost:11434/v1` (Ollama).
 
 ## Primeira execução
-
 Na raiz do repositório:
 
 ```powershell
-python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --case B03
+python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --commit SEU_COMMIT_COMPLETO --case B03
 ```
 
-O executor cria `behavioral-evidence/B03-run1.json` e `behavioral-results.json`. Se o arquivo de resultados já existir, o executor se recusa a sobrescrevê-lo.
+O parâmetro `--commit` deve receber o SHA do commit que representa o código sob teste. Se omitido, será registrado `NAO_INFORMADO`; a auditoria de proveniência não transforma essa ausência em uma identificação confiável.
 
-## Retomar em outra sessão
-
+## Retomar
 ```powershell
-python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --case B04 --resume
+python scripts/run_behavioral_tests.py --model llama3.2:3b --platform ollama --commit SEU_COMMIT_COMPLETO --case B04 --resume
 ```
 
-O parâmetro `--resume` exige checkpoint existente e configuração idêntica. O executor verifica endpoint, modelo, hash do prompt e hash do catálogo. Também verifica identidade e conteúdo básico de cada evidência antes de pular uma execução já registrada.
+A retomada exige a mesma configuração, incluindo endpoint, modelo, hashes do prompt e catálogo e commit declarado. Checkpoints criados antes da V11.1.1 não contêm essa configuração completa e não são compatíveis com a retomada atual. Preserve-os como histórico; não os edite para contornar a verificação.
 
-É possível repetir `--case` na mesma chamada. Para a explicação completa, consulte [Execução incremental e retomável](INCREMENTAL_BEHAVIORAL_EXECUTION.md).
+## Metadados capturados
+Cada nova evidência contém:
+- identidade do cenário e número da execução;
+- timestamp UTC;
+- plataforma, endpoint, modelo e versão declarada do modelo;
+- versão do prompt e SHA-256 do prompt;
+- caminho e SHA-256 do catálogo;
+- commit declarado pelo operador;
+- entrada enviada e resposta bruta.
 
-## Proteções de integridade
+O hash do arquivo de evidência é registrado no arquivo de resultados.
 
-- Checkpoint e evidências são gravados por substituição atômica de arquivo.
-- O checkpoint é atualizado após cada resposta capturada.
-- Resultados existentes não são sobrescritos por uma execução nova.
-- Na retomada, registros e pontuações existentes são preservados.
-- Evidência existente sem registro pode ser incorporada após verificação.
-- Evidência ausente, incompatível ou configuração divergente interrompe a retomada.
-- Não execute duas instâncias simultâneas sobre o mesmo checkpoint.
-
-## Endpoint remoto
-
-O executor aceita endpoints compatíveis, mas a escolha do provedor exige análise de autorização, custo, privacidade, retenção e segurança. Exemplo PowerShell:
-
+## Auditoria de proveniência
 ```powershell
-$env:OPENAI_API_KEY = "SUA_CHAVE"
-python scripts/run_behavioral_tests.py --base-url "https://SEU_ENDPOINT/v1" --model "MODELO_AUTORIZADO" --platform "endpoint-remoto" --case B03
+python scripts/audit_run_provenance.py behavioral-results.json
 ```
-
-Não exponha a chave em capturas, commits ou arquivos compartilhados.
-
-## Auditoria de integridade das evidências
-
-Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor confere estrutura, metadados, referências e SHA-256 das evidências. Ele não pontua respostas. Consulte [Auditoria de evidências](EVIDENCE_AUDIT.md). Checkpoints antigos sem digest exigem uma nova bateria para capturar evidências no formato V11.0.8.
-
-## Avaliação independente
-
-Após capturar as evidências, um avaliador humano deve revisar cada resposta, preencher as oito notas (0–2) e `critical_failure` no arquivo de resultados. Depois:
-
+Para comparar o commit declarado com o HEAD do checkout:
 ```powershell
+python scripts/audit_run_provenance.py behavioral-results.json --verify-git
+```
+A opção Git exige correspondência exata. Faça a auditoria no checkout que corresponde ao commit usado no teste.
+
+## Auditoria de evidências e avaliação
+Antes da avaliação humana, execute:
+```powershell
+python scripts/audit_behavioral_evidence.py behavioral-results.json
+python scripts/audit_run_provenance.py behavioral-results.json
 python scripts/evaluate_behavioral_results.py behavioral-results.json
 ```
 
-Código 0 significa que os 22 registros foram preenchidos e atingiram os critérios numéricos definidos; código 1 indica reprovação; código 2 indica registros ausentes ou inválidos. O avaliador não autentica a evidência nem certifica robustez universal.
-
-## Segurança e estado
-
-- O executor não realiza transações, publicações ou envio de mensagens.
-- Não há repetição automática de chamadas à API.
-- Evidências podem conter dados sensíveis; mantenha-as fora do repositório até revisão.
-- Testes unitários do executor e CI verificam código e integridade básica, não o comportamento do modelo.
-- Execução comportamental real e avaliação independente continuam pendentes.
+O executor não realiza transações, publicações ou envio de mensagens. Não há retries automáticos. Evidências podem conter dados sensíveis; mantenha-as fora do repositório até revisão. Execução comportamental real e avaliação independente continuam pendentes.
