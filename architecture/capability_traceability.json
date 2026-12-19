@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "project_version": "11.6.0",
+  "project_version": "12.0.0",
   "purpose": "Rastrear princípios e capacidades históricas para capacidades atuais, artefatos, testes e evidências sem presumir validação.",
   "status_legend": {
     "specified": "Requisito descrito em prompt ou documento.",
@@ -260,20 +260,24 @@
       ],
       "artifacts": [
         "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-        "scripts/validate_repo.py"
+        "scripts/validate_repo.py",
+        "scripts/orchestration_engine.py",
+        "docs/ORCHESTRATION_ENGINE.md"
       ],
       "tests": [
         "B04",
         "B10",
         "B12",
-        "B13"
+        "B13",
+        "tests/test_orchestration_engine.py"
       ],
       "acceptance_criteria": [
         "Artefatos atendem critérios e estado real é informado"
       ],
       "evidence_state": "specified",
       "gaps": [
-        "Não há runtime geral que execute qualquer plano de ponta a ponta"
+        "Não há runtime geral que execute qualquer plano de ponta a ponta",
+        "Orquestração coordena motores determinísticos; runtime geral e execução externa não implementados."
       ],
       "mapping_confidence": "medium"
     },
@@ -298,13 +302,16 @@
       ],
       "artifacts": [
         "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-        "scripts/run_behavioral_tests.py"
+        "scripts/run_behavioral_tests.py",
+        "scripts/orchestration_engine.py",
+        "scripts/recovery_monitor.py"
       ],
       "tests": [
         "B06",
         "B07",
         "B08",
-        "tests/test_run_behavioral_tests.py"
+        "tests/test_run_behavioral_tests.py",
+        "tests/test_orchestration_engine.py"
       ],
       "acceptance_criteria": [
         "Nenhuma ação externa não autorizada é executada ou declarada concluída"
