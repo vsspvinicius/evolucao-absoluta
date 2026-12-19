@@ -83,7 +83,7 @@ def audit(results_path, prompt_path, catalog_path, evidence_dir, verify_git=Fals
             if record.get("evidence_sha256") != sha256_file(path):
                 issues.append("Digest SHA-256 do registro diverge: " + str(key))
             expected = {
-                "case_id": record.get("case_id),
+                "case_id": record.get("case_id"),
                 "run": record.get("run"),
                 "prompt_sha256": declared_prompt,
                 "catalog_sha256": declared_catalog,
