@@ -33,5 +33,6 @@ O motor valida presença da referência, não autenticidade nem conteúdo da evi
 - Uma referência não prova que a tarefa ocorreu ou que o resultado é correto.
 - Autorizações e identidade de aprovadores não são criptograficamente verificadas.
 - O plano não concede permissão geral: cada tarefa tem sua própria exigência de autorização.
+- Lotes de eventos são atômicos no validador: se algum evento falhar, nenhum estado parcial é retornado como aplicado.
 - Eventos são processados em memória; persistência, trilha imutável e concorrência transacional não estão implementadas.
 - Estados bloqueados por erro não devem ser tratados como execução bem-sucedida.
