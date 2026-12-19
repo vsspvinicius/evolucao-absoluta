@@ -3,7 +3,7 @@
 Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orientativas e devem ser reavaliadas quando novas evidências surgirem.
 
 ## P0 — Fechar lacunas que impedem comprovação
-- [ ] Criar matriz de rastreabilidade V1–V11: princípio, requisito, capacidade, artefato, teste e estado de evidência.
+- [x] Criar matriz inicial de rastreabilidade V1–V11 para as 12 capacidades: princípio, requisito, artefato, teste e estado de evidência. A revisão por fontes primárias históricas permanece aberta.
 - [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
 - [ ] Executar a bateria comportamental em ambiente autorizado e viável; não exigir execução local completa no equipamento de recursos limitados.
 - [ ] Registrar resultados previstos e observados de decisões/melhorias, com baseline e proveniência.
