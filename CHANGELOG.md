@@ -1,3 +1,11 @@
+## [11.9.0] - 2026-12-19
+- Adicionado monitor de estados de tarefas e análise de dependentes transitivos.
+- Identifica tarefas bloqueadas/falhas, pré-requisitos pendentes e motivos ausentes.
+- Recomenda alternativas de recuperação sem executá-las; aprovação humana obrigatória.
+- Adicionados oito testes unitários e documentação.
+- Atualizada versão esperada no validador estático.
+- Não há telemetria em tempo real, retry, rollback ou autenticação de evidências.
+
 ## [11.8.0] - 2026-12-19
 - Adicionado planejador de execução controlada com ordenação topológica de tarefas.
 - Criada máquina de estados para autorização, início, conclusão, bloqueio e falha.
