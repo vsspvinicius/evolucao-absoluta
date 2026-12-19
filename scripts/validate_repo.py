@@ -29,6 +29,9 @@ required = [
     "docs/EVIDENCE_AUDIT.md",
     "scripts/audit_behavioral_evidence.py",
     "tests/test_audit_behavioral_evidence.py",
+    "scripts/evidence_ledger.py",
+    "tests/test_evidence_ledger.py",
+    "docs/EVIDENCE_LEDGER.md",
     "manifest.json",
 ]
 for name in required:
