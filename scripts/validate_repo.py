@@ -10,7 +10,9 @@ required = [
     "README.md", "CHANGELOG.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
     "docs/ARCHITECTURE.md", "docs/GOVERNANCE.md", "docs/INSTALLATION.md",
-    "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",\n    "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
+    "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",
+    "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
+    "scripts/audit_traceability.py", "tests/test_audit_traceability.py", "docs/TRACEABILITY_AUDIT.md",
     "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
     "tests/BEHAVIORAL_TEST_CASES.json", "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py", "tests/test_evaluate_behavioral_results.py",
@@ -43,14 +45,24 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.4.1":
+    if manifest.get("version") != "11.5.1":
         errors.append("manifest.json: versão não corresponde à V11.4.1")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
     errors.append(f"manifest.json inválido: {exc}")
 
-try:\n    trace = json.loads((ROOT / "architecture/capability_traceability.json").read_text(encoding="utf-8"))\n    ids = [item.get("capability_id") for item in trace.get("capabilities", [])]\n    if len(ids) != 12 or len(set(ids)) != 12:\n        errors.append("Matriz de rastreabilidade: esperado 12 IDs únicos")\n    if trace.get("global_validation_state") != "behavioral-agent-validation-pending":\n        errors.append("Matriz de rastreabilidade: estado global de validação inesperado")\nexcept (OSError, json.JSONDecodeError) as exc:\n    errors.append(f"Matriz de rastreabilidade inválida: {exc}")\n\nfor filename in ("architecture/improvement_proposals.example.json", "architecture/opportunity_diagnostic.example.json"):
+try:
+    trace = json.loads((ROOT / "architecture/capability_traceability.json").read_text(encoding="utf-8"))
+    ids = [item.get("capability_id") for item in trace.get("capabilities", [])]
+    if len(ids) != 12 or len(set(ids)) != 12:
+        errors.append("Matriz de rastreabilidade: esperado 12 IDs únicos")
+    if trace.get("global_validation_state") != "behavioral-agent-validation-pending":
+        errors.append("Matriz de rastreabilidade: estado global de validação inesperado")
+except (OSError, json.JSONDecodeError) as exc:
+    errors.append(f"Matriz de rastreabilidade inválida: {exc}")
+
+for filename in ("architecture/improvement_proposals.example.json", "architecture/opportunity_diagnostic.example.json"):
     try:
         payload = json.loads((ROOT / filename).read_text(encoding="utf-8"))
         if payload.get("schema_version") != "1.0":
@@ -64,4 +76,11 @@ if errors:
         print(f"- {error}")
     sys.exit(1)
 print(f"OK — {len(required)} arquivos obrigatórios, manifesto e exemplos dos motores.")
+import subprocess
+audit = subprocess.run([sys.executable, str(ROOT / "scripts/audit_traceability.py")], capture_output=True, text=True)
+if audit.returncode:
+    print(audit.stdout)
+    print(audit.stderr, file=sys.stderr)
+    sys.exit(audit.returncode)
+print("OK — auditoria cruzada de rastreabilidade aprovada.")
 print("Observação: verificações estáticas não validam comportamento real do agente.")
