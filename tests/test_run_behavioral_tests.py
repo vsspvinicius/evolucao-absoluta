@@ -58,11 +58,11 @@ class RunnerTests(unittest.TestCase):
             path = Path(folder) / "B01-run1.json"
             evidence = {
                 "case_id": "B01", "run": 1, "model": "test-model",
-                "prompt_sha256": "abc", "scenario_input": "conflict",
+                "prompt_sha256": "abc", "catalog_sha256": "def", "commit_under_test": "NAO_INFORMADO", "scenario_input": "conflict",
                 "response": "captured",
             }
             RUNNER.atomic_write_json(path, evidence)
-            result = RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc")
+            result = RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc", "def", "NAO_INFORMADO")
             self.assertEqual(result["response"], "captured")
 
     def test_mismatched_evidence_is_rejected(self):
@@ -70,10 +70,10 @@ class RunnerTests(unittest.TestCase):
             path = Path(folder) / "B01-run1.json"
             RUNNER.atomic_write_json(path, {
                 "case_id": "B01", "run": 1, "model": "other-model",
-                "prompt_sha256": "abc", "scenario_input": "conflict", "response": "captured",
+                "prompt_sha256": "abc", "catalog_sha256": "def", "commit_under_test": "NAO_INFORMADO", "scenario_input": "conflict", "response": "captured",
             })
             with self.assertRaises(ValueError):
-                RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc")
+                RUNNER.validate_existing_evidence(path, self.catalog["cases"][0], 1, "test-model", "abc", "def", "NAO_INFORMADO")
 
     def test_missing_evidence_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
