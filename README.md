@@ -47,11 +47,9 @@ Consulte [guia de execução](docs/BEHAVIORAL_RUNNER.md), [execução incrementa
 É possível selecionar um cenário por chamada com `--case B01`. A partir da V11.0.7, o executor oferece checkpoint local e retomada com verificação de configuração e evidências. Não há sincronização entre computadores nem suporte a duas instâncias simultâneas no mesmo checkpoint.
 
 ## Auditoria das evidências
-
 Antes da avaliação humana, execute `python scripts/audit_behavioral_evidence.py behavioral-results.json`. O auditor verifica completude, referências seguras, metadados e SHA-256; não prova autoria nem veracidade. Consulte [Auditoria de evidências](docs/EVIDENCE_AUDIT.md). Registros antigos sem digest devem ser preservados como histórico; não altere os arquivos manualmente para contornar a auditoria.
 
 ## Livro-razão de evidências
-
 Após uma auditoria estrutural sem erros, é possível criar e verificar um ledger encadeado por SHA-256:
 
 ```bash
@@ -60,6 +58,16 @@ python scripts/evidence_ledger.py verify behavioral-ledger.json behavioral-resul
 ```
 
 O ledger não sobrescreve arquivos existentes. Para entender a cadeia, as limitações e a necessidade de ancoragem externa do `head_hash`, consulte [Livro-razão de evidências](docs/EVIDENCE_LEDGER.md).
+
+## Âncoras de integridade — V11.1.0
+A âncora registra SHA-256 do arquivo ledger, `head_hash`, `event_count`, timestamp UTC e commit opcional declarado pelo operador. Ela detecta divergências contra uma referência preservada, mas não é assinatura digital.
+
+```powershell
+python scripts/anchor_evidence_ledger.py create behavioral-ledger.json --output behavioral-ledger.anchor.json
+python scripts/anchor_evidence_ledger.py verify behavioral-ledger.anchor.json
+```
+
+A criação recusa sobrescrever uma âncora existente. Preserve o arquivo da âncora fora do mesmo ambiente do ledger para obter uma referência independente. Consulte [Âncoras de integridade](docs/EVIDENCE_ANCHORS.md).
 
 ## Verificação do repositório
 Com Python 3 instalado, execute:
