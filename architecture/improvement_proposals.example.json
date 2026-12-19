@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "budget": 7,
+  "proposals": [
+    {
+      "id": "IMP-001",
+      "title": "Melhorar verificação independente",
+      "impact": 5,
+      "urgency": 5,
+      "confidence": 4,
+      "leverage": 5,
+      "strategic_fit": 5,
+      "effort": 4,
+      "risk": 2,
+      "status": "ready",
+      "depends_on": [],
+      "evidence_note": "Prioridade estratégica proposta; precisa de evidência comportamental."
+    },
+    {
+      "id": "IMP-002",
+      "title": "Expandir pesquisa contextual",
+      "impact": 4,
+      "urgency": 3,
+      "confidence": 3,
+      "leverage": 4,
+      "strategic_fit": 4,
+      "effort": 3,
+      "risk": 2,
+      "status": "ready",
+      "depends_on": [],
+      "evidence_note": "Hipótese de melhoria a testar."
+    },
+    {
+      "id": "IMP-003",
+      "title": "Automatizar relatório de decisões",
+      "impact": 3,
+      "urgency": 2,
+      "confidence": 4,
+      "leverage": 3,
+      "strategic_fit": 4,
+      "effort": 2,
+      "risk": 1,
+      "status": "ready",
+      "depends_on": [],
+      "evidence_note": "Estimativa inicial de baixo esforço."
+    },
+    {
+      "id": "IMP-004",
+      "title": "Criar painel de observabilidade",
+      "impact": 4,
+      "urgency": 3,
+      "confidence": 3,
+      "leverage": 5,
+      "strategic_fit": 4,
+      "effort": 4,
+      "risk": 3,
+      "status": "ready",
+      "depends_on": [
+        "IMP-001"
+      ],
+      "evidence_note": "Depende de critérios e eventos de verificação."
+    },
+    {
+      "id": "IMP-005",
+      "title": "Ativar execução externa irrestrita",
+      "impact": 5,
+      "urgency": 1,
+      "confidence": 1,
+      "leverage": 2,
+      "strategic_fit": 1,
+      "effort": 2,
+      "risk": 5,
+      "status": "authorization_required",
+      "depends_on": [],
+      "evidence_note": "Não elegível; proposta exige revisão de governança."
+    }
+  ]
+}
