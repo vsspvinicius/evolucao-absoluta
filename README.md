@@ -63,6 +63,14 @@ A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades
 ## Auditoria integral e roadmap — V11.4.1
 A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
 
+## Monitoramento e recuperação — V11.9.0
+O `scripts/recovery_monitor.py` analisa estados registrados, identifica falhas/bloqueios, dependentes afetados e recomenda alternativas de recuperação sujeitas à revisão humana. Não monitora sistemas em tempo real nem executa retries ou rollbacks. Consulte [Monitoramento e recuperação](docs/RECOVERY_MONITOR.md).
+
+```powershell
+python scripts/recovery_monitor.py
+python -m unittest tests.test_recovery_monitor -v
+```
+
 ## Planejamento de execução controlada — V11.8.0
 O `scripts/execution_planner.py` cria planos ordenados por dependências e valida eventos de autorização, início, conclusão, bloqueio e falha. Não executa tarefas externas. Consulte [Planejador de execução](docs/EXECUTION_PLANNER.md).
 
