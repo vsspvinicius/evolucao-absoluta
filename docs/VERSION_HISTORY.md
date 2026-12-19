@@ -20,3 +20,4 @@
 
 Este histórico é um resumo, não substitui prompts integrais de versões anteriores não presentes no repositório.
 - **V11.6.0:** registro e análise determinística de resultados previstos versus observados, com proveniência e revisão humana.
+- **V11.7.0:** pipeline integrado de diagnóstico de oportunidades, seleção de propostas e análise de resultados, com referências cruzadas e bloqueios por etapa.
