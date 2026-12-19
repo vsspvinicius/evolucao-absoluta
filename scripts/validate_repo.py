@@ -23,7 +23,10 @@ required = [
     "scripts/audit_run_provenance.py", "tests/test_audit_run_provenance.py",
     "docs/RUN_PROVENANCE_AUDIT.md",
     "scripts/compare_behavioral_versions.py", "tests/test_compare_behavioral_versions.py",
-    "docs/VERSION_REGRESSION_AUDIT.md", "manifest.json",
+    "docs/VERSION_REGRESSION_AUDIT.md",
+    "architecture/capability_map.json", "scripts/audit_architecture.py",
+    "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
+    "manifest.json",
 ]
 for name in required:
     path = ROOT / name
@@ -36,8 +39,8 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.1.2":
-        errors.append("manifest.json: versão não corresponde à V11.1.2")
+    if manifest.get("version") != "11.2.0":
+        errors.append("manifest.json: versão não corresponde à V11.2.0")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
@@ -68,7 +71,7 @@ except (OSError, json.JSONDecodeError, AttributeError) as exc:
 readme = ROOT / "README.md"
 if readme.exists():
     content = readme.read_text(encoding="utf-8")
-    for target in ("docs/INSTALLATION.md", "docs/GOVERNANCE.md", "CHANGELOG.md", "docs/EVIDENCE_ANCHORS.md", "docs/RUN_PROVENANCE_AUDIT.md", "docs/VERSION_REGRESSION_AUDIT.md"):
+    for target in ("docs/INSTALLATION.md", "docs/GOVERNANCE.md", "CHANGELOG.md", "docs/EVIDENCE_ANCHORS.md", "docs/RUN_PROVENANCE_AUDIT.md", "docs/VERSION_REGRESSION_AUDIT.md", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md"):
         if target not in content:
             errors.append(f"README: referência documental ausente: {target}")
 
