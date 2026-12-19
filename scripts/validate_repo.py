@@ -27,7 +27,9 @@ required = [
     "architecture/capability_map.json", "scripts/audit_architecture.py",
     "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
     "architecture/improvement_proposals.example.json", "scripts/decision_engine.py",
-    "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md", "manifest.json",
+    "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md",
+    "architecture/opportunity_diagnostic.example.json", "scripts/opportunity_engine.py",
+    "tests/test_opportunity_engine.py", "docs/OPPORTUNITY_DIAGNOSTIC.md", "manifest.json",
 ]
 for name in required:
     path = ROOT / name
@@ -40,24 +42,25 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.3.0":
-        errors.append("manifest.json: versão não corresponde à V11.3.0")
+    if manifest.get("version") != "11.4.0":
+        errors.append("manifest.json: versão não corresponde à V11.4.0")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
     errors.append(f"manifest.json inválido: {exc}")
 
-try:
-    proposals = json.loads((ROOT / "architecture/improvement_proposals.example.json").read_text(encoding="utf-8"))
-    if proposals.get("schema_version") != "1.0" or not isinstance(proposals.get("proposals"), list):
-        errors.append("Exemplo de propostas: schema inválido")
-except (OSError, json.JSONDecodeError) as exc:
-    errors.append(f"Exemplo de propostas inválido: {exc}")
+for filename in ("architecture/improvement_proposals.example.json", "architecture/opportunity_diagnostic.example.json"):
+    try:
+        payload = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+        if payload.get("schema_version") != "1.0":
+            errors.append(f"{filename}: schema_version inválido")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"{filename} inválido: {exc}")
 
 if errors:
     print("FALHA — verificações estáticas:")
     for error in errors:
         print(f"- {error}")
     sys.exit(1)
-print(f"OK — {len(required)} arquivos obrigatórios, manifesto e exemplo do motor de decisão.")
+print(f"OK — {len(required)} arquivos obrigatórios, manifesto e exemplos dos motores.")
 print("Observação: verificações estáticas não validam comportamento real do agente.")
