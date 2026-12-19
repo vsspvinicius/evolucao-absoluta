@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.4.1] - 2026-12-19
+- Adicionada auditoria evolutiva documental de V1 a V11.4.0, com contribuições, lacunas, riscos e limitações.
+- Adicionado roadmap priorizado que orienta consolidação, validação operacional e aprendizagem por resultados antes de expansão adicional.
+- Atualizados README, manifesto e validador para incluir os novos documentos.
+- Esta versão é uma consolidação documental; não adiciona runtime nem valida comportamento real do agente.
+
+
 ## [11.4.0] - 2026-12-19
 - Adicionado sistema de diagnóstico de oportunidades com observações rastreáveis, classificação de evidências e confiança conservadora.
 - Separados problema observado, hipótese de causa e mudança proposta.
