@@ -1,5 +1,14 @@
 # Changelog
 
+## [11.3.0] - 2026-12-19
+- Adicionado motor determinístico para pontuar propostas de melhoria por impacto, urgência, confiança, alavancagem, alinhamento estratégico, esforço e risco.
+- Adicionada seleção de portfólio dentro de orçamento, respeitando dependências entre propostas.
+- Propostas bloqueadas ou que exigem autorização são excluídas automaticamente.
+- Incluídos limites de entrada, validação de dados e alertas de incerteza.
+- Adicionados dez testes unitários e documentação.
+- Pontuações permanecem julgamentos fornecidos pelo operador; o motor não estima ROI nem executa propostas.
+- O resultado é uma recomendação para decisão humana, não autorização de execução.
+
 ## [11.2.0] - 2026-12-18
 - Adicionado inventário arquitetural com 12 capacidades, IDs estáveis, responsabilidades, requisitos, criticidade, dependências e casos de teste associados.
 - Adicionado auditor estrutural para detectar IDs duplicados, dependências inexistentes, ciclos e referências de teste inválidas.
@@ -24,13 +33,9 @@
 - Adicionado auditor somente leitura para comparar hashes locais, metadados do ambiente e evidências individuais.
 - Incluída opção para comparar o commit declarado com o HEAD Git local.
 - Adicionados oito testes unitários de proveniência.
-- Evidências anteriores sem os novos metadados permanecem históricas e não devem ser editadas para simular proveniência.
 
 ## [11.1.0] - 2026-12-18
 - Adicionado criador/verificador de âncoras de integridade para ledgers de evidências.
-- Âncora registra SHA-256 do ledger, head_hash, event_count, timestamp UTC e commit opcional declarado.
-- Criação exclusiva impede sobrescrita; verificação confere integridade, metadados e referência relativa confinada.
-- Documentados modelos de confiança e limites de autenticidade; nenhuma assinatura digital é simulada.
 
 ## [11.0.9] - [11.0.4]
 - Adicionados livro-razão de evidências, auditorias, executor comportamental, retomada incremental e testes automatizados.
