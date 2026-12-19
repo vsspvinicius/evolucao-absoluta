@@ -15,6 +15,7 @@ required = [
     "scripts/audit_traceability.py", "tests/test_audit_traceability.py", "docs/TRACEABILITY_AUDIT.md",
     "scripts/outcome_engine.py", "tests/test_outcome_engine.py", "architecture/outcome_records.example.json", "docs/OUTCOME_LEARNING.md",
     "scripts/pipeline_engine.py", "tests/test_pipeline_engine.py", "docs/INTEGRATED_PIPELINE.md",
+    "scripts/execution_planner.py", "tests/test_execution_planner.py", "architecture/execution_plan.example.json", "docs/EXECUTION_PLANNER.md",
     "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
     "tests/BEHAVIORAL_TEST_CASES.json", "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py", "tests/test_evaluate_behavioral_results.py",
@@ -47,8 +48,8 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "11.7.0":
-        errors.append("manifest.json: versão não corresponde à V11.7.0")
+    if manifest.get("version") != "11.8.0":
+        errors.append("manifest.json: versão não corresponde à V11.8.0")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
