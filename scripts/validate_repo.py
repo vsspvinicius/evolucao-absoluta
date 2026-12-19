@@ -13,6 +13,7 @@ required = [
     "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",
     "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
     "scripts/audit_traceability.py", "tests/test_audit_traceability.py", "docs/TRACEABILITY_AUDIT.md",
+    "scripts/outcome_engine.py", "tests/test_outcome_engine.py", "architecture/outcome_records.example.json", "docs/OUTCOME_LEARNING.md",
     "tests/TEST_PLAN.md", "tests/ACCEPTANCE_CRITERIA.md",
     "tests/BEHAVIORAL_TEST_CASES.json", "tests/BEHAVIORAL_RESULTS_TEMPLATE.json",
     "scripts/evaluate_behavioral_results.py", "tests/test_evaluate_behavioral_results.py",
@@ -62,7 +63,7 @@ try:
 except (OSError, json.JSONDecodeError) as exc:
     errors.append(f"Matriz de rastreabilidade inválida: {exc}")
 
-for filename in ("architecture/improvement_proposals.example.json", "architecture/opportunity_diagnostic.example.json"):
+for filename in ("architecture/improvement_proposals.example.json", "architecture/opportunity_diagnostic.example.json", "architecture/outcome_records.example.json"):
     try:
         payload = json.loads((ROOT / filename).read_text(encoding="utf-8"))
         if payload.get("schema_version") != "1.0":
