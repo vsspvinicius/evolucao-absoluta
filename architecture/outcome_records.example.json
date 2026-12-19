@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "record_id": "OUT-EX-001",
+      "proposal_id": "PROP-EX-001",
+      "decision_id": "DEC-EX-001",
+      "baseline": 10,
+      "baseline_note": "Tempo médio observado antes da mudança, em dias.",
+      "metric": "tempo_de_conclusao",
+      "unit": "dias",
+      "expected_value": 8,
+      "expected_unit": "dias",
+      "measurement_window": "30 dias após implementação",
+      "observed_value": 9,
+      "status": "observed",
+      "evidence_source": "substituir por caminho/identificador de relatório verificável",
+      "evidence_level": "documented",
+      "confidence": 3,
+      "measured_at": "2026-12-19T00:00:00Z",
+      "reviewer": "revisão humana pendente",
+      "side_effects": [
+        "exemplo: custo adicional ainda não quantificado"
+      ],
+      "opportunity_cost": "não avaliado",
+      "notes": "Exemplo ilustrativo; não representa resultado real."
+    }
+  ]
+}
