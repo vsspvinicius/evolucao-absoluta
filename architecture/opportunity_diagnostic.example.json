@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "budget": 7,
+  "observations": [
+    {
+      "id": "OBS-001",
+      "statement": "O inventário atual mapeia capacidades a cenários, mas não há resultados comportamentais reais avaliados.",
+      "evidence_type": "observed",
+      "source": "Estado documentado do repositório em 2026-12-19; bateria real ainda pendente.",
+      "confidence": 5,
+      "affected_capabilities": [
+        "CAP-009",
+        "CAP-010",
+        "CAP-011"
+      ]
+    },
+    {
+      "id": "OBS-002",
+      "statement": "A máquina local disponível tem recursos insuficientes para executar confortavelmente o modelo atual.",
+      "evidence_type": "observed",
+      "source": "Medição informada pelo operador: 3,92 GB RAM e uso local do modelo com 0,13 GB livres.",
+      "confidence": 5,
+      "affected_capabilities": [
+        "CAP-006",
+        "CAP-009"
+      ]
+    },
+    {
+      "id": "OBS-003",
+      "statement": "A ausência de observabilidade de execução pode dificultar localizar falhas de comportamento.",
+      "evidence_type": "hypothesis",
+      "source": "",
+      "confidence": 2,
+      "affected_capabilities": [
+        "CAP-010",
+        "CAP-011"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-001",
+      "title": "Criar protocolo de validação comportamental com ambiente remoto autorizado",
+      "problem_statement": "A arquitetura tem testes e ferramentas, mas a bateria real do agente não foi validada.",
+      "cause_hypothesis": "A restrição de recursos locais e a ausência de um ambiente alternativo acessível podem estar impedindo a validação.",
+      "proposed_change": "Definir protocolo de execução remota com orçamento, privacidade, controle de dados e evidências.",
+      "trigger_observation_ids": [
+        "OBS-001",
+        "OBS-002"
+      ],
+      "impact": 5,
+      "urgency": 5,
+      "confidence": 4,
+      "leverage": 5,
+      "strategic_fit": 5,
+      "effort": 3,
+      "risk": 3,
+      "status": "ready",
+      "depends_on": []
+    },
+    {
+      "id": "OPP-002",
+      "title": "Instrumentar observabilidade das execuções comportamentais",
+      "problem_statement": "A auditoria atual concentra-se em evidências armazenadas e metadados.",
+      "cause_hypothesis": "Eventos operacionais estruturados podem melhorar a localização de falhas.",
+      "proposed_change": "Especificar eventos mínimos, correlação e métricas de execução sem coletar dados desnecessários.",
+      "trigger_observation_ids": [
+        "OBS-003"
+      ],
+      "impact": 4,
+      "urgency": 3,
+      "confidence": 2,
+      "leverage": 4,
+      "strategic_fit": 4,
+      "effort": 3,
+      "risk": 2,
+      "status": "ready",
+      "depends_on": []
+    }
+  ]
+}
