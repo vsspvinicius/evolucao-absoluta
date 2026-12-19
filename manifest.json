@@ -1,10 +1,10 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "11.5.0",
+  "version": "11.5.1",
   "type": "prompt-architecture-documentation-diagnostic-decision-and-traceability",
   "language": "pt-BR",
-  "status": "historical-traceability-matrix-added-ci-pending-behavioral-agent-validation-pending",
+  "status": "traceability-cross-audit-added-unit-tests-and-ci-pending-behavioral-agent-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
   "directories": [
     "architecture",
