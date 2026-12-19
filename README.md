@@ -41,7 +41,8 @@ Consulte `tests/BEHAVIORAL_TEST_CASES.json` para os 14 cenários e `tests/BEHAVI
 
 ## Auditoria arquitetural — V11.2.0
 O inventário `architecture/capability_map.json` descreve 12 capacidades e suas dependências. Execute `python scripts/audit_traceability.py
-python scripts/audit_architecture.py`. Consulte [Auditoria arquitetural](docs/ARCHITECTURE_CAPABILITY_AUDIT.md).
+python scripts/audit_architecture.py
+python scripts/outcome_engine.py`. Consulte [Auditoria arquitetural](docs/ARCHITECTURE_CAPABILITY_AUDIT.md).
 
 ## Decisão e alocação de recursos — V11.3.0
 O motor `scripts/decision_engine.py` pontua propostas e sugere um portfólio dentro de um orçamento de esforço, respeitando dependências e excluindo itens que exigem autorização. Consulte [Motor de decisão](docs/DECISION_ENGINE.md).
@@ -61,6 +62,14 @@ A matriz `architecture/capability_traceability.json` relaciona as 12 capacidades
 
 ## Auditoria integral e roadmap — V11.4.1
 A auditoria [V1 a V11.4.0](docs/EVOLUTION_AUDIT_V1_TO_V11.md) revisa contribuições, lacunas e riscos desde a primeira versão. O [roadmap priorizado](docs/ROADMAP.md) muda o foco da expansão de módulos para consolidação, validação operacional e aprendizagem baseada em resultados.
+
+## Aprendizagem por resultados — V11.6.0
+O motor `scripts/outcome_engine.py` compara previsão e resultado observado, preservando baseline, unidade, janela, fonte, confiança, efeitos colaterais e revisão humana. Não coleta dados, não prova causalidade e não ajusta pesos automaticamente. Consulte [Registro e análise de resultados](docs/OUTCOME_LEARNING.md).
+
+```powershell
+python scripts/outcome_engine.py
+python -m unittest tests.test_outcome_engine -v
+```
 
 ## Verificação do repositório
 ```powershell
