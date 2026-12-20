@@ -68,13 +68,24 @@ def build_report(root=ROOT, ci_env=None):
     elif str(default_prompt) not in readme:
         warnings.append("README.md e manifest.json podem divergir sobre o prompt padrão.")
 
-    capabilities = capmap.get("capabilities", []) if isinstance(capmap, dict) else []
-    trace_entries = trace.get("capabilities", []) if isinstance(trace, dict) else []
-    test_refs = {
-        ref for item in trace_entries if isinstance(item, dict)
-        for ref in item.get("tests", []) if isinstance(item.get("tests"), list)
-        and isinstance(ref, str) and ref.startswith("tests/") and ref.endswith(".py")
-    }
+    raw_capabilities = capmap.get("capabilities", []) if isinstance(capmap, dict) else []
+    raw_trace_entries = trace.get("capabilities", []) if isinstance(trace, dict) else []
+    capabilities = raw_capabilities if isinstance(raw_capabilities, list) else []
+    trace_entries = raw_trace_entries if isinstance(raw_trace_entries, list) else []
+    if not isinstance(raw_capabilities, list):
+        errors.append("architecture/capability_map.json: capabilities deve ser uma lista.")
+    if not isinstance(raw_trace_entries, list):
+        errors.append("architecture/capability_traceability.json: capabilities deve ser uma lista.")
+    test_refs = set()
+    for item in trace_entries:
+        if not isinstance(item, dict):
+            continue
+        refs = item.get("tests", [])
+        if isinstance(refs, list):
+            test_refs.update(
+                ref for ref in refs
+                if isinstance(ref, str) and ref.startswith("tests/") and ref.endswith(".py")
+            )
     tests_dir = root / "tests"
     test_files = sorted(str(path.relative_to(root)).replace("\\", "/")
                         for path in tests_dir.glob("test_*.py")) if tests_dir.is_dir() else []
