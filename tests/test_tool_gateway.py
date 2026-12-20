@@ -67,8 +67,9 @@ class ToolGatewayTests(unittest.TestCase):
         def fail(_):
             raise RuntimeError("sensitive internal detail")
         result = dispatch(self.request, fail, self.approve)
-        self.assertEqual(result["status"], "EXECUTION_FAILED")
-        self.assertFalse(result["execution_performed"])
+        self.assertEqual(result["status"], "EXECUTION_OUTCOME_UNKNOWN")
+        self.assertTrue(result["execution_started"])
+        self.assertIsNone(result["execution_performed"])
         self.assertNotIn("sensitive internal detail", str(result))
 
     def test_approval_callback_must_return_literal_true(self):
