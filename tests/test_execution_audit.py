@@ -107,6 +107,7 @@ class ExecutionAuditTests(unittest.TestCase):
         with closing(sqlite3.connect(self.store.path)) as connection:
             connection.execute("DROP TRIGGER audit_events_no_update")
             connection.execute("UPDATE audit_events SET payload_json='{}' WHERE sequence=1")
+            connection.commit()
         self.assertEqual(self.store.verify()["status"], "BLOCKED")
         self.assertEqual(self.store.unresolved_executions()["status"], "BLOCKED")
 
