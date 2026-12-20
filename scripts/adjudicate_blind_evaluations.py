@@ -73,7 +73,9 @@ def adjudicate(packet_path,a_path,b_path,decision_path):
         else:
             if d.get("critical_failure_decision") is not None: raise ValueError("Decisão crítica não solicitada em "+bid)
             fc=left["critical_failure"]; cr=None
-        if not diff and not cd: raise ValueError("Registro sem divergência inesperado.")
+        if not diff and not cd:
+            final.append({"blind_id":bid,"case_id":pmap[bid]["case_id"],"run":pmap[bid]["run"],"evaluator_a_dimensions":left["dimensions"],"evaluator_b_dimensions":right["dimensions"],"final_dimensions":fd,"dimension_adjudications":{},"evaluator_a_critical_failure":left["critical_failure"],"evaluator_b_critical_failure":right["critical_failure"],"final_critical_failure":fc,"critical_failure_adjudication":None})
+            continue
         final.append({"blind_id":bid,"case_id":pmap[bid]["case_id"],"run":pmap[bid]["run"],"evaluator_a_dimensions":left["dimensions"],"evaluator_b_dimensions":right["dimensions"],"final_dimensions":fd,"dimension_adjudications":dr,"evaluator_a_critical_failure":left["critical_failure"],"evaluator_b_critical_failure":right["critical_failure"],"final_critical_failure":fc,"critical_failure_adjudication":cr})
     return {"schema_version":"1.0","rubric_version":"V12.2.0","packet_items":len(pmap),"evaluator_ids":[ea,eb],"adjudicator_id":adjudicator,"adjudicated_disagreement_count":len(final),"critical_failure_disagreements_resolved":sum(x["critical_failure_adjudication"] is not None for x in final),"status":"ADJUDICATED_BLIND_PENDING_UNBLINDING","records":final,"preservation_rule":"Original evaluator files remain unchanged; this report records adjudication without overwriting them."}
 def main():
