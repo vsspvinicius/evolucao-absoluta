@@ -1,7 +1,8 @@
 ## [12.9.0] — Auditoria persistente e idempotência (em validação)
 
 - Adicionado armazenamento SQLite de eventos de execução com cadeia SHA-256, triggers contra UPDATE/DELETE e verificação de integridade.
-- Gateway passa a exigir audit_store e idempotency_key; ausência de auditoria ou chave impede despacho.
+- Gateway passa a exigir ToolRegistry do runtime, audit_store e idempotency_key; ausência de registro, auditoria ou chave impede despacho.
+- Adaptadores são resolvidos por ação registrada; chamadas com ação não registrada são bloqueadas e auditadas.
 - Reutilização da chave bloqueia segundo despacho.
 - Eventos registram solicitação, decisão, aprovação, início, retorno ou resultado incerto; payload e escopo são representados por hashes para minimizar exposição.
 - Payload é validado como JSON, copiado e congelado antes da aprovação e do despacho.
