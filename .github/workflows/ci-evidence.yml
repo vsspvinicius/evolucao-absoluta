@@ -55,6 +55,7 @@ jobs:
         run: >-
           python scripts/build_provenance_record.py
           dist/ci-evidence.json dist/ci-verification.json
+          --artifact-verification dist/artifact-digest-verification.json
           --output dist/ci-provenance.json
       - name: Generate signed provenance for evidence reports
         uses: actions/attest@v4

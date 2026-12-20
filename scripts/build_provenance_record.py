@@ -19,7 +19,7 @@ def file_hash(path):
     return h.hexdigest()
 
 
-def build_record(evidence, verification, evidence_file, verification_file):
+def build_record(evidence, verification, evidence_file, verification_file, artifact_verification=None, artifact_verification_file=None):
     if evidence.get("repository") != REPOSITORY or verification.get("repository") != REPOSITORY:
         raise ValueError("Repositório divergente.")
     run = evidence.get("run")
@@ -54,6 +54,22 @@ def build_record(evidence, verification, evidence_file, verification_file):
         names.add(name)
         normalized.append({"name": name, "artifact_id": artifact_id,
                            "archive_digest": digest, "workflow_run_id": run_id})
+    archive_report = None
+    if artifact_verification is not None:
+        if artifact_verification.get("status") != "ARTIFACT_ARCHIVES_VERIFIED" or artifact_verification.get("repository") != REPOSITORY or artifact_verification.get("run_id") != run_id or artifact_verification.get("commit_sha") != commit:
+            raise ValueError("Relatório de verificação dos ZIPs não corresponde à execução/commit.")
+        verified_archives = artifact_verification.get("verified_artifacts")
+        if not isinstance(verified_archives, list) or len(verified_archives) != 6:
+            raise ValueError("Esperados seis ZIPs verificados.")
+        expected = {item["id"]: item["digest"] for item in artifacts}
+        seen = set()
+        for item in verified_archives:
+            if not isinstance(item, dict) or item.get("artifact_id") not in expected or item.get("artifact_id") in seen or item.get("sha256") != expected[item.get("artifact_id")]:
+                raise ValueError("ZIP verificado não corresponde ao artifact coletado.")
+            seen.add(item["artifact_id"])
+        if len(seen) != 6 or not artifact_verification_file:
+            raise ValueError("Relatório de ZIPs incompleto ou sem arquivo de origem.")
+        archive_report = {"status": "ARTIFACT_ARCHIVES_VERIFIED", "sha256": file_hash(artifact_verification_file)}
     return {
         "schema_version": "1.0",
         "record_type": "ci-provenance-record",
@@ -69,12 +85,13 @@ def build_record(evidence, verification, evidence_file, verification_file):
         "ci_matrix": {"status": VERIFIED, "successful_jobs": verification.get("successful_jobs"),
                       "expected_jobs": verification.get("expected_jobs")},
         "artifacts": sorted(normalized, key=lambda x: x["name"]),
+        "artifact_archive_verification": archive_report,
         "reports": [
             {"name": Path(evidence_file).name, "sha256": file_hash(evidence_file)},
             {"name": Path(verification_file).name, "sha256": file_hash(verification_file)},
-        ],
+        ] + ([{"name": Path(artifact_verification_file).name, "sha256": archive_report["sha256"]}] if archive_report else []),
         "limitations": [
-            "O digest da API identifica o ZIP do artifact; esta versão não baixa nem compara os bytes do ZIP.",
+            "A verificação de bytes dos ZIPs só é registrada quando relatório ARTIFACT_ARCHIVES_VERIFIED é fornecido.",
             "A assinatura do registro não aprova semanticamente o conteúdo nem a versão.",
             "Não existe encadeamento automático com baseline anterior nesta versão.",
             "A CI não substitui avaliação comportamental independente e aprovação humana."
@@ -86,12 +103,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("verification", type=Path)
+    parser.add_argument("--artifact-verification", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         evidence = json.loads(args.evidence.read_text(encoding="utf-8"))
         verification = json.loads(args.verification.read_text(encoding="utf-8"))
-        record = build_record(evidence, verification, args.evidence, args.verification)
+        archive_report = json.loads(args.artifact_verification.read_text(encoding="utf-8")) if args.artifact_verification else None
+        record = build_record(evidence, verification, args.evidence, args.verification, archive_report, args.artifact_verification)
         rendered = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as stream:

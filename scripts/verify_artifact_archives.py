@@ -64,6 +64,8 @@ def download_and_verify(artifact_id, expected, destination, token=None):
     })
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.exists():
+        raise FileExistsError(f"Destino já existe: {destination}")
     digest, total = hashlib.sha256(), 0
     opener = urllib.request.build_opener(SafeRedirect())
     created = False
