@@ -124,6 +124,7 @@ class RecoveryCoordinatorTests(unittest.TestCase):
         with closing(sqlite3.connect(self.audit.path)) as conn:
             conn.execute("DROP TRIGGER audit_events_no_update")
             conn.execute("UPDATE audit_events SET payload_json='{}' WHERE sequence=1")
+            conn.commit()
         called = []
         result = self.coordinator(lambda *_: called.append(True)).reconcile()
         self.assertEqual(result["status"], "BLOCKED")
