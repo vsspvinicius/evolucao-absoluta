@@ -9,7 +9,7 @@ errors = []
 required = [
     "README.md", "CHANGELOG.md", "ea.py", "ea.bat", "ea.sh", "scripts/build_distribution.py", "tests/test_portable_distribution.py", "docs/DISTRIBUTION.md", "docs/PLATFORM_GUIDES.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-    "prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md", "docs/V12_TRACEABILITY_MATRIX.md", "docs/V12_1_BEHAVIORAL_LAB.md", "docs/V12_2_BLIND_EVALUATION.md", "docs/V12_2_BLIND_EVALUATION_RUBRIC.md", "docs/V12_3_INTER_RATER_AGREEMENT.md", "docs/V12_4_ADJUDICATION.md",
+    "prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md", "prompts/EVOLUCAO_ABSOLUTA_V11_CHATGPT_PROJECT_BOOTSTRAP.md", "docs/V12_TRACEABILITY_MATRIX.md", "docs/V12_1_BEHAVIORAL_LAB.md", "docs/V12_2_BLIND_EVALUATION.md", "docs/V12_2_BLIND_EVALUATION_RUBRIC.md", "docs/V12_3_INTER_RATER_AGREEMENT.md", "docs/V12_4_ADJUDICATION.md",
     "docs/ARCHITECTURE.md", "docs/GOVERNANCE.md", "docs/INSTALLATION.md",
     "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",
     "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
