@@ -221,3 +221,14 @@ Cada prompt revisado deve:
 - Não cria telemetria, modelos causais, sensores, previsão validada, simulação executável ou controle operacional.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
+
+
+## Atualização — V10.1 revisada: arquitetura evolutiva integrada (conceito histórico V10.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V10_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V10.0; o prompt integral original não foi recuperado no inventário consultado. Não é transcrição literal.
+- Integra os fundamentos revisados V1.1 a V9.1 em um modelo de coordenação arquitetural.
+- Define contrato da missão, núcleo lógico de coordenação, catálogo de capacidades, contratos entre módulos, composição mínima, dependências, prioridades, conflitos, máquina de estados, contexto compartilhado, governança, segurança, verificação, observabilidade, recuperação, compatibilidade e meta-arquitetura.
+- Relaciona explicitamente os mecanismos existentes V11.2–V12.0 aos seus escopos documentados e limitações. Não afirma que os motores constituam runtime autônomo geral nem inventa interfaces ainda não implementadas.
+- Inclui 25 cenários comportamentais, abrangendo falhas de contrato, ciclos, concorrência, autorização, prompt injection, privacidade, estados desconhecidos, integração e falsas alegações de capacidade.
+- O prompt V11 padrão permanece inalterado. A revisão textual está concluída; execução dos cenários, comparação comportamental e validação operacional permanecem pendentes.
