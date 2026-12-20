@@ -49,3 +49,5 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V12.11.2 (em validação):** leases exclusivos de reconciliação com expiração e fencing tokens; validação do claim dentro da transação de append; teste multi-processo de quota. Não confundir implementação com CI aprovada.
 
 - **V12.11.3 (em validação):** invariantes transacionais para transições de estado do ledger, com testes de início duplicado, execução sem início e conflito entre verificado/não executado.
+
+- **V12.11.4 (em validação):** testes de falha ao persistir início de execução e encerramento abrupto de subprocesso durante adaptador; recuperação mantém operação pendente e bloqueia repetição com a mesma chave.
