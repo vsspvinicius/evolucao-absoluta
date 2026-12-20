@@ -24,3 +24,9 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V11.8.0:** planejador de execução controlada, ordenação por dependências, máquina de estados e validação de referências de autorização/evidência; sem execução externa.
 - **V11.9.0:** monitoramento de estados registrados, impacto estrutural em dependentes e recomendações de recuperação sujeitas à autorização humana.
 - **V12.0.0:** núcleo de orquestração por missão integra diagnóstico, decisão, resultados, planejamento e monitoramento sem execução externa.
+
+- **V12.1.0:** laboratório de comparação comportamental entre versões e controle de identidade do prompt nas evidências.
+- **V12.2.0:** avaliação independente e cega, com pacote anonimizado, chave separada e protocolo de abertura pós-pontuação.
+- **V12.3.0:** métricas de concordância entre avaliadores, incluindo kappa ponderado e divergências por dimensão.
+- **V12.4.0:** adjudicação cega por terceiro revisor, preservando avaliações originais.
+- **V12.4.1:** distribuição portátil, lançadores multiplataforma, CLI unificada, construção de ZIP, documentação de instalação e guias de plataforma.
