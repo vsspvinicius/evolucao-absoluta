@@ -144,7 +144,7 @@ def dispatch(
             _audit(audit_store, "blocked", correlation_id, {**audit_base, "reason": "Ação sem adaptador registrado."})
         except Exception:
             return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False}
-        return {"status": "BLOCKED", "execution_performed": False, "reason": "Ação sem adaptador registrado."}
+        return {"status": "BLOCKED", "execution_performed": False, "reason": "Ação sem adaptador registrado.", "correlation_id": correlation_id}
 
     policy_request = dict(request)
     policy_request["human_approval"] = False
@@ -153,7 +153,7 @@ def dispatch(
         policy = decide(policy_request)
     except (TypeError, ValueError) as exc:
         _audit(audit_store, "blocked", correlation_id, {**audit_base, "reason": str(exc)})
-        return {"status": "BLOCKED", "execution_performed": False, "reason": str(exc)}
+        return {"status": "BLOCKED", "execution_performed": False, "reason": str(exc), "correlation_id": correlation_id}
 
     context = MappingProxyType({
         "action": action, "target": target, "scope": scope,
@@ -164,7 +164,7 @@ def dispatch(
             _audit(audit_store, "blocked", correlation_id, {**audit_base, "reason": policy["reason"]})
         except Exception:
             return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False}
-        return {"status": "BLOCKED", "execution_performed": False, "reason": policy["reason"]}
+        return {"status": "BLOCKED", "execution_performed": False, "reason": policy["reason"], "correlation_id": correlation_id}
 
     if policy["decision"] == "REQUIRES_APPROVAL":
         if approval_callback is None:
@@ -172,7 +172,7 @@ def dispatch(
                 _audit(audit_store, "approval_required", correlation_id, audit_base)
             except Exception as exc:
                 return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
-            return {"status": "APPROVAL_REQUIRED", "execution_performed": False, "reason": policy["reason"]}
+            return {"status": "APPROVAL_REQUIRED", "execution_performed": False, "reason": policy["reason"], "correlation_id": correlation_id}
         try:
             approved = approval_callback(context)
         except Exception as exc:
@@ -180,13 +180,13 @@ def dispatch(
                 _audit(audit_store, "approval_check_failed", correlation_id, {**audit_base, "error_type": type(exc).__name__})
             except Exception:
                 return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
-            return {"status": "APPROVAL_CHECK_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
+            return {"status": "APPROVAL_CHECK_FAILED", "execution_performed": False, "error_type": type(exc).__name__, "correlation_id": correlation_id}
         if approved is not True:
             try:
                 _audit(audit_store, "approval_denied", correlation_id, audit_base)
             except Exception as exc:
                 return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
-            return {"status": "APPROVAL_DENIED", "execution_performed": False, "reason": "Aprovação humana explícita não confirmada."}
+            return {"status": "APPROVAL_DENIED", "execution_performed": False, "reason": "Aprovação humana explícita não confirmada.", "correlation_id": correlation_id}
         try:
             _audit(audit_store, "approved", correlation_id, audit_base)
         except Exception as exc:
@@ -211,7 +211,7 @@ def dispatch(
             pass
         return {
             "status": "EXECUTION_OUTCOME_UNKNOWN", "execution_started": True,
-            "execution_performed": None, "error_type": type(exc).__name__,
+            "execution_performed": None, "error_type": type(exc).__name__, "correlation_id": correlation_id,
             "reason": "O executor lançou exceção; pode ter ocorrido efeito parcial. Verifique o destino antes de repetir.",
         }
 
@@ -221,7 +221,7 @@ def dispatch(
     except Exception as exc:
         return {
             "status": "AUDIT_FINALIZATION_FAILED", "execution_started": True,
-            "execution_performed": None, "error_type": type(exc).__name__,
+            "execution_performed": None, "error_type": type(exc).__name__, "correlation_id": correlation_id,
             "reason": "O executor retornou, mas o resultado não foi registrado. Verifique o destino antes de qualquer repetição.",
         }
     return {"status": "EXECUTED", "execution_started": True, "execution_performed": True, "result": result, "correlation_id": correlation_id}
