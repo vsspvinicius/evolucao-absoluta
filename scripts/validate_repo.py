@@ -9,6 +9,7 @@ errors = []
 required = [
     "README.md", "CHANGELOG.md", "ea.py", "ea.bat", "ea.sh",
     "tests/test_release_workflow_contract.py", ".github/workflows/release.yml",
+    "scripts/security_policy.py", "tests/test_security_policy.py", "docs/THREAT_MODEL.md", "docs/SECURITY_POLICY.md",
     "scripts/build_distribution.py", "scripts/verify_distribution.py",
     "tests/test_portable_distribution.py", "docs/DISTRIBUTION.md", "docs/PLATFORM_GUIDES.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
