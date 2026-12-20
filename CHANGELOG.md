@@ -62,3 +62,14 @@
 - Adicionados testes para geração, conferência e detecção de adulteração do checksum.
 - V11.0 continua como prompt padrão; a validação comportamental do agente permanece pendente.
 - SHA-256 não autentica a origem quando ZIP e manifesto vêm da mesma origem comprometida; attestations e releases permanentes permanecem como próximos passos.
+
+### V12.10 — Recuperação e reconciliação conservadora
+
+- Adicionado RecoveryCoordinator para consultar estado externo de operações interrompidas ou não verificadas.
+- Estados `applied`, `not_applied` e `unknown` tratados separadamente.
+- `applied` só encerra pendência com evidência validada independentemente pelo host.
+- `not_applied` encerra pendência como não executada, mas não autoriza nova tentativa.
+- `unknown`, exceções e evidências inválidas permanecem pendentes.
+- Integridade comprometida bloqueia a reconciliação antes de qualquer consulta externa.
+- Nenhum caminho de retry, rollback ou compensação automática foi criado.
+- Testes simulam recuperação após crash e verificam invariantes de não repetição.
