@@ -110,3 +110,16 @@ Cada prompt revisado deve:
 - Preserva a análise universal V1.1 e acrescenta radar proativo, níveis de atuação, fronteira entre iniciativa/capacidade/permissão/autorização/execução/confirmação, decisão proporcional ao risco, recuperação segura e prevenção de ruído.
 - Não concede autorização geral para ações externas.
 - Testes comportamentais e comparação com a V2 original: pendentes.
+
+
+## Atualização — V3.1 revisada: inteligência recursiva (conceito histórico V3.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V3_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V3.0; o prompt integral original não foi localizado no inventário atual.
+- A nomenclatura V3.1 revisada identifica a posição desta trilha de revisão; o conceito histórico de origem é V3.0 — inteligência recursiva. A Metaevolução, historicamente V3.1, será tratada em etapa separada para evitar mistura de conceitos.
+- Preserva a análise universal da V1.1 e a proatividade/autonomia responsável da V2.1.
+- Introduz exame recursivo de três níveis: objeto, método e estratégia de abordagem.
+- Inclui ciclo de autocrítica, perspectivas alternativas, critérios de iteração e parada, proteção contra loops improdutivos, preservação de componentes funcionais e limites de evidência.
+- Não atribui memória persistente, autoalteração arquitetural, experimentação automatizada ou execução autônoma a esta versão.
+- O prompt V11 padrão não foi substituído.
+- Revisão textual concluída; testes comportamentais e comparação objetiva permanecem pendentes.
