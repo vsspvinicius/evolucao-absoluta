@@ -150,7 +150,7 @@ class ExecutionAuditStore:
             ).fetchall()
         states = {}
         for row in rows:
-            state = states.setdefault(row["correlation_id"], {"correlation_id": row["correlation_id"], "started": False, "verified": False, "last_state": None, "last_sequence": 0, "metadata": {}})
+            state = states.setdefault(row["correlation_id"], {"correlation_id": row["correlation_id"], "started": False, "verified": False, "resolved_not_executed": False, "last_state": None, "last_sequence": 0, "metadata": {}})
             payload = json.loads(row["payload_json"])
             if row["event_type"] == "execution_started":
                 state["started"] = True
@@ -160,6 +160,9 @@ class ExecutionAuditStore:
                 state["last_state"] = "ADAPTER_RETURNED_UNVERIFIED"
             elif row["event_type"] == "execution_outcome_unknown":
                 state["last_state"] = "OUTCOME_UNKNOWN"
+            elif row["event_type"] == "reconciled_not_executed":
+                state["resolved_not_executed"] = True
+                state["last_state"] = "CONFIRMED_NOT_APPLIED"
             elif row["event_type"] == "verified":
                 valid_evidence = (
                     isinstance(payload, dict)
@@ -179,7 +182,7 @@ class ExecutionAuditStore:
                 "metadata": item["metadata"],
                 "requires_reconciliation": True,
             }
-            for item in states.values() if item["started"] and not item["verified"]
+            for item in states.values() if item["started"] and not item["verified"] and not item["resolved_not_executed"]
         ]
         return {"status": "RECONCILIATION_REQUIRED" if pending else "CLEAN", "pending_count": len(pending), "items": pending}
 
