@@ -1,4 +1,4 @@
-# Gateway de ferramentas — V12.8
+# Gateway de ferramentas — V12.8 e endurecimentos V12.9
 
 ## Objetivo
 Fornecer um ponto único de controle para adaptadores que desejam executar operações. O gateway aplica o motor de política V12.7 e exige confirmação humana nova para qualquer ação classificada como sensível ou externa.
