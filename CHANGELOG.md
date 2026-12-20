@@ -1,3 +1,11 @@
+## [12.1.0] — Laboratório de Inteligência Comportamental
+
+- Executor comportamental agora registra explicitamente a versão do prompt e impede retomada de checkpoint com versão divergente.
+- Comparador rejeita baterias com condições de execução incompatíveis nos campos registrados.
+- Adicionada matriz de comparação pareada V11.0 × V11.1 × V12.0 e gate de elegibilidade para revisão humana, sem promoção automática.
+- Adicionados testes unitários e documentação de execução e interpretação.
+- Validação comportamental real, pontuação independente e concordância entre avaliadores continuam pendentes.
+
 ## V12.1 — laboratório de inteligência comportamental (2026-12-20)
 
 - Parameterized `scripts/run_behavioral_tests.py` with `--prompt-version`; prompt identity is included in evidence and checkpoint configuration to prevent cross-version resume.
