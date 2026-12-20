@@ -56,3 +56,9 @@ Toda mudança deve registrar:
 
 ## Limites desta auditoria
 Esta auditoria é uma inspeção de artefatos e resultados visíveis no repositório. Não equivale a pentest, auditoria externa independente, validação de agentes em produção ou prova de robustez universal.
+
+## Hardening do auditor — etapa seguinte
+- Referências de artefatos e testes devem permanecer dentro da raiz resolvida do repositório; caminhos relativos com traversal e symlinks externos são rejeitados.
+- Estruturas JSON de capacidades e cenários precisam ser listas de objetos.
+- Nível de confiança do mapeamento deve pertencer ao vocabulário controlado low/medium/high.
+- A presença de referência não comprova que o teste foi executado; CI continua sendo evidência separada.
