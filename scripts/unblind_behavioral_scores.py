@@ -25,8 +25,18 @@ def unblind(scores_path, key_path, packet_path):
     mapping, score_items, packet_items = key.get("identity_map"), scores.get("scores"), packet.get("evaluation_items")
     if not all(isinstance(x, list) for x in (mapping, score_items, packet_items)):
         raise ValueError("Estrutura de chave, pontuações ou pacote inválida.")
+    if any(not isinstance(item, dict) for item in mapping + packet_items):
+        raise ValueError("Chave ou pacote contém item inválido.")
     mapping_by_id = {item.get("blind_id"): item for item in mapping}
-    packet_ids = {item.get("blind_id") for item in packet_items}
+    packet_id_list = [item.get("blind_id") for item in packet_items]
+    if len(mapping_by_id) != len(mapping) or len(set(packet_id_list)) != len(packet_id_list):
+        raise ValueError("Identificadores cegos duplicados na chave ou no pacote.")
+    packet_by_id = {item["blind_id"]: item for item in packet_items}
+    packet_ids = set(packet_id_list)
+    for blind_id, identity in mapping_by_id.items():
+        packet_item = packet_by_id.get(blind_id)
+        if not isinstance(blind_id, str) or packet_item is None or packet_item.get("case_id") != identity.get("case_id") or packet_item.get("run") != identity.get("run"):
+            raise ValueError("Chave privada não corresponde ao pacote cego: " + str(blind_id))
     score_by_id = {}
     for item in score_items:
         blind_id = item.get("blind_id")
