@@ -46,3 +46,4 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 
 - **V12.10 — Reconciliação conservadora (em validação):** RecoveryCoordinator consulta estado externo de operações pendentes; só fecha como aplicada com evidência validada; fecha não aplicada sem autorizar retry; mantém desconhecida ou inconclusiva pendente. Sem retry ou rollback automático.
 \n- **V12.11 inicial (em validação):** quota cumulativa persistente com reservas transacionais, testes de restart/concorrência/abrupt exit; crash points completos e lease de reconciliação permanecem pendentes.\n
+- **V12.11.2 (em validação):** leases exclusivos de reconciliação com expiração e fencing tokens; validação do claim dentro da transação de append; teste multi-processo de quota. Não confundir implementação com CI aprovada.
