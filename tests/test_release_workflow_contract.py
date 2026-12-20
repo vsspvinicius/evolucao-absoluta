@@ -21,6 +21,8 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
     def test_release_verifies_and_attests_both_distribution_assets(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
         self.assertIn("scripts/verify_distribution.py", workflow)
+        self.assertIn("Require tag and manifest version to match", workflow)
+        self.assertIn("dist/manifest.json", workflow)
         self.assertIn("uses: actions/attest@v4", workflow)
         self.assertIn("dist/evolucao-absoluta-portable.zip", workflow)
         self.assertIn("dist/evolucao-absoluta-portable.zip.sha256", workflow)
