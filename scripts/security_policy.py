@@ -19,8 +19,10 @@ def decide(request: dict) -> dict:
     scope = request.get("scope_explicit", False)
     if not isinstance(action, str) or not action:
         raise ValueError("action obrigatório.")
-    if source not in ALLOWED_SOURCES:
+    if not isinstance(source, str) or source not in ALLOWED_SOURCES:
         raise ValueError("source_class ausente ou desconhecido.")
+    if "sensitive_target" in request and type(request["sensitive_target"]) is not bool:
+        raise ValueError("sensitive_target deve ser booleano.")
     if type(approval) is not bool or type(scope) is not bool:
         raise ValueError("human_approval e scope_explicit devem ser booleanos.")
     if action in ALWAYS_BLOCKED:
