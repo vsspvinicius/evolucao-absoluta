@@ -31,6 +31,39 @@ class RecoveryCoordinatorTests(unittest.TestCase):
             evidence_validator=validator,
         )
 
+    def test_only_one_worker_can_claim_same_reconciliation(self):
+        first = self.audit.claim_reconciliation("corr-1", owner_id="worker-a", lease_seconds=30)
+        second = self.audit.claim_reconciliation("corr-1", owner_id="worker-b", lease_seconds=30)
+        self.assertIsNotNone(first)
+        self.assertIsNone(second)
+
+    def test_expired_lease_gets_higher_fencing_token(self):
+        first = self.audit.claim_reconciliation("corr-1", owner_id="worker-a", lease_seconds=0.01)
+        import time
+        time.sleep(0.03)
+        second = self.audit.claim_reconciliation("corr-1", owner_id="worker-b", lease_seconds=30)
+        self.assertGreater(second["fencing_token"], first["fencing_token"])
+
+    def test_stale_fencing_token_cannot_append_reconciliation_event(self):
+        first = self.audit.claim_reconciliation("corr-1", owner_id="worker-a", lease_seconds=0.01)
+        import time
+        time.sleep(0.03)
+        second = self.audit.claim_reconciliation("corr-1", owner_id="worker-b", lease_seconds=30)
+        with self.assertRaises(PermissionError):
+            self.audit.append(
+                "reconciliation_unknown", "corr-1", {"reason": "stale"},
+                lease_claim=first,
+            )
+        self.audit.append(
+            "reconciliation_unknown", "corr-1", {"reason": "current"},
+            lease_claim=second,
+        )
+        self.assertTrue(self.audit.release_reconciliation_lease(second))
+
+    def test_reconciliation_requires_a_valid_lease_claim(self):
+        with self.assertRaises(PermissionError):
+            self.audit.append("reconciliation_unknown", "corr-1", {"reason": "no claim"})
+
     def test_confirmed_applied_closes_pending_with_validated_evidence(self):
         calls = []
         def verifier(correlation_id, metadata):
