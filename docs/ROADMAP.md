@@ -101,3 +101,14 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [x] Adicionar testes estáticos do contrato do workflow.
 - [ ] Confirmar execução real do workflow de pós-processamento e inspecionar seu artifact.
 - [ ] Verificar proveniência criptográfica e integridade do conteúdo dos artifacts separadamente.
+
+
+## V12.13.4 — Proveniência criptográfica das evidências
+- [x] Gerar attestation SLSA para os relatórios de evidência e verificação.
+- [x] Verificar assinatura, repositório, signer workflow e source ref com GitHub CLI.
+- [x] Exigir GitHub CLI >= 2.102.0 para evitar versões afetadas por advisories de validação de identidade.
+- [x] Evitar executar código do SHA sob análise no workflow privilegiado de pós-execução; usar código da branch padrão.
+- [x] Adicionar testes offline e documentação de proveniência.
+- [ ] Confirmar execução real de ponta a ponta no GitHub Actions.
+- [ ] Verificar attestation dos ZIPs de distribuição em matriz e estabelecer vínculo com os relatórios de saúde.
+- [ ] Definir política de proteção da branch padrão e revisores autorizados.

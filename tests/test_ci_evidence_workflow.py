@@ -24,22 +24,35 @@ class CIEvidenceWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(guard, text)
 
-    def test_uses_read_only_api_permissions_and_exact_validated_commit(self):
+    def test_checks_out_trusted_default_branch_not_triggering_commit(self):
         text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("actions: read", text)
-        self.assertIn("contents: read", text)
-        self.assertIn("ref: ${{ github.event.workflow_run.head_sha }}", text)
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", text)
+        self.assertNotIn("ref: ${{ github.event.workflow_run.head_sha }}", text)
         self.assertIn("persist-credentials: false", text)
-        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", text)
 
-    def test_runs_collector_and_independent_verifier_then_uploads_reports(self):
+    def test_uses_minimum_permissions_required_for_attestation(self):
         text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("scripts/collect_ci_evidence.py", text)
-        self.assertIn("scripts/verify_ci_evidence.py", text)
-        self.assertIn("dist/ci-evidence.json", text)
-        self.assertIn("dist/ci-verification.json", text)
-        self.assertIn("actions/upload-artifact@v4", text)
-        self.assertIn("if-no-files-found: error", text)
+        for permission in (
+            "actions: read", "contents: read", "id-token: write",
+            "attestations: write", "artifact-metadata: write",
+        ):
+            self.assertIn(permission, text)
+
+    def test_collects_verifies_attests_and_uploads_reports(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        for required in (
+            "scripts/collect_ci_evidence.py",
+            "scripts/verify_ci_evidence.py",
+            "scripts/verify_artifact_attestation.py",
+            "actions/attest@v4",
+            "dist/ci-evidence.json",
+            "dist/ci-verification.json",
+            "dist/attestation-verification.json",
+            "actions/upload-artifact@v4",
+            "if-no-files-found: error",
+        ):
+            self.assertIn(required, text)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", text)
 
 
 if __name__ == "__main__":

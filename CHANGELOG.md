@@ -1,3 +1,13 @@
+## [12.13.4] — Proveniência criptográfica das evidências (implementação)
+
+- Workflow de pós-execução agora gera attestations SLSA para os relatórios de evidência e verificação.
+- Código coletor/verificador passa a ser obtido da branch padrão confiável, sem executar scripts do commit sob análise com token disponível.
+- Adicionado verificador independente via GitHub CLI, exigindo versão mínima 2.102.0 e identidade do repositório, workflow signer e source ref.
+- Falha fechada quando CLI está ausente/desatualizada, arquivo não existe ou attestation/identidade não verifica.
+- Testes offline simulam versão, identidade, falha de assinatura e ausência de arquivo.
+- A attestation vincula o digest do relatório ao workflow produtor; não prova semântica nem aprova o agente.
+- Integração real e CI permanecem pendentes.
+
 ## [12.13.3] — Automação pós-execução de evidências CI
 
 - Adicionado workflow `workflow_run` acionado após conclusão de Repository checks.

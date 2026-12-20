@@ -8,6 +8,9 @@ on:
 permissions:
   actions: read
   contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 jobs:
   collect-and-verify:
@@ -19,10 +22,10 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout the exact validated commit
+      - name: Checkout trusted default-branch code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,6 +43,23 @@ jobs:
           python scripts/verify_ci_evidence.py
           dist/ci-evidence.json
           --output dist/ci-verification.json
+      - name: Generate signed provenance for evidence reports
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/ci-evidence.json
+            dist/ci-verification.json
+      - name: Verify signed provenance and signer identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/verify_artifact_attestation.py
+          dist/ci-evidence.json
+          dist/ci-verification.json
+          --repo vsspvinicius/evolucao-absoluta
+          --signer-workflow vsspvinicius/evolucao-absoluta/.github/workflows/ci-evidence.yml
+          --source-ref refs/heads/main
+          --output dist/attestation-verification.json
       - name: Upload verified evidence bundle
         uses: actions/upload-artifact@v4
         with:
@@ -47,5 +67,6 @@ jobs:
           path: |
             dist/ci-evidence.json
             dist/ci-verification.json
+            dist/attestation-verification.json
           if-no-files-found: error
           retention-days: 90
