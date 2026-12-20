@@ -1,3 +1,14 @@
+## Prompt review — V6.1 revisada: memória e aprendizagem contínua (2026-12-20)
+
+- Added a reconstructed and improved memory and continuous-learning prompt based on the historical V6.0 concept.
+- Defines four memory layers: task context, project, engineering, and long-term memory.
+- Adds lifecycle governance for capture, classification, provenance, temporal validity, deduplication, conflict resolution, consolidation, selective retrieval, retention, privacy, correction, and supersession.
+- Separates declarations, observations, external sources, inferences, hypotheses, tested outcomes, confirmed outcomes, disputed records, and invalidated information.
+- Adds evidence-based learning, cautious generalization, memory-quality metrics, acceptance tests, and meta-learning for the memory architecture.
+- Clarifies that written policies do not create persistent storage or deletion capabilities; actual operations depend on available and authorized mechanisms.
+- Historical V6.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
 ## [12.0.0] - 2026-12-19
 - Adicionado núcleo central de orquestração orientado a missão.
 - Integra pipeline de diagnóstico/decisão/resultados, planejador de execução e monitor de estados.
