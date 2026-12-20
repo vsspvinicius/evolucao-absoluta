@@ -49,6 +49,7 @@ required = [
     "docs/VERSION_REGRESSION_AUDIT.md",
     "architecture/capability_map.json", "scripts/audit_architecture.py",
     "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
+    "scripts/audit_project_health.py", "tests/test_audit_project_health.py",
     "architecture/improvement_proposals.example.json", "scripts/decision_engine.py",
     "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md",
     "architecture/opportunity_diagnostic.example.json", "scripts/opportunity_engine.py",
