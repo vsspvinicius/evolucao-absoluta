@@ -14,8 +14,8 @@ O histórico SQLite e a chave de idempotência sobrevivem à recriação do runt
 ## Critérios ainda pendentes
 - Confirmar CI completa no HEAD desta etapa.
 - Ampliar crash testing para cada fronteira do gateway: antes do dispatch, após `execution_started`, durante adaptador, após retorno e antes/depois da verificação.
-- Implementar lease/claim com fencing token para impedir duas reconciliações simultâneas do mesmo correlation_id.
-- Verificar atomicidade de transições e recuperação com processos concorrentes separados, não apenas threads.
+- [x] Implementar claim transacional por operação, lease com expiração e fencing token monotônico; eventos de reconciliação verificam o token dentro da mesma transação que grava o evento.
+- [ ] Verificar atomicidade de transições e recuperação com processos concorrentes separados; a cobertura atual de leases inclui expiração e rejeição de token obsoleto, mas ainda precisa de teste multi-processo.
 - Criar procedimento auditável para investigar reservas órfãs; não remover automaticamente.
 - Integrar verificadores de destino reais e testar persistência em Windows/macOS/Linux.
 - Imposição de timeout por isolamento de processo permanece pendente.
@@ -29,3 +29,20 @@ O histórico SQLite e a chave de idempotência sobrevivem à recriação do runt
 
 ## Estado
 Implementação e testes adicionados ao repositório; CI e validação comportamental aguardam confirmação. Manifesto continua em 12.5.0 e prompt padrão continua V11. Nenhuma release/tag final foi criada.
+
+
+## V12.11.2 — Claims de reconciliação com fencing
+
+- Cada `correlation_id` pode ter apenas um lease ativo no banco.
+- `claim_reconciliation` usa `BEGIN IMMEDIATE` e emite fencing token monotônico por operação.
+- Lease expirado pode ser assumido por outro worker com token maior.
+- `append` valida owner, token e expiração dentro da mesma transação que grava eventos de reconciliação; um worker antigo não consegue gravar após perder o lease.
+- O verificador de destino é chamado fora da transação para não manter lock SQLite durante I/O externo.
+- O coordenador renova o lease antes de persistir a observação e sempre tenta liberar o claim.
+- Testes cobrem exclusividade, expiração, fencing e rejeição de gravação sem claim.
+
+### Limites remanescentes
+- O lease usa relógio UTC/epoch do host; relógios divergentes entre máquinas não são suportados. O mecanismo destina-se a processos no mesmo host/arquivo SQLite.
+- Se o verificador demorar mais que o lease, o worker perde o direito de registrar resultado; a observação deve ser repetida por um novo worker, sem reexecutar a ação original.
+- SQLite em filesystem de rede ou entre hosts não é um coordenador distribuído suportado.
+- Ainda falta teste de concorrência multi-processo em CI e crash testing em todas as fronteiras do gateway.
