@@ -127,3 +127,10 @@
 
 ## V10.0.0 — Arquitetura evolutiva integrada
 - Núcleo central de coordenação.
+
+## Prompt review — 2026-12-19
+
+- Added V1.1 reconstructed and improved founding prompt; original V1 full text remains unrecovered.
+- Added V2.1 reconstructed and improved proactive autonomy prompt; original V2 full text remains unrecovered.
+- Added/updated `docs/PROMPT_REVIEW_PROGRAM.md` with provenance, review method, maturity states, and pending behavioral validation.
+- These prompt revisions do not change the default V11 prompt or claim behavioral superiority; testing and integration remain pending.
