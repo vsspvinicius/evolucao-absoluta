@@ -5,13 +5,14 @@ Registrar cada despacho de ferramenta em um banco SQLite local com eventos encad
 
 ## Eventos
 O fluxo registra, conforme aplicável:
-- `requested`: solicitação aceita para avaliação, incluindo hashes do escopo e payload.
+- `requested`: solicitação aceita para avaliação, incluindo hashes do destino, escopo, payload e chave de idempotência.
 - `blocked`: política negou a operação.
 - `approval_required`, `approval_denied`, `approval_check_failed`: estado da confirmação.
 - `approved`: callback confiável retornou o booleano literal `True`.
 - `execution_started`: gravado antes de chamar o adaptador.
 - `executed`: adaptador retornou e o hash do resultado foi registrado.
 - `execution_outcome_unknown`: adaptador lançou exceção depois do início.
+- `verified`: o host registrou evidência independente com referência, SHA-256, método e identidade do verificador; só então a operação sai da fila de reconciliação.
 - `AUDIT_FINALIZATION_FAILED`: resultado não pôde ser registrado; tratar como incerto.
 
 O banco guarda metadados mínimos e hashes do payload/escopo, não o conteúdo integral. Não inclua segredos em campos de metadados.
