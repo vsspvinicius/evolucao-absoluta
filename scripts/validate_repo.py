@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 required = [
-    "README.md", "CHANGELOG.md", "docs/CONTINUOUS_IMPROVEMENT_AUDIT.md", "ea.py", "ea.bat", "ea.sh",
+    "README.md", "CHANGELOG.md", "docs/CONTINUOUS_IMPROVEMENT_AUDIT.md", "docs/PROJECT_HEALTH_AUDIT.md", "ea.py", "ea.bat", "ea.sh",
     "tests/test_release_workflow_contract.py", ".github/workflows/release.yml",
     "scripts/security_policy.py", "tests/test_security_policy.py", "docs/THREAT_MODEL.md", "docs/SECURITY_POLICY.md",
     "scripts/tool_gateway.py", "tests/test_tool_gateway.py", "docs/TOOL_GATEWAY.md",
