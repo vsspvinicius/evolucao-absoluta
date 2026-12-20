@@ -194,3 +194,16 @@ Cada prompt revisado deve:
 - Não cria ferramentas, permissões, conectores, execução paralela, persistência ou monitoramento; essas capacidades dependem de implementação e evidências reais.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
+
+
+## Atualização — V8.1 revisada: inteligência adaptativa (conceito histórico V8.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V8_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V8.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos da V1.1, V2.1, V3.1 revisada, V3.2 revisada, V4.1 revisada, V5.1 revisada, V6.1 revisada e V7.1 revisada.
+- Define diagnóstico adaptativo, seleção de modos, dimensionamento de profundidade, seleção dinâmica de módulos e ferramentas, planejamento incremental, gatilhos de adaptação, replanejamento, estabilidade contra oscilação, gestão de recursos e resposta à incerteza.
+- Reforça governança invariável, autorização específica, segurança, recuperação, critérios de parada e decisão de não adaptar.
+- Acrescenta aprendizagem contextual, calibração controlada, meta-adaptação e 20 cenários de teste.
+- Não cria monitoramento contínuo, sensores, memória persistente, execução autônoma ou alteração de estratégia em segundo plano; depende de sinais e mecanismos reais.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
