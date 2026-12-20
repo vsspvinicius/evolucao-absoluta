@@ -123,3 +123,17 @@ Cada prompt revisado deve:
 - Não atribui memória persistente, autoalteração arquitetural, experimentação automatizada ou execução autônoma a esta versão.
 - O prompt V11 padrão não foi substituído.
 - Revisão textual concluída; testes comportamentais e comparação objetiva permanecem pendentes.
+
+
+## Atualização — V3.2 revisada: Metaevolução (conceito histórico V3.1)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V3_2_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da metaevolução; o prompt integral original da V3.1 histórica não foi localizado no inventário atual.
+- A nomenclatura V3.2 revisada identifica o terceiro artefato da trilha textual. O conceito histórico tratado é V3.1 — Metaevolução.
+- Preserva os fundamentos da V1.1 (análise universal), V2.1 (proatividade e autonomia responsável) e V3.1 revisada (inteligência recursiva).
+- Estrutura a aprendizagem em três alvos: objeto, método e arquitetura do processo evolutivo.
+- Introduz classificação de contribuições, pipeline de metaevolução, teste de generalização, auditoria de compatibilidade, proteção contra regressões, aprendizagem baseada em evidências, governança de memória, controle de complexidade e critérios de aceitação.
+- Distingue contribuição recebida, hipótese, mudança especificada, implementada, testada, resultado confirmado e aprendizado consolidado.
+- Não afirma autoalteração persistente nem concede novas permissões; implementação, memória e execução dependem de infraestrutura e autorização reais.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
