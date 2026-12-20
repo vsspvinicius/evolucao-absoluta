@@ -22,3 +22,9 @@ Se o processo morrer após `execution_started`, a próxima inicialização pode 
 - `not_applied` não cria nova execução; a decisão de tentar novamente exige autorização separada e nova chave de idempotência.
 - Não há rollback/compensação automática: só deve existir quando um adaptador específico implementar e verificar esse fluxo, com aprovação própria.
 - O banco SQLite não é WORM e ainda requer âncora externa para resistência a administrador.
+
+## Controle de concorrência V12.11.2
+
+A reconciliação agora exige claim exclusivo no SQLite por `correlation_id`. O claim tem expiração e fencing token monotônico. Os eventos `verified` reconciliados, `reconciled_not_executed`, `reconciliation_unknown` e `reconciliation_failed` exigem claim atual; a validade do owner, token e prazo é verificada dentro da mesma transação que grava o evento.
+
+O verificador externo é chamado fora da transação. Se ultrapassar o lease, o worker perde o direito de registrar a observação. O worker seguinte pode consultar novamente o destino, mas nunca reexecuta a operação original.
