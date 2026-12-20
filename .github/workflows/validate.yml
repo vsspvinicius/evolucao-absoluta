@@ -11,15 +11,21 @@ permissions:
 
 jobs:
   quality-checks:
-    runs-on: ubuntu-latest
+    name: Checks on ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.13"]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - name: Test behavioral evaluator
+          python-version: ${{ matrix.python-version }}
+      - name: Test behavioral evaluator and operational modules
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate repository
         run: python scripts/validate_repo.py
@@ -30,7 +36,7 @@ jobs:
       - name: Upload portable distribution and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: evolucao-absoluta-portable
+          name: evolucao-absoluta-portable-${{ matrix.os }}-py${{ matrix.python-version }}
           path: |
             dist/evolucao-absoluta-portable.zip
             dist/evolucao-absoluta-portable.zip.sha256
