@@ -14,6 +14,7 @@ class ToolGatewayTests(unittest.TestCase):
         self.calls = []
         self.registry = ToolRegistry()
         self.registry.register("external_reversible", self.executor)
+        self.registry.freeze()
         self.request = {
             "action": "external_reversible",
             "source_class": "user_authorized_instruction",
@@ -42,8 +43,15 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
     def test_registry_rejects_duplicate_action_registration(self):
-        with self.assertRaises(ValueError):
-            self.registry.register("external_reversible", self.executor)
+        with self.assertRaises(RuntimeError):
+            self.registry.register("another_action", self.executor)
+
+    def test_unfrozen_registry_fails_closed(self):
+        registry = ToolRegistry()
+        registry.register("external_reversible", self.executor)
+        result = dispatch(self.request, registry, self.approve, self.audit)
+        self.assertEqual(result["status"], "REGISTRY_NOT_FROZEN")
+        self.assertEqual(self.calls, [])
 
     def test_audit_store_is_mandatory(self):
         result = dispatch(self.request, self.registry, self.approve)
@@ -113,6 +121,7 @@ class ToolGatewayTests(unittest.TestCase):
             raise RuntimeError("sensitive internal detail")
         registry = ToolRegistry()
         registry.register("external_reversible", fail)
+        registry.freeze()
         result = dispatch(self.request, registry, self.approve, self.audit)
         self.assertEqual(result["status"], "EXECUTION_OUTCOME_UNKNOWN")
         self.assertTrue(result["execution_started"])
