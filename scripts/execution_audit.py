@@ -69,6 +69,10 @@ class ExecutionAuditStore:
         if not isinstance(correlation_id, str) or not correlation_id.strip():
             raise ValueError("correlation_id obrigatório.")
         encoded = canonical(payload).decode("utf-8")
+        stored_idempotency_key = (
+            hashlib.sha256(idempotency_key.encode("utf-8")).hexdigest()
+            if isinstance(idempotency_key, str) else None
+        )
         event_id = __import__("uuid").uuid4().hex
         timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         with closing(self._connect()) as connection:
@@ -84,7 +88,7 @@ class ExecutionAuditStore:
                 sequence = sequence_row["next_sequence"]
                 unsigned = {
                     "sequence": sequence, "event_id": event_id,
-                    "correlation_id": correlation_id, "idempotency_key": idempotency_key,
+                    "correlation_id": correlation_id, "idempotency_key": stored_idempotency_key,
                     "event_type": event_type, "created_at_utc": timestamp,
                     "payload": json.loads(encoded), "previous_hash": previous,
                 }
@@ -93,7 +97,7 @@ class ExecutionAuditStore:
                     """INSERT INTO audit_events
                     (sequence,event_id,correlation_id,idempotency_key,event_type,created_at_utc,payload_json,previous_hash,event_hash)
                     VALUES (?,?,?,?,?,?,?,?,?)""",
-                    (sequence,event_id,correlation_id,idempotency_key,event_type,timestamp,encoded,previous,event_hash),
+                    (sequence,event_id,correlation_id,stored_idempotency_key,event_type,timestamp,encoded,previous,event_hash),
                 )
                 connection.commit()
             except sqlite3.IntegrityError as exc:
