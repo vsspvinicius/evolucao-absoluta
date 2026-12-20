@@ -118,7 +118,27 @@ class ExecutionAuditStore:
                             or lease["fencing_token"] != lease_claim.get("fencing_token")
                             or lease["lease_until_epoch"] <= time.time()):
                         raise PermissionError("Lease expirado ou fencing token obsoleto; evento recusado.")
-                if event_type == "verified":
+                prior_types = {
+                    row["event_type"] for row in connection.execute(
+                        "SELECT event_type FROM audit_events WHERE correlation_id=?",
+                        (correlation_id,),
+                    ).fetchall()
+                }
+                if event_type == "execution_started":
+                    if "requested" not in prior_types or "execution_started" in prior_types:
+                        raise ValueError("execution_started exige requested prévio e só pode ocorrer uma vez.")
+                    if {"verified", "reconciled_not_executed"} & prior_types:
+                        raise ValueError("Operação já possui estado terminal.")
+                elif event_type in {"executed", "execution_outcome_unknown"}:
+                    if "execution_started" not in prior_types:
+                        raise ValueError(f"{event_type} exige execution_started prévio.")
+                    if {"verified", "reconciled_not_executed"} & prior_types:
+                        raise ValueError("Operação já possui estado terminal.")
+                    if event_type == "executed" and "executed" in prior_types:
+                        raise ValueError("Evento executed duplicado.")
+                elif event_type == "verified":
+                    if "reconciled_not_executed" in prior_types:
+                        raise ValueError("Operação já foi encerrada como não executada.")
                     started = connection.execute(
                         "SELECT 1 FROM audit_events WHERE correlation_id=? AND event_type='execution_started' LIMIT 1",
                         (correlation_id,),
@@ -131,6 +151,12 @@ class ExecutionAuditStore:
                         raise ValueError("Não é possível verificar uma operação sem execution_started.")
                     if already_verified:
                         raise ValueError("Esta operação já possui evento verified.")
+                if event_type == "reconciled_not_executed":
+                    if "execution_started" not in prior_types or {"verified", "reconciled_not_executed"} & prior_types:
+                        raise ValueError("reconciled_not_executed exige operação iniciada e ainda não terminal.")
+                if event_type in {"reconciliation_unknown", "reconciliation_failed"}:
+                    if "execution_started" not in prior_types or {"verified", "reconciled_not_executed"} & prior_types:
+                        raise ValueError("Evento de reconciliação exige operação pendente.")
                 previous_row = connection.execute(
                     "SELECT event_hash FROM audit_events ORDER BY sequence DESC LIMIT 1"
                 ).fetchone()
