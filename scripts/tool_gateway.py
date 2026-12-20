@@ -131,7 +131,7 @@ def dispatch(
         return {"status": "INVALID_REQUEST", "execution_performed": False, "reason": "correlation_id inválido."}
     executor = registry.resolve(action)
     audit_base = {
-        "action": action, "target": target, "scope_sha256": _sha256(scope),
+        "action": action, "target_sha256": _sha256(target), "scope_sha256": _sha256(scope),
         "source_class": source, "payload_sha256": _sha256(request.get("payload")),
     }
     try:
