@@ -134,3 +134,12 @@
 - Added V2.1 reconstructed and improved proactive autonomy prompt; original V2 full text remains unrecovered.
 - Added/updated `docs/PROMPT_REVIEW_PROGRAM.md` with provenance, review method, maturity states, and pending behavioral validation.
 - These prompt revisions do not change the default V11 prompt or claim behavioral superiority; testing and integration remain pending.
+
+
+## Prompt review — V3.1 revisada (2026-12-20)
+
+- Added reconstructed and improved recursive-intelligence prompt based on the historical V3.0 concept.
+- Explicitly separates recursive review of the object, method, and strategy; adds iteration value tests, stopping criteria, critical perspectives, and safeguards against unproductive loops.
+- Clarifies that this review-trail label is V3.1 while the historical source concept is V3.0; historical V3.1 metaevolution remains a separate upcoming review.
+- Original historical V3.0 full prompt remains unrecovered; the new artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
