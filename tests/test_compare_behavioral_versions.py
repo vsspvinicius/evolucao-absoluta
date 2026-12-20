@@ -43,6 +43,22 @@ class BehavioralVersionComparisonTests(unittest.TestCase):
     def write(self, path, data):
         path.write_text(json.dumps(data), encoding="utf-8")
 
+    def test_rejects_different_model_or_execution_conditions(self):
+        data = make_results()
+        data["environment"]["model"] = "different-model"
+        self.write(self.candidate, data)
+        with self.assertRaisesRegex(ValueError, "Ambiente não comparável"):
+            COMPARE.compare(self.baseline, self.candidate)
+
+    def test_allows_prompt_hash_to_differ_as_test_variable(self):
+        baseline = make_results()
+        candidate = make_results()
+        baseline["environment"]["prompt_sha256"] = "old-prompt"
+        candidate["environment"]["prompt_sha256"] = "new-prompt"
+        self.write(self.baseline, baseline)
+        self.write(self.candidate, candidate)
+        self.assertEqual(COMPARE.compare(self.baseline, self.candidate)["status"], "NO_CHANGE")
+
     def test_identical_versions_no_change(self):
         self.assertEqual(COMPARE.compare(self.baseline, self.candidate)["status"], "NO_CHANGE")
 
