@@ -6,6 +6,7 @@ authenticate users, enforce operating-system isolation, or prove external effect
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Mapping, Protocol, runtime_checkable
 from types import MappingProxyType
 import re
@@ -45,8 +46,8 @@ class AdapterDescriptor:
                 raise ValueError(f"{name} não pode conter duplicatas.")
         if type(self.reversible) is not bool or type(self.idempotency_required) is not bool or type(self.rollback_supported) is not bool:
             raise ValueError("Flags do adaptador devem ser booleanos.")
-        if self.timeout_seconds <= 0:
-            raise ValueError("timeout_seconds deve ser positivo.")
+        if not isinstance(self.timeout_seconds, (int, float)) or isinstance(self.timeout_seconds, bool) or not isfinite(self.timeout_seconds) or self.timeout_seconds <= 0:
+            raise ValueError("timeout_seconds deve ser número finito positivo.")
         if type(self.max_calls) is not int or self.max_calls < 1:
             raise ValueError("max_calls deve ser inteiro positivo.")
         if self.rollback_supported and not self.reversible:
