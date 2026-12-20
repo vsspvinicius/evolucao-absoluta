@@ -1,3 +1,13 @@
+## [12.13.3] — Automação pós-execução de evidências CI
+
+- Adicionado workflow `workflow_run` acionado após conclusão de Repository checks.
+- Filtros fail-closed: apenas push bem-sucedido na main, workflow esperado e mesmo repositório.
+- Checkout do SHA exato validado, sem persistência de credenciais.
+- Token efêmero com permissões somente de leitura de Actions e conteúdo.
+- Coleta automática pela API e verificação independente; publicação de pacote de evidências e relatório.
+- Testes estáticos do contrato de segurança do workflow.
+- A automação não baixa nem executa artifacts da matriz, não atesta criptograficamente seu conteúdo e não aprova versão.
+
 ## [12.13.2] — Coleta automática de evidências CI (implementação inicial)
 
 - Adicionado coletor que consulta a API REST oficial do GitHub Actions para localizar uma execução por commit ou ID.

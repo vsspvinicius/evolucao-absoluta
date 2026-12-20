@@ -1,0 +1,51 @@
+name: CI evidence verification
+
+on:
+  workflow_run:
+    workflows: ["Repository checks"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  collect-and-verify:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.path == '.github/workflows/validate.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the exact validated commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Collect and verify CI evidence from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/collect_ci_evidence.py
+          --run-id ${{ github.event.workflow_run.id }}
+          --output dist/ci-evidence.json
+      - name: Write independent verification report
+        run: >-
+          python scripts/verify_ci_evidence.py
+          dist/ci-evidence.json
+          --output dist/ci-verification.json
+      - name: Upload verified evidence bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-evidence-run-${{ github.event.workflow_run.id }}
+          path: |
+            dist/ci-evidence.json
+            dist/ci-verification.json
+          if-no-files-found: error
+          retention-days: 90

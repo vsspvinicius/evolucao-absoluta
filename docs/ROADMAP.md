@@ -90,3 +90,14 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [ ] Executar testes e validação em CI para esta implementação.
 - [ ] Validar coleta real contra execução concluída e confirmar limites/estrutura da API em todos os casos.
 - [ ] Verificar proveniência/attestation dos artifacts separadamente; coleta de metadados não autentica o conteúdo.
+
+
+## V12.13.3 — Automação pós-execução de evidências CI
+- [x] Acionar coleta após conclusão do workflow principal.
+- [x] Restringir a execução de pós-processamento a push bem-sucedido na main, workflow esperado e mesmo repositório.
+- [x] Fazer checkout do SHA exato validado, com credenciais persistentes desativadas.
+- [x] Usar permissões somente de leitura para Actions e conteúdo.
+- [x] Publicar pacote coletado e relatório independente como artifact da execução de pós-processamento.
+- [x] Adicionar testes estáticos do contrato do workflow.
+- [ ] Confirmar execução real do workflow de pós-processamento e inspecionar seu artifact.
+- [ ] Verificar proveniência criptográfica e integridade do conteúdo dos artifacts separadamente.
