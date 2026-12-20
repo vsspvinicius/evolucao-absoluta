@@ -30,7 +30,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          python -c "import json, os, sys; version=json.load(open('manifest.json', encoding='utf-8'))['version']; expected='v'+version; actual=os.environ['RELEASE_TAG']; print(f'Release tag: {actual}; manifest: {expected}'); sys.exit(0 if actual == expected else 1)"
+          python -c "import json, os, sys; version=json.load(open('manifest.json', encoding='utf-8'))['version']; expected='v'+version; actual=os.environ['RELEASE_TAG']; print(f'Release tag: {actual}; manifest: {expected}'); valid=(actual == expected or actual.startswith(expected+'-')); print(f'Release tag: {actual}; manifest: {expected}; prerelease suffix accepted: {valid}'); sys.exit(0 if valid else 1)"
       - name: Run tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate repository
