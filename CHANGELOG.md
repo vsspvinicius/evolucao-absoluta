@@ -79,3 +79,9 @@
 - Eventos de reconciliação validam o claim na mesma transação SQLite que grava o evento.
 - Testes de exclusividade, expiração, fencing obsoleto e concorrência de quota entre processos.
 - CI ainda pendente; não constitui release validada.
+
+## V12.11.3 — Integridade de estados
+- O ledger valida transições de execução na mesma transação do append.
+- Bloqueia início duplicado, execução sem início e estados terminais contraditórios.
+- Testes adicionais das invariantes do ledger.
+- CI ainda pendente.
