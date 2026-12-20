@@ -192,7 +192,7 @@ def run(args):
         if evidence_path.exists():
             if not args.resume:
                 raise FileExistsError("Evidência já existe; use --resume ou escolha outro diretório: " + str(evidence_path))
-            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test)
+            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test, prompt_version)
             record = empty_record(case["id"], run_number, evidence_path, sha256_file(evidence_path))
             records.append(record)
             record_index[key] = record
