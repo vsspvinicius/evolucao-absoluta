@@ -26,6 +26,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Require tag and manifest version to match
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python -c "import json, os, sys; version=json.load(open('manifest.json', encoding='utf-8'))['version']; expected='v'+version; actual=os.environ['RELEASE_TAG']; print(f'Release tag: {actual}; manifest: {expected}'); sys.exit(0 if actual == expected else 1)"
       - name: Run tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate repository
@@ -34,18 +39,21 @@ jobs:
         run: python scripts/build_distribution.py --output dist/evolucao-absoluta-portable.zip
       - name: Verify SHA-256
         run: python scripts/verify_distribution.py dist/evolucao-absoluta-portable.zip
+      - name: Include release manifest
+        run: cp manifest.json dist/manifest.json
       - name: Generate build provenance attestations
         uses: actions/attest@v4
         with:
           subject-path: |
             dist/evolucao-absoluta-portable.zip
             dist/evolucao-absoluta-portable.zip.sha256
+            dist/manifest.json
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          args=( "${GITHUB_REF_NAME}" "dist/evolucao-absoluta-portable.zip" "dist/evolucao-absoluta-portable.zip.sha256" --verify-tag --generate-notes --title "${GITHUB_REF_NAME}" )
+          args=( "${GITHUB_REF_NAME}" "dist/evolucao-absoluta-portable.zip" "dist/evolucao-absoluta-portable.zip.sha256" "dist/manifest.json" --verify-tag --generate-notes --title "${GITHUB_REF_NAME}" )
           if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
             args+=( --prerelease )
           fi
