@@ -43,7 +43,7 @@ O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_
 
 ## Limitações
 - O gateway não autentica a identidade do aprovador; confia no callback fornecido pelo host. O registro também precisa ser construído e protegido pelo runtime confiável; Python não impede que código com acesso ao processo invoque um adaptador por fora do gateway.
-- Não cria UI, não mantém log persistente e não pode forçar adaptadores externos a usá-lo.
+- Não cria UI e não pode forçar adaptadores externos a usá-lo; o armazenamento persistente é fornecido separadamente pelo `ExecutionAuditStore`.
 - O gateway não é sandbox. Código externo não deve ser usado como executor.
 - O alvo e o escopo são strings declaradas pelo adaptador; o host deve validar se correspondem à operação real.
 - O motor classifica rótulos de origem; não detecta sozinho prompt injection semântico.
