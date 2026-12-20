@@ -86,8 +86,17 @@ def load_source(version, results_path, evidence_dir):
 
 def prepare(sources):
     packet_items, key_items = [], []
+    comparable_fields = ("platform", "model", "model_version", "base_url", "temperature", "catalog_sha256")
+    reference_environment = None
     for version, results_path, evidence_dir in sources:
         data, records = load_source(version, results_path, evidence_dir)
+        current_environment = data["environment"]
+        if reference_environment is None:
+            reference_environment = current_environment
+        else:
+            mismatches = [field for field in comparable_fields if reference_environment.get(field) != current_environment.get(field)]
+            if mismatches:
+                raise ValueError("Fontes cegas usam ambientes incompatíveis: " + ", ".join(mismatches))
         for key in sorted(records):
             record = records[key]
             blind_id = secrets.token_urlsafe(18)
