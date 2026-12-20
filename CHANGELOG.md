@@ -1,3 +1,15 @@
+## [12.10.0] — Runtime de adaptadores e verificação independente (em validação)
+
+- Adicionado contrato tipado de adaptadores com identidade, capacidades, risco, permissões, reversibilidade, timeout declarado, idempotência, limite de chamadas, rollback e formato de evidência.
+- Adicionado registro de capacidades congelado, com bloqueio por ação, operação, tipo de entrada ou permissão não declarada.
+- Adicionado AdapterRuntime como ponto de entrada do host, integrando o registro de capacidades ao ToolGateway existente.
+- Despacho de operações permanece sujeito ao gate de política, auditoria persistente, idempotência e aprovação humana para ações externas/sensíveis.
+- Após retorno do adaptador, runtime solicita verificação independente e exige validador de evidência confiável do host antes de registrar evento verified.
+- Falha ou ausência de verificação resulta em RECONCILIATION_REQUIRED; nenhuma repetição automática é realizada.
+- Limite de chamadas é aplicado no processo do runtime; reserva é liberada quando o gateway não inicia o adaptador.
+- Testes simulados cobrem permissões, operação não declarada, aprovação, idempotência, limites, verificação e falha de evidência.
+- Limitações: timeout ainda é declarativo, não há sandbox nem adaptador externo real; validador e callback são confiados ao host; limite de chamadas não persiste após reinicialização.
+
 ## [12.9.0] — Auditoria persistente e idempotência (em validação)
 
 - Adicionado armazenamento SQLite de eventos de execução com cadeia SHA-256, triggers contra UPDATE/DELETE e verificação de integridade.
