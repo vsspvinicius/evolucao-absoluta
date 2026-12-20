@@ -274,3 +274,7 @@ Adicionados gerador de pacote cego, template de pontuação, chave privada separ
 ## V12.3 — Concordância entre avaliadores
 
 Foi adicionado um comparador de avaliações cegas que calcula concordância exata, kappa ponderado linear e quadrático para dimensões ordinais, Cohen kappa para falhas críticas, matrizes de confusão e divergências por item. A saída preserva os identificadores cegos e não requer a chave privada. O protocolo recomenda adjudicação humana sem apagar as notas originais. Métricas de concordância não comprovam correção das avaliações nem promovem versões. Execução com avaliadores reais permanece pendente.
+
+## V12.4 — Adjudicação independente e cega
+
+Adicionado fluxo em duas fases: geração de template restrito às divergências e aplicação das decisões do terceiro revisor. O relatório preserva avaliações A/B, notas finais e justificativas, exige cobertura completa e decisão explícita sobre desacordos de falha crítica. O terceiro revisor deve ter ID distinto e não pode acessar a chave privada. O artefato não valida a verdade substantiva da decisão, não estima viés do avaliador e não promove versões. Uso com avaliadores reais permanece pendente.
