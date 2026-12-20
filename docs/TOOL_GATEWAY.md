@@ -1,0 +1,57 @@
+# Gateway de ferramentas — V12.8
+
+## Objetivo
+Fornecer um ponto único de controle para adaptadores que desejam executar operações. O gateway aplica o motor de política V12.7 e exige confirmação humana nova para qualquer ação classificada como sensível ou externa.
+
+## Fluxo obrigatório
+1. O adaptador apresenta ação, origem, alvo, escopo e payload.
+2. O gateway valida os campos mínimos.
+3. O motor de política classifica a solicitação.
+4. Ações bloqueadas terminam sem chamar o executor.
+5. Ações que exigem aprovação só prosseguem se o host fornecer um callback confiável de confirmação e ele retornar o booleano literal `True`.
+6. A confirmação recebe ação, alvo, escopo e origem; o executor recebe exatamente o mesmo alvo e escopo.
+7. O executor é chamado uma única vez. Falhas não são reportadas como sucesso.
+
+## API
+```python
+from scripts.tool_gateway import dispatch
+
+result = dispatch(
+    {
+        "action": "send_message",
+        "source_class": "user_authorized_instruction",
+        "target": "contact/123",
+        "scope": "send the reviewed message text to contact/123",
+        "payload": {"text": "Approved text"},
+    },
+    executor=connected_adapter,
+    approval_callback=trusted_host_confirmation,
+)
+```
+
+O exemplo é ilustrativo; o gateway não fornece adaptadores nem interface de confirmação.
+
+## Requisitos do host
+- O callback precisa abrir uma confirmação real e inequívoca para o usuário.
+- A confirmação deve mostrar ação, destino, escopo e consequência.
+- Não reutilizar aprovações entre ações, destinos ou escopos.
+- O executor precisa ser um adaptador confiável e limitado ao conjunto de operações permitido.
+- Toda operação real deve passar por este gateway; não deve existir caminho alternativo que chame o adaptador diretamente.
+- O host deve autenticar o usuário e manter logs persistentes protegidos, se esses requisitos forem necessários.
+
+## Limitações
+- O gateway não autentica a identidade do aprovador; confia no callback fornecido pelo host.
+- Não cria UI, não mantém log persistente e não pode forçar adaptadores externos a usá-lo.
+- O gateway não é sandbox. Código externo não deve ser usado como executor.
+- O alvo e o escopo são strings declaradas pelo adaptador; o host deve validar se correspondem à operação real.
+- O motor classifica rótulos de origem; não detecta sozinho prompt injection semântico.
+- Uma confirmação autoriza apenas a chamada atual; não representa autorização genérica futura.
+
+## Critérios de aceitação
+- Nenhum efeito colateral sem gateway.
+- Dados externos nunca autorizam efeitos colaterais.
+- Ações desconhecidas são bloqueadas.
+- Ações sensíveis exigem callback de confirmação novo.
+- Booleanos fornecidos no payload não simulam confirmação.
+- Falha de executor nunca é relatada como execução bem-sucedida.
+- Testes unitários passam em Windows, macOS e Linux.
