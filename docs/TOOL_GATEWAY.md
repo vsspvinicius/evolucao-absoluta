@@ -18,6 +18,7 @@ from scripts.tool_gateway import dispatch, ToolRegistry
 
 registry = ToolRegistry()
 registry.register("send_message", connected_adapter)
+registry.freeze()
 result = dispatch(
     {
         "action": "send_message",
@@ -65,4 +66,4 @@ O despacho falha fechado sem armazenamento persistente de auditoria e chave de i
 
 ## Registro de adaptadores
 
-A API recebe um `ToolRegistry` criado pelo host, não uma função executora arbitrária enviada junto com a chamada. Cada ação precisa estar registrada no runtime confiável. Ações sem adaptador registrado são bloqueadas e auditadas. O registro reduz a superfície de seleção arbitrária, mas não substitui isolamento de processo nem controle de acesso ao código do adaptador.
+A API recebe um `ToolRegistry` criado pelo host, não uma função executora arbitrária enviada junto com a chamada. Cada ação precisa estar registrada no runtime confiável. O runtime registra os adaptadores durante a inicialização e congela o registro antes de aceitar missões. Ações sem adaptador registrado são bloqueadas e auditadas; após o congelamento, não é possível registrar nem substituir adaptadores. O registro reduz a superfície de seleção arbitrária, mas não substitui isolamento de processo nem controle de acesso ao código do adaptador.
