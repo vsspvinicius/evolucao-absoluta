@@ -100,6 +100,12 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(self.calls, [])
 
+    def test_unhashable_action_is_rejected_before_registry_lookup(self):
+        request = {**self.request, "action": {"unexpected": "object"}}
+        result = dispatch(request, self.registry, self.approve, self.audit)
+        self.assertEqual(result["status"], "INVALID_REQUEST")
+        self.assertEqual(self.calls, [])
+
     def test_unknown_action_is_blocked(self):
         request = {**self.request, "action": "execute_arbitrary_code"}
         result = dispatch(request, self.registry, self.approve, self.audit)
