@@ -25,7 +25,11 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Runtime de adaptadores integrado ao gateway, com verificação independente e validador de evidência confiável do host.
 - [ ] Adaptadores reais conectados exclusivamente pelo runtime; identidade do aprovador, âncora externa automática e testes de bypass.
 - [ ] Imposição de timeout por isolamento de processo e limites persistentes de chamadas.
-- [ ] Reconciliação automática somente por consulta independente do estado externo; sem repetição de operações incertas.
+- [x] Coordenador de reconciliação conservadora: consulta independente, classificação applied/not_applied/unknown e fechamento somente com evidência validada.
+- [x] Operações not_applied podem ser encerradas sem autorização automática de retry; estado unknown permanece pendente.
+- [ ] Testes de falhas em todos os crash points do gateway/runtime, incluindo morte do processo real e persistência após reinício.
+- [ ] Adaptadores de verificação externos reais, timeout imposto por isolamento e quotas persistentes.
+- [ ] Rollback/compensação específico por adaptador, com aprovação e verificação próprias.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
 
