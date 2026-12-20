@@ -1,3 +1,12 @@
+## [12.7.0] — Segurança e fronteiras de confiança (em validação)
+
+- Documentado modelo de ameaças, ativos críticos e fronteiras de confiança.
+- Criada política de segurança operacional para dados externos, credenciais, ferramentas e ações sensíveis.
+- Adicionado gate determinístico que classifica pedidos como ALLOWED, REQUIRES_APPROVAL ou BLOCKED; o motor não executa ações.
+- Adicionados testes para conteúdo externo, exfiltração, ações desconhecidas, aprovação e destinos sensíveis.
+- Corrigida verificação do pacote de avaliação cega para normalizar serialização JSON e evitar divergência de newline entre Windows e POSIX; incluído teste de regressão.
+- Integração do gate com runtimes e adaptadores reais ainda não implementada; validação multiplataforma pendente.
+
 ## [12.6.0] — Preparação de releases verificáveis (em validação)
 
 - Adicionado workflow de release acionado por tags, com testes, validação, construção do ZIP e verificação SHA-256 antes da publicação.
