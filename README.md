@@ -61,7 +61,11 @@ A exclusão de segredos usa caminhos e extensões conhecidos; revise o pacote an
 ## Licença
 
 O projeto permanece sem licença publicada (`UNLICENSED_PENDING_DECISION`). Não o anuncie como open source nem redistribua comercialmente até a licença ser definida pelo titular. Consulte docs/INSTALLATION.md.
-\n\n### Resiliência V12.11 (em validação)\nLimites cumulativos de chamadas agora podem persistir entre reinicializações; consulte [documentação V12.11](docs/V12_11_RESILIENCE.md). A validação CI desta etapa ainda está pendente.\n
+
+
+### Resiliência V12.11 (em validação)
+Limites cumulativos de chamadas agora podem persistir entre reinicializações; consulte [documentação V12.11](docs/V12_11_RESILIENCE.md). A validação CI desta etapa ainda está pendente.
+
 ### V12.11.2 — Fencing de reconciliação (em validação)
 A reconciliação concorrente usa leases e fencing tokens persistidos no SQLite; eventos de reconciliação rejeitam tokens obsoletos. Consulte [V12.11 Resiliência](docs/V12_11_RESILIENCE.md) e [controle de reconciliação](docs/RECOVERY_COORDINATOR.md). CI ainda pendente.
 
