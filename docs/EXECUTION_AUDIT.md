@@ -40,6 +40,15 @@ result = dispatch(
 )
 print(result)
 print(audit.verify())
+
+# Depois de consultar o sistema de destino e validar a evidência:
+if result.get("correlation_id"):
+    audit.append("verified", result["correlation_id"], {
+        "evidence_reference": "receipts/message-0001.json",
+        "evidence_sha256": "<64 caracteres hexadecimais do arquivo de evidência>",
+        "verification_method": "read-after-write no serviço de destino",
+        "verifier": "runtime autenticado",
+    })
 ```
 
 Toda chamada ao gateway precisa fornecer `audit_store` e `idempotency_key`. Sem armazenamento de auditoria, chave ou confirmação exigida, o gateway não chama o executor. A mesma chave não pode iniciar um segundo despacho.
