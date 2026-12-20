@@ -36,7 +36,10 @@ Toda evolução considera três níveis: o objeto; o método de trabalho; e a ar
 
 Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Plano de testes](tests/TEST_PLAN.md) e [Validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md).
 
-## Consolidação do prompt mestre — V12.0\nO candidato `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md` integra a linhagem V1.1–V11.1. A matriz `docs/V12_TRACEABILITY_MATRIX.md` registra a preservação de capacidades. V12.0 ainda não substitui o padrão V11.0.\n\n## Laboratório comportamental — V12.1\nO executor permite identificar a versão de prompt por `--prompt-version`; `scripts/compare_behavioral_matrix.py` compara V11.0, V11.1 e V12.0 sob condições controladas. Consulte `docs/V12_1_BEHAVIORAL_LAB.md`. Nenhuma versão é promovida automaticamente.\n\n## Avaliação cega — V12.2
+## Consolidação do prompt mestre — V12.0\nO candidato `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md` integra a linhagem V1.1–V11.1. A matriz `docs/V12_TRACEABILITY_MATRIX.md` registra a preservação de capacidades. V12.0 ainda não substitui o padrão V11.0.\n\n## Laboratório comportamental — V12.1\nO executor permite identificar a versão de prompt por `--prompt-version`; `scripts/compare_behavioral_matrix.py` compara V11.0, V11.1 e V12.0 sob condições controladas. Consulte `docs/V12_1_BEHAVIORAL_LAB.md`. Nenhuma versão é promovida automaticamente.\n\n## Concordância entre avaliadores — V12.3
+O comparador `scripts/compare_blind_evaluators.py` mede concordância exata, kappa ponderado, divergências por dimensão e concordância em falhas críticas sem revelar a versão do prompt. Consulte `docs/V12_3_INTER_RATER_AGREEMENT.md`. O relatório é descritivo e não aprova nem promove versões.
+
+## Avaliação cega — V12.2
 O gerador `scripts/prepare_blind_evaluation.py` cria um pacote anonimizado, template de pontuação e chave privada separada. Após congelar as notas, `scripts/unblind_behavioral_scores.py` associa as avaliações às versões. Consulte `docs/V12_2_BLIND_EVALUATION.md` e a [rubrica cega](docs/V12_2_BLIND_EVALUATION_RUBRIC.md). A cegueira é operacional, não criptográfica; a chave não é criptografada e não deve ser compartilhada com avaliadores.
 
 ## Execução e avaliação comportamental
