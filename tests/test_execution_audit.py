@@ -33,7 +33,7 @@ class ExecutionAuditTests(unittest.TestCase):
         report = self.store.unresolved_executions()
         self.assertEqual(report["status"], "RECONCILIATION_REQUIRED")
         self.assertEqual(report["pending_count"], 1)
-        self.store.append("verified", "corr-pending", {"evidence_sha256": "c" * 64})
+        self.store.append("verified", "corr-pending", {"evidence_reference": "receipts/item-1.json", "evidence_sha256": "c" * 64, "verification_method": "read-after-write", "verifier": "trusted-runtime"})
         self.assertEqual(self.store.unresolved_executions()["status"], "CLEAN")
 
     def test_adapter_return_without_external_verification_remains_pending(self):
@@ -49,6 +49,10 @@ class ExecutionAuditTests(unittest.TestCase):
             stored = connection.execute("SELECT idempotency_key FROM audit_events WHERE sequence=1").fetchone()[0]
         self.assertNotEqual(stored, "secret-idempotency-value")
         self.assertEqual(len(stored), 64)
+
+    def test_verified_event_requires_independent_evidence_metadata(self):
+        with self.assertRaises(ValueError):
+            self.store.append("verified", "corr-invalid", {"evidence_sha256": "c" * 64})
 
     def test_update_and_delete_are_rejected(self):
         self.store.append("requested", "corr-1", {"action": "read"}, "idem-1")
