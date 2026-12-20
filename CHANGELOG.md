@@ -1,3 +1,12 @@
+## [12.3.0] — Concordância entre avaliadores
+
+- Adicionado comparador cego de duas avaliações independentes, sem exigir a chave de identidade das versões.
+- Calcula concordância exata, kappa ponderado linear/quadrático por dimensão, diferença absoluta média, matrizes de confusão e concordância/kappa para falhas críticas.
+- Lista divergências por identificador cego para adjudicação humana, preservando avaliações originais.
+- Recusa avaliadores com IDs iguais, cobertura incompleta, duplicações, pontuações inválidas e divergências de cenário.
+- Kappa indefinido permanece null; o relatório explicita limites de prevalência e validade.
+- O relatório não determina qual avaliação está correta e não promove prompts.
+
 ## [12.2.0] — Avaliação independente e cega
 
 - Adicionado gerador de pacotes de avaliação cegos com identificadores aleatórios, ordem embaralhada e remoção de metadados de versão, prompt, commit e arquivos de origem.
