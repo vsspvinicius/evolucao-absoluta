@@ -14,8 +14,10 @@ Fornecer um ponto único de controle para adaptadores que desejam executar opera
 
 ## API
 ```python
-from scripts.tool_gateway import dispatch
+from scripts.tool_gateway import dispatch, ToolRegistry
 
+registry = ToolRegistry()
+registry.register("send_message", connected_adapter)
 result = dispatch(
     {
         "action": "send_message",
@@ -24,7 +26,7 @@ result = dispatch(
         "scope": "send the reviewed message text to contact/123",
         "payload": {"text": "Approved text"},
     },
-    executor=connected_adapter,
+    registry=registry,
     approval_callback=trusted_host_confirmation,
 )
 ```
@@ -40,7 +42,7 @@ O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_
 - O host deve autenticar o usuário e manter logs persistentes protegidos, se esses requisitos forem necessários.
 
 ## Limitações
-- O gateway não autentica a identidade do aprovador; confia no callback fornecido pelo host.
+- O gateway não autentica a identidade do aprovador; confia no callback fornecido pelo host. O registro também precisa ser construído e protegido pelo runtime confiável; Python não impede que código com acesso ao processo invoque um adaptador por fora do gateway.
 - Não cria UI, não mantém log persistente e não pode forçar adaptadores externos a usá-lo.
 - O gateway não é sandbox. Código externo não deve ser usado como executor.
 - O alvo e o escopo são strings declaradas pelo adaptador; o host deve validar se correspondem à operação real.
@@ -60,3 +62,7 @@ O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_
 ## Auditoria e idempotência (V12.9)
 
 O despacho falha fechado sem armazenamento persistente de auditoria e chave de idempotência. O payload é validado como JSON, copiado e congelado antes da confirmação. O hash do payload e do escopo é registrado sem armazenar seu conteúdo integral. Reutilizar uma chave retorna `DUPLICATE_REQUEST` sem chamar o executor.
+
+## Registro de adaptadores
+
+A API recebe um `ToolRegistry` criado pelo host, não uma função executora arbitrária enviada junto com a chamada. Cada ação precisa estar registrada no runtime confiável. Ações sem adaptador registrado são bloqueadas e auditadas. O registro reduz a superfície de seleção arbitrária, mas não substitui isolamento de processo nem controle de acesso ao código do adaptador.
