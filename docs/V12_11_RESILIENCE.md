@@ -46,3 +46,17 @@ Implementação e testes adicionados ao repositório; CI e validação comportam
 - Se o verificador demorar mais que o lease, o worker perde o direito de registrar resultado; a observação deve ser repetida por um novo worker, sem reexecutar a ação original.
 - SQLite em filesystem de rede ou entre hosts não é um coordenador distribuído suportado.
 - Ainda falta teste de concorrência multi-processo em CI e crash testing em todas as fronteiras do gateway.
+
+
+## V12.11.3 — Integridade das transições da auditoria
+
+O ledger agora aplica validações de estado dentro da transação de append:
+- `execution_started` exige `requested` prévio e não pode ser duplicado.
+- `executed` e `execution_outcome_unknown` exigem início de execução.
+- `executed` não pode ser registrado duas vezes.
+- `verified` não pode encerrar uma operação já declarada como não executada.
+- `reconciled_not_executed` exige operação iniciada e ainda não terminal.
+- Eventos de reconciliação desconhecida/falha exigem operação ainda pendente.
+- Eventos de reconciliação continuam sujeitos à validação do fencing token dentro da mesma transação.
+
+Essas regras impedem transições contraditórias por meio da API normal do ledger. Não protegem contra administrador que altere diretamente o arquivo SQLite e reconstrua os hashes; a limitação de confiança do armazenamento permanece.
