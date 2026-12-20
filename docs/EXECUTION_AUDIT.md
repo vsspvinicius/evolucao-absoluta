@@ -24,6 +24,7 @@ from scripts.tool_gateway import dispatch, ToolRegistry
 audit = ExecutionAuditStore("runtime/execution-audit.sqlite3")
 registry = ToolRegistry()
 registry.register("send_message", connected_adapter)
+registry.freeze()
 result = dispatch(
     {
         "action": "send_message",
