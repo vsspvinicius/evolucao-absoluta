@@ -49,6 +49,30 @@ class TraceabilityAuditTests(unittest.TestCase):
         tmp, root = self.make_repo(mutate)
         with tmp: self.assertFalse(audit(root)["ok"])
 
+    def test_test_reference_path_traversal_detected(self):
+        def mutate(root, trace):
+            trace["capabilities"][0]["tests"] = ["tests/../../outside.py"]
+            (root/"architecture/capability_traceability.json").write_text(json.dumps(trace))
+        tmp, root = self.make_repo(mutate)
+        with tmp: self.assertFalse(audit(root)["ok"])
+
+    def test_artifact_symlink_escape_detected(self):
+        def mutate(root, trace):
+            outside = root.parent / "outside-prompt.md"
+            outside.write_text("outside")
+            (root/"prompts/escape.md").symlink_to(outside)
+            trace["capabilities"][0]["artifacts"] = ["prompts/escape.md"]
+            (root/"architecture/capability_traceability.json").write_text(json.dumps(trace))
+        tmp, root = self.make_repo(mutate)
+        with tmp: self.assertFalse(audit(root)["ok"])
+
+    def test_invalid_mapping_confidence_detected(self):
+        def mutate(root, trace):
+            trace["capabilities"][0]["mapping_confidence"] = "certain"
+            (root/"architecture/capability_traceability.json").write_text(json.dumps(trace))
+        tmp, root = self.make_repo(mutate)
+        with tmp: self.assertFalse(audit(root)["ok"])
+
     def test_unknown_state_detected(self):
         def mutate(root, trace):
             trace["capabilities"][0]["evidence_state"]="validated"
