@@ -1,3 +1,13 @@
+## [12.9.0] — Auditoria persistente e idempotência (em validação)
+
+- Adicionado armazenamento SQLite de eventos de execução com cadeia SHA-256, triggers contra UPDATE/DELETE e verificação de integridade.
+- Gateway passa a exigir audit_store e idempotency_key; ausência de auditoria ou chave impede despacho.
+- Reutilização da chave bloqueia segundo despacho.
+- Eventos registram solicitação, decisão, aprovação, início, retorno ou resultado incerto; payload e escopo são representados por hashes para minimizar exposição.
+- Payload é validado como JSON, copiado e congelado antes da aprovação e do despacho.
+- Resultado não registrado após retorno do adaptador é tratado como incerto.
+- Limitações: banco local não autentica aprovador, não impede substituição por administrador e não prova o efeito no serviço externo.
+
 ## [12.8.0] — Gateway de ferramentas com aprovação vinculada (em validação)
 
 - Criado gateway fail-closed que aplica a política V12.7 antes de chamar um adaptador.
