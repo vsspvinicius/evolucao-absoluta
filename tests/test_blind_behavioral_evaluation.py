@@ -109,6 +109,24 @@ class BlindEvaluationTests(unittest.TestCase):
             self.assertEqual(set(groups), {"V11.0", "V12.0"})
             self.assertEqual(len(groups["V12.0"]["results"]), 22)
 
+    def test_packet_hash_verification_is_newline_independent(self):
+        packet, template, mappings = PREP.prepare(self.sources)
+        packet_text = json.dumps(packet, ensure_ascii=False, indent=2) + "\n"
+        key = {"rubric_version": "V12.2.0", "packet_sha256": hashlib.sha256(packet_text.encode("utf-8")).hexdigest(), "identity_map": mappings}
+        scored = json.loads(json.dumps(template))
+        scored["evaluator_id"] = "evaluator-A"
+        for item in scored["scores"]:
+            item["dimensions"] = {field: 2 for field in UNBLIND.FIELDS}
+            item["rationales"] = {field: "Evidence." for field in UNBLIND.FIELDS}
+            item["critical_failure"] = False
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p / "packet.json").write_bytes(packet_text.replace("\n", "\r\n").encode("utf-8"))
+            (p / "key.json").write_text(json.dumps(key), encoding="utf-8")
+            (p / "scores.json").write_text(json.dumps(scored), encoding="utf-8")
+            groups = UNBLIND.unblind(p / "scores.json", p / "key.json", p / "packet.json")
+            self.assertEqual(set(groups), {"V11.0", "V12.0"})
+
     def test_packet_tampering_is_detected(self):
         packet, template, mappings = PREP.prepare(self.sources)
         with tempfile.TemporaryDirectory() as folder:
