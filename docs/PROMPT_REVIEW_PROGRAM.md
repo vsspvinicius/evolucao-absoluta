@@ -207,3 +207,17 @@ Cada prompt revisado deve:
 - Não cria monitoramento contínuo, sensores, memória persistente, execução autônoma ou alteração de estratégia em segundo plano; depende de sinais e mecanismos reais.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
+
+
+## Atualização — V9.1 revisada: inteligência sistêmica e otimização global (conceito histórico V9.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V9_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V9.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos das revisões V1.1, V2.1, V3.1, V3.2, V4.1, V5.1, V6.1, V7.1 e V8.1.
+- Define fronteiras do sistema, mapa de componentes e relações, objetivos globais, diagnóstico, causas-raiz, gargalos observados versus estruturais/hipotéticos, efeitos indiretos, ciclos de feedback, otimização local versus global, trade-offs, cenários, resiliência e sustentabilidade.
+- Acrescenta priorização de intervenções, experimentação controlada, governança humana, medição de resultados e aprendizagem contextual.
+- Relaciona o método aos motores V11.2–V12.0, explicitando que inventário estrutural não mede gargalo operacional, hipóteses não provam causalidade e motores não constituem runtime autônomo geral.
+- Inclui 20 cenários de teste e critérios de aceitação.
+- Não cria telemetria, modelos causais, sensores, previsão validada, simulação executável ou controle operacional.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
