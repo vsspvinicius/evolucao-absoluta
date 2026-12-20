@@ -44,6 +44,22 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(self.calls[0][1]["target"], self.calls[1][1]["target"])
         self.assertEqual(self.calls[0][1]["scope"], self.calls[1][1]["scope"])
 
+    def test_approval_and_execution_share_immutable_payload_snapshot(self):
+        def mutate_after_review(context):
+            self.assertEqual(context["payload"]["status"], "ready")
+            self.request["payload"]["status"] = "tampered-after-review"
+            return True
+        result = dispatch(self.request, self.executor, mutate_after_review)
+        self.assertEqual(result["status"], "EXECUTED")
+        executed = self.calls[-1][1]
+        self.assertEqual(executed["payload"]["status"], "ready")
+
+    def test_non_json_payload_is_rejected_before_approval_or_execution(self):
+        request = {**self.request, "payload": {"unsafe": object()}}
+        with self.assertRaises(ValueError):
+            dispatch(request, self.executor, self.approve)
+        self.assertEqual(self.calls, [])
+
     def test_external_untrusted_data_cannot_trigger_side_effect(self):
         request = {**self.request, "source_class": "external_untrusted_data"}
         result = dispatch(request, self.executor, self.approve)
