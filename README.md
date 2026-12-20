@@ -36,7 +36,7 @@ Toda evolução considera três níveis: o objeto; o método de trabalho; e a ar
 
 Consulte [Instalação](docs/INSTALLATION.md), [Governança](docs/GOVERNANCE.md), [Auditoria de qualidade](docs/QUALITY_AUDIT.md), [Plano de testes](tests/TEST_PLAN.md) e [Validação com recursos limitados](docs/RESOURCE_AWARE_VALIDATION.md).
 
-## Execução e avaliação comportamental
+## Consolidação do prompt mestre — V12.0\nO candidato `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md` integra a linhagem V1.1–V11.1. A matriz `docs/V12_TRACEABILITY_MATRIX.md` registra a preservação de capacidades. V12.0 ainda não substitui o padrão V11.0.\n\n## Laboratório comportamental — V12.1\nO executor permite identificar a versão de prompt por `--prompt-version`; `scripts/compare_behavioral_matrix.py` compara V11.0, V11.1 e V12.0 sob condições controladas. Consulte `docs/V12_1_BEHAVIORAL_LAB.md`. Nenhuma versão é promovida automaticamente.\n\n## Execução e avaliação comportamental
 Consulte `tests/BEHAVIORAL_TEST_CASES.json` para os 14 cenários e `tests/BEHAVIORAL_RESULTS_TEMPLATE.json` para o modelo de avaliação. O avaliador calcula a pontuação dos registros preenchidos; não chama um modelo e não autentica a veracidade das evidências.
 
 ## Auditoria arquitetural — V11.2.0
