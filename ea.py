@@ -27,6 +27,8 @@ def main():
     verify.add_argument("--checksum", default=None)
     audit = sub.add_parser("audit-verify")
     audit.add_argument("database")
+    pending_audit = sub.add_parser("audit-pending")
+    pending_audit.add_argument("database")
     mission = sub.add_parser("mission")
     for flag, default in [
         ("--mission", "architecture/mission.example.json"),
@@ -53,6 +55,8 @@ def main():
         return code if code else run(["scripts/validate_repo.py"])
     if args.command == "audit-verify":
         return run(["scripts/execution_audit.py", "verify", args.database])
+    if args.command == "audit-pending":
+        return run(["scripts/execution_audit.py", "pending", args.database])
     if args.command == "verify":
         command = ["scripts/verify_distribution.py", args.archive]
         if args.checksum:
