@@ -27,6 +27,29 @@ class ExecutionAuditTests(unittest.TestCase):
         with self.assertRaises(DuplicateIdempotencyKey):
             self.store.append("requested", "corr-2", {"action": "send_message"}, "idem-1")
 
+    def test_started_operation_is_pending_until_independently_verified(self):
+        self.store.append("requested", "corr-pending", {"action": "send_message"}, "idem-pending")
+        self.store.append("execution_started", "corr-pending", {"action": "send_message"})
+        report = self.store.unresolved_executions()
+        self.assertEqual(report["status"], "RECONCILIATION_REQUIRED")
+        self.assertEqual(report["pending_count"], 1)
+        self.store.append("verified", "corr-pending", {"evidence_sha256": "c" * 64})
+        self.assertEqual(self.store.unresolved_executions()["status"], "CLEAN")
+
+    def test_adapter_return_without_external_verification_remains_pending(self):
+        self.store.append("requested", "corr-returned", {"action": "external_reversible"}, "idem-returned")
+        self.store.append("execution_started", "corr-returned", {"action": "external_reversible"})
+        self.store.append("executed", "corr-returned", {"result_sha256": "d" * 64})
+        report = self.store.unresolved_executions()
+        self.assertEqual(report["items"][0]["state"], "ADAPTER_RETURNED_UNVERIFIED")
+
+    def test_idempotency_key_is_not_stored_in_plaintext(self):
+        self.store.append("requested", "corr-private", {"action": "read"}, "secret-idempotency-value")
+        with sqlite3.connect(self.store.path) as connection:
+            stored = connection.execute("SELECT idempotency_key FROM audit_events WHERE sequence=1").fetchone()[0]
+        self.assertNotEqual(stored, "secret-idempotency-value")
+        self.assertEqual(len(stored), 64)
+
     def test_update_and_delete_are_rejected(self):
         self.store.append("requested", "corr-1", {"action": "read"}, "idem-1")
         with sqlite3.connect(self.store.path) as connection:
