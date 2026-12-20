@@ -91,6 +91,8 @@ class AdapterRuntime:
             audit_store=self._audit,
         )
         if gateway_result.get("status") != "EXECUTED":
+            with self._lock:
+                self._call_counts[action] -= 1
             return gateway_result
 
         if self._evidence_validator is None:
@@ -119,15 +121,15 @@ class AdapterRuntime:
                 }),
                 execution_result.get("value"),
             )
-            # Require the host's independent evidence validator. Adapter metadata alone
-            # is not proof that the referenced evidence exists or matches its digest.
+            from scripts.adapter_contract import VerificationEvidence
+            if not isinstance(evidence, VerificationEvidence):
+                raise TypeError("verify() deve retornar VerificationEvidence.")
+            # Adapter metadata alone does not prove the referenced evidence exists
+            # or matches its digest; the trusted host must independently validate it.
             if self._evidence_validator(
                 MappingProxyType(dict(execution_context)), execution_result.get("value"), evidence
             ) is not True:
                 raise ValueError("Evidência não foi validada pelo host confiável.")
-            from scripts.adapter_contract import VerificationEvidence
-            if not isinstance(evidence, VerificationEvidence):
-                raise TypeError("verify() deve retornar VerificationEvidence.")
             self._audit.append(
                 "verified",
                 gateway_result["correlation_id"],
