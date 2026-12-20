@@ -59,6 +59,22 @@ class BlindEvaluationTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_mismatched_execution_environments_are_rejected(self):
+        version, result_path, evidence_dir = self.sources[1]
+        data = json.loads(result_path.read_text(encoding="utf-8"))
+        data["environment"]["model"] = "different-model"
+        result_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "ambientes incompatíveis"):
+            PREP.prepare(self.sources)
+
+    def test_evidence_path_traversal_is_rejected(self):
+        version, result_path, evidence_dir = self.sources[0]
+        data = json.loads(result_path.read_text(encoding="utf-8"))
+        data["results"][0]["evidence_reference"] = "../outside.json"
+        result_path.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "escapa do diretório"):
+            PREP.prepare([self.sources[0]])
+
     def test_blind_packet_strips_version_and_prompt_metadata(self):
         packet, scores, key = PREP.prepare(self.sources)
         self.assertEqual(len(packet["evaluation_items"]), 44)
