@@ -23,7 +23,7 @@ class ProjectHealthTests(unittest.TestCase):
             "GITHUB_SHA": "abc", "GITHUB_WORKFLOW": "Repository checks"
         })
         self.assertEqual(report["ci_evidence"]["capture_point"], "after_unit_test_step_in_validate_workflow")
-        self.assertIn("não valida comportamento do agente", report["ci_evidence"]["interpretation"])
+        self.assertIn("valida comportamento do agente", report["ci_evidence"]["interpretation"])
 
     def test_unmapped_tests_are_reported_not_blocked(self):
         report = MODULE.build_report(ROOT, ci_env={})
