@@ -21,11 +21,10 @@ Este roadmap deriva da auditoria V1–V12.5.0. Prioridades devem ser reavaliadas
 ## P2 — Consolidação e distribuição
 - [x] Núcleo determinístico de orquestração e documentação de limites.
 - [x] Distribuição portátil, lançadores multiplataforma e guias de instalação.
-- [x] Geração e verificação local de SHA-256 do pacote portátil.
-- [x] CI gera, verifica e publica ZIP e checksum como artifacts temporários.
-- [ ] Criar releases versionadas e permanentes com assets e checksums.
-- [ ] Gerar e verificar attestations de proveniência para releases.
-- [ ] Testar instalação em Windows, macOS e Linux.
+- [x] Geração e verificação local de SHA-256 para pacote portátil.
+- [x] CI configurado para testar Windows, macOS e Ubuntu com Python 3.10 e 3.13; resultados das seis combinações ainda precisam ser confirmados.
+- [x] Workflow de release configurado para gerar attestations de proveniência e publicar ZIP/checksum quando uma tag versionada for enviada; ainda não disparado.
+- [ ] Executar uma release candidata após aprovação explícita da tag e verificar attestation do artefato publicado.
 - [ ] Decidir licença e política de contribuição.
 - [ ] Versionar esquemas e criar migrações compatíveis.
 
