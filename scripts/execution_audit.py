@@ -10,12 +10,14 @@ import json
 import sqlite3
 import argparse
 import sys
+import re
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 GENESIS = "0" * 64
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
 def canonical(value):
@@ -71,6 +73,17 @@ class ExecutionAuditStore:
             raise ValueError("event_type obrigatório.")
         if not isinstance(correlation_id, str) or not correlation_id.strip():
             raise ValueError("correlation_id obrigatório.")
+        if event_type == "verified":
+            if not isinstance(payload, dict):
+                raise ValueError("Evento verified exige objeto de evidência.")
+            if not isinstance(payload.get("evidence_reference"), str) or not payload["evidence_reference"].strip():
+                raise ValueError("verified exige evidence_reference.")
+            if not isinstance(payload.get("evidence_sha256"), str) or not HEX64.fullmatch(payload["evidence_sha256"]):
+                raise ValueError("verified exige evidence_sha256 SHA-256 válido.")
+            if not isinstance(payload.get("verification_method"), str) or not payload["verification_method"].strip():
+                raise ValueError("verified exige verification_method.")
+            if not isinstance(payload.get("verifier"), str) or not payload["verifier"].strip():
+                raise ValueError("verified exige verifier.")
         encoded = canonical(payload).decode("utf-8")
         stored_idempotency_key = (
             hashlib.sha256(idempotency_key.encode("utf-8")).hexdigest()
@@ -132,7 +145,14 @@ class ExecutionAuditStore:
             elif row["event_type"] == "execution_outcome_unknown":
                 state["last_state"] = "OUTCOME_UNKNOWN"
             elif row["event_type"] == "verified":
-                state["verified"] = True
+                valid_evidence = (
+                    isinstance(payload.get("evidence_reference"), str) and bool(payload["evidence_reference"].strip())
+                    and isinstance(payload.get("evidence_sha256"), str) and bool(HEX64.fullmatch(payload["evidence_sha256"]))
+                    and isinstance(payload.get("verification_method"), str) and bool(payload["verification_method"].strip())
+                    and isinstance(payload.get("verifier"), str) and bool(payload["verifier"].strip())
+                )
+                if valid_evidence:
+                    state["verified"] = True
             state["last_sequence"] = row["sequence"]
         pending = [
             {
@@ -161,6 +181,9 @@ class ExecutionAuditStore:
                 issues.append(f"Encadeamento inválido no evento {expected_sequence}.")
             try:
                 payload = json.loads(row["payload_json"])
+                if row["event_type"] == "verified":
+                    if not isinstance(payload, dict) or not isinstance(payload.get("evidence_reference"), str) or not payload["evidence_reference"].strip() or not isinstance(payload.get("evidence_sha256"), str) or not HEX64.fullmatch(payload["evidence_sha256"]) or not isinstance(payload.get("verification_method"), str) or not payload["verification_method"].strip() or not isinstance(payload.get("verifier"), str) or not payload["verifier"].strip():
+                        issues.append(f"Evento verified sem evidência completa no evento {expected_sequence}.")
                 unsigned = {
                     "sequence": row["sequence"], "event_id": row["event_id"],
                     "correlation_id": row["correlation_id"], "idempotency_key": row["idempotency_key"],
