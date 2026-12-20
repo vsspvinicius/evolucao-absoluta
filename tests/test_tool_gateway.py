@@ -113,6 +113,26 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(result["status"], "APPROVAL_DENIED")
         self.assertEqual(self.calls, [])
 
+    def test_audit_failure_before_dispatch_prevents_executor(self):
+        class BrokenAudit:
+            def append(self, *args, **kwargs):
+                raise OSError("audit unavailable")
+        result = dispatch(self.request, self.executor, self.approve, BrokenAudit())
+        self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
+        self.assertEqual(self.calls, [])
+
+    def test_audit_failure_during_approval_prevents_executor(self):
+        class FailsOnSecondEvent:
+            def __init__(self):
+                self.calls = 0
+            def append(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 2:
+                    raise OSError("disk unavailable")
+        result = dispatch(self.request, self.executor, audit_store=FailsOnSecondEvent())
+        self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
+        self.assertEqual(self.calls, [])
+
     def test_audit_chain_is_clean_after_dispatch(self):
         dispatch(self.request, self.executor, self.approve, self.audit)
         self.assertEqual(self.audit.verify()["status"], "CLEAN")
