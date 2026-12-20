@@ -180,3 +180,17 @@ Cada prompt revisado deve:
 - Não cria armazenamento persistente, não acessa dados indisponíveis e não executa exclusões sem mecanismos reais e autorização.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
+
+
+## Atualização — V7.1 revisada: orquestração inteligente de ferramentas (conceito histórico V7.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V7_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V7.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos da V1.1, V2.1, V3.1 revisada, V3.2 revisada, V4.1 revisada, V5.1 revisada e V6.1 revisada.
+- Define diagnóstico da missão, seleção proporcional, inventário e contrato de capacidades, avaliação de ferramentas, planejamento de dependências, pré-verificação, autorização específica, proteção contra conteúdo não confiável, orçamento, idempotência, estado, recuperação, verificação, integração entre sistemas, observabilidade e retomada.
+- Inclui limites para retries, resultados desconhecidos, efeitos parciais, compensação e operações irreversíveis.
+- Relaciona conceitualmente a revisão aos motores V11.8.0 (planejamento), V11.9.0 (recuperação) e V12.0.0 (orquestração), explicitando que esses motores não executam ferramentas externas nem constituem runtime autônomo geral.
+- Acrescenta 20 cenários de teste e critérios de aceitação para adequação, segurança, autorização, eficiência, integridade e transparência.
+- Não cria ferramentas, permissões, conectores, execução paralela, persistência ou monitoramento; essas capacidades dependem de implementação e evidências reais.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
