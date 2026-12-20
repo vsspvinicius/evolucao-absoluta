@@ -8,6 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import argparse
+import sys
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,7 +34,7 @@ class ExecutionAuditStore:
     def __init__(self, database_path):
         self.path = Path(database_path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.executescript("""
                 CREATE TABLE IF NOT EXISTS audit_events (
                     sequence INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -135,3 +138,21 @@ class ExecutionAuditStore:
             "event_count": len(rows), "head_hash": previous, "issues": issues,
             "trust_note": "CLEAN valida a cadeia no banco atual; não autentica autoria nem impede substituição do banco por administrador. Preserve uma âncora fora deste ambiente.",
         }
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    verify = sub.add_parser("verify", help="Verificar integridade do banco de auditoria.")
+    verify.add_argument("database")
+    args = parser.parse_args()
+    try:
+        report = ExecutionAuditStore(args.database).verify()
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0 if report["status"] == "CLEAN" else 1
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        print("ERRO: " + str(exc), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
