@@ -47,6 +47,14 @@ class SecurityPolicyTests(unittest.TestCase):
         result = POLICY.decide(self.request(action="local_write", source_class="user_authorized_instruction", sensitive_target=True))
         self.assertEqual(result["decision"], "REQUIRES_APPROVAL")
 
+    def test_invalid_source_type_is_rejected(self):
+        with self.assertRaises(ValueError):
+            POLICY.decide(self.request(source_class={"untrusted": True}))
+
+    def test_sensitive_target_must_be_boolean(self):
+        with self.assertRaises(ValueError):
+            POLICY.decide(self.request(action="local_write", source_class="user_authorized_instruction", sensitive_target="yes"))
+
     def test_invalid_types_are_rejected(self):
         with self.assertRaises(ValueError):
             POLICY.decide(self.request(human_approval="yes"))
