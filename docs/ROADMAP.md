@@ -3,6 +3,7 @@
 Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas quando novas evidências surgirem.
 
 ## P0 — Fechar lacunas que impedem comprovação
+- [x] Criar auditoria do próprio processo de melhoria contínua, cobrindo rastreabilidade, consistência, portabilidade, validação e governança; automação dos gates permanece pendente.
 - [x] Consolidar prompt mestre candidato V12.0 e matriz de rastreabilidade; promoção permanece pendente.
 - [x] Preparar laboratório comparativo V11.0/V11.1/V12.0 com identidade de versão e gate sem promoção automática.
 - [x] Implementar avaliação cega, concordância entre avaliadores e adjudicação por terceiro revisor.
