@@ -42,3 +42,20 @@ O relatório registra metadados do run e o ponto de captura. Isso demonstra que 
 - A captura CI é local ao job; para afirmar aprovação multiplataforma, todos os jobs da matriz precisam terminar com sucesso.
 - Nenhum resultado deste relatório promove o prompt V12, comprova aprendizagem autônoma ou substitui avaliação comportamental independente.
 - O manifesto permanece em 12.5.0 e o prompt padrão permanece V11 até decisão e validação separadas.
+
+
+## Comparação histórica de relatórios
+
+O utilitário \`scripts/compare_health_reports.py\` compara dois relatórios JSON previamente gerados:
+
+~~~bash
+python scripts/compare_health_reports.py baseline.json current.json
+python scripts/compare_health_reports.py baseline.json current.json --output comparison.json
+python scripts/compare_health_reports.py baseline.json current.json --fail-on-regression
+~~~
+
+A comparação identifica novos erros, avisos, arquivos de teste sem rastreabilidade, capacidades sem cenários mapeados e piora do estado global. Também lista itens resolvidos.
+
+O modo padrão é informativo e retorna sucesso mesmo quando encontra regressões. Use \`--fail-on-regression\` para transformar regressões estruturadas em falha do comando. Isso permite adoção gradual, sem bloquear a CI por uma comparação cuja linha de base ainda não foi selecionada.
+
+Para manter uma série histórica, preserve relatórios CI por commit e escolha explicitamente uma linha de base aprovada. Não compare relatórios de schemas ou critérios incompatíveis. O comparador não baixa nem autentica artifacts automaticamente.
