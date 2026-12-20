@@ -93,6 +93,8 @@ class OpportunityEngineTests(unittest.TestCase):
             proposals = Path(directory) / "proposals.json"
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/opportunity_engine.py"),
+                 str(ROOT / "architecture/opportunity_diagnostic.example.json"),
+                 "--inventory", str(ROOT / "architecture/capability_map.json"),
                  "--output", str(report), "--proposals-output", str(proposals)],
                 cwd=directory, capture_output=True, text=True
             )
