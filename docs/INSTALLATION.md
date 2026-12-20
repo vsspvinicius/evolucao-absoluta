@@ -77,7 +77,11 @@ CRITÉRIOS DE SUCESSO: diagnóstico com evidências, prioridades, plano e crité
 Antes de concluir, verifique se todos os requisitos foram atendidos e identifique incertezas.
 ~~~
 
-## 7. Comandos disponíveis
+## 7. Guias específicos por plataforma
+
+Para instruções passo a passo de ChatGPT Projects, Ollama e Open WebUI, consulte [Guias por plataforma](PLATFORM_GUIDES.md). A criação de GPTs personalizados no ChatGPT não deve ser tratada como caminho padrão; confira a disponibilidade atual descrita no guia.
+
+## 8. Comandos disponíveis
 
 | Comando | Função |
 |---|---|
@@ -90,7 +94,7 @@ Antes de concluir, verifique se todos os requisitos foram atendidos e identifiqu
 
 No Windows, py -3 ea.py pode substituir python ea.py. No macOS/Linux, use python3.
 
-## 8. Usar o motor de missão
+## 9. Usar o motor de missão
 
 ~~~bash
 python ea.py mission
@@ -104,7 +108,7 @@ python ea.py mission --mission caminho/mission.json --opportunities caminho/oppo
 
 O motor organiza etapas determinísticas e gera estado para revisão. Não chama sozinho um modelo de linguagem, não navega na internet, não executa tarefas externas, não autentica evidências e não concede permissões.
 
-## 9. Modelo local ou API compatível
+## 10. Modelo local ou API compatível
 
 O executor scripts/run_behavioral_tests.py pode enviar cenários a um endpoint compatível com OpenAI Chat Completions. Exemplo para Ollama local:
 
@@ -117,7 +121,7 @@ Informe modelo, prompt, catálogo e demais argumentos conforme docs/BEHAVIORAL_R
 
 Nunca coloque chaves de API em prompts, arquivos versionados ou comandos compartilhados. Use variáveis de ambiente e mantenha evidências privadas fora do repositório.
 
-## 10. Atualização
+## 11. Atualização
 
 Com Git:
 
@@ -128,7 +132,7 @@ python ea.py check
 
 Com ZIP, baixe a versão mais recente e compare configurações e dados locais antes de substituir a pasta. Não sobrescreva evidências, chaves ou configurações pessoais.
 
-## 11. Segurança e limites
+## 12. Segurança e limites
 
 - Comece em modo de leitura/análise.
 - Conceda apenas ferramentas e permissões estritamente necessárias.
@@ -137,11 +141,11 @@ Com ZIP, baixe a versão mais recente e compare configurações e dados locais a
 - Testes unitários ou CI verde não provam superioridade comportamental.
 - A bateria comportamental real precisa ser executada e avaliada no ambiente-alvo.
 
-## 12. Licença e redistribuição
+## 13. Licença e redistribuição
 
 O repositório ainda está marcado como UNLICENSED_PENDING_DECISION. Até que o titular escolha e publique uma licença, o download e a instalação para uso próprio não significam concessão automática de direitos de redistribuição, sublicenciamento ou uso comercial. Não anuncie o projeto como software livre/open source antes da definição da licença.
 
-## 13. Ajuda
+## 14. Ajuda
 
 Repositório: https://github.com/vsspvinicius/evolucao-absoluta
 Arquitetura: docs/ARCHITECTURE.md
