@@ -35,7 +35,7 @@ No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
 
 ## Melhoria contínua do próprio projeto
 
-A auditoria do processo de desenvolvimento verifica rastreabilidade, consistência documental, portabilidade, evidências de CI, segurança, simplicidade e reversibilidade. Consulte [Auditoria da melhoria contínua](docs/CONTINUOUS_IMPROVEMENT_AUDIT.md).
+A auditoria do processo de desenvolvimento verifica rastreabilidade, consistência documental, portabilidade, evidências de CI, segurança, simplicidade e reversibilidade. O relatório automático agrega os auditores existentes, aponta lacunas de mapeamento e registra o contexto CI sem confundir execução de testes com validação comportamental. Consulte [Auditoria da melhoria contínua](docs/CONTINUOUS_IMPROVEMENT_AUDIT.md) e [Auditoria automática de saúde](docs/PROJECT_HEALTH_AUDIT.md).
 
 ## O que contém
 
