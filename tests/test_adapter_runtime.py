@@ -123,6 +123,18 @@ class AdapterRuntimeTests(unittest.TestCase):
         self.assertEqual(third["status"], "CALL_LIMIT_REACHED")
         self.assertEqual(self.adapter.executions, 2)
 
+    def test_call_limit_survives_runtime_recreation(self):
+        first_runtime = self.runtime()
+        first = first_runtime.execute(self.request)
+        second_runtime = self.runtime()
+        second = second_runtime.execute({**self.request, "idempotency_key": "runtime-key-2"})
+        third_runtime = self.runtime()
+        third = third_runtime.execute({**self.request, "idempotency_key": "runtime-key-3"})
+        self.assertEqual(first["status"], "VERIFIED")
+        self.assertEqual(second["status"], "VERIFIED")
+        self.assertEqual(third["status"], "CALL_LIMIT_REACHED")
+        self.assertEqual(self.adapter.executions, 2)
+
     def test_duplicate_idempotency_key_never_executes_twice(self):
         runtime = self.runtime()
         first = runtime.execute(self.request)
