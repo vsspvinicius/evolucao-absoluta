@@ -101,7 +101,7 @@ class RunnerTests(unittest.TestCase):
                 prompt=str(prompt), catalog=str(catalog), case=["B03"],
                 model="test-model", platform="test", base_url="http://localhost:11434/v1",
                 evidence_dir=str(evidence), output=str(output), resume=False,
-                commit="", model_version="", timeout=10,
+                commit="", model_version="", prompt_version="V12.0", timeout=10,
             )
             with patch.object(RUNNER, "request_completion", return_value=("answer", None)) as request:
                 self.assertEqual(RUNNER.run(args), 0)
@@ -110,6 +110,8 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(request.call_count, 1)
             checkpoint = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(checkpoint["environment"]["checkpoint_config"]["model"], "test-model")
+            self.assertEqual(checkpoint["environment"]["prompt_version"], "V12.0")
+            self.assertEqual(json.loads((evidence / "B03-run1.json").read_text(encoding="utf-8"))["prompt_version"], "V12.0")
             self.assertEqual(len(checkpoint["results"]), 1)
 
 if __name__ == "__main__":
