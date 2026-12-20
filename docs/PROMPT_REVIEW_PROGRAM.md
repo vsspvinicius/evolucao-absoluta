@@ -254,3 +254,11 @@ Cada prompt revisado deve:
 - Limites operacionais são explícitos: prompt não cria runtime, agentes independentes, memória persistente, telemetria, permissões ou execução autônoma geral.
 - **Estado:** candidata consolidada, não promovida. V11.0 padrão permanece intacta até comparação comportamental controlada e aprovação explícita.
 - Comparação V11.0 × V11.1 × V12.0, testes comportamentais e validação operacional permanecem pendentes.
+
+## Atualização — V12.1: laboratório comportamental de três versões
+
+- O executor registra explicitamente a versão do prompt e a incorpora à identidade do checkpoint.
+- O comparador rejeita comparações com ambiente/modelo/catálogo divergente nos campos registrados.
+- A matriz V11.0 × V11.1 × V12.0 produz três comparações pareadas e bloqueia elegibilidade para revisão quando encontra regressões ou falhas críticas na V12.0.
+- Elegibilidade não é promoção: aprovação humana explícita e revisão da validade das evidências continuam obrigatórias.
+- Testes de modelo real, pontuação independente e validação comportamental permanecem pendentes.
