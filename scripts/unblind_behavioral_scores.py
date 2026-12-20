@@ -15,7 +15,8 @@ def read_json(path):
 
 def unblind(scores_path, key_path, packet_path):
     scores, key, packet = read_json(scores_path), read_json(key_path), read_json(packet_path)
-    actual_hash = hashlib.sha256(Path(packet_path).read_bytes()).hexdigest()
+    canonical_packet = (json.dumps(packet, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    actual_hash = hashlib.sha256(canonical_packet).hexdigest()
     if key.get("packet_sha256") != actual_hash:
         raise ValueError("Hash do pacote cego diverge da chave privada.")
     if scores.get("rubric_version") != key.get("rubric_version"):
