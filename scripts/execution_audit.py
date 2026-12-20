@@ -71,7 +71,7 @@ class ExecutionAuditStore:
         encoded = canonical(payload).decode("utf-8")
         event_id = __import__("uuid").uuid4().hex
         timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
                 previous_row = connection.execute(
@@ -108,7 +108,7 @@ class ExecutionAuditStore:
 
     def verify(self):
         issues = []
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
             if integrity != "ok":
                 issues.append("SQLite integrity_check falhou: " + str(integrity))
