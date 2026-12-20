@@ -64,3 +64,5 @@ O projeto permanece sem licença publicada (`UNLICENSED_PENDING_DECISION`). Não
 \n\n### Resiliência V12.11 (em validação)\nLimites cumulativos de chamadas agora podem persistir entre reinicializações; consulte [documentação V12.11](docs/V12_11_RESILIENCE.md). A validação CI desta etapa ainda está pendente.\n
 ### V12.11.2 — Fencing de reconciliação (em validação)
 A reconciliação concorrente usa leases e fencing tokens persistidos no SQLite; eventos de reconciliação rejeitam tokens obsoletos. Consulte [V12.11 Resiliência](docs/V12_11_RESILIENCE.md) e [controle de reconciliação](docs/RECOVERY_COORDINATOR.md). CI ainda pendente.
+
+A V12.11.3 também reforça as transições válidas da auditoria, impedindo estados contraditórios pelo fluxo normal de gravação. Ainda aguarda CI.
