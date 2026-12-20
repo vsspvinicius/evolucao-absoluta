@@ -11,7 +11,7 @@
 
 O padrão é `http://localhost:11434/v1` (Ollama).
 
-## Primeira execução
+## Testar versões de prompt\n\nO identificador da versão é registrado em evidências e checkpoints. Use uma saída e pasta de evidências diferentes para cada versão:\n\n```powershell\npython scripts/run_behavioral_tests.py --model SEU_MODELO --prompt prompts/EVOLUCAO_ABSOLUTA_V11.md --prompt-version V11.0 --output results-v11.json --evidence-dir evidence-v11\npython scripts/run_behavioral_tests.py --model SEU_MODELO --prompt prompts/EVOLUCAO_ABSOLUTA_V11_1_REVISADA.md --prompt-version V11.1 --output results-v11-1.json --evidence-dir evidence-v11-1\npython scripts/run_behavioral_tests.py --model SEU_MODELO --prompt prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md --prompt-version V12.0 --output results-v12.json --evidence-dir evidence-v12\n```\n\nConsulte [Laboratório comportamental V12.1](V12_1_BEHAVIORAL_LAB.md) para comparação controlada das três versões.\n\n## Primeira execução
 Na raiz do repositório:
 
 ```powershell
