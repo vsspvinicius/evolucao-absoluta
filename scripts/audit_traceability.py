@@ -13,7 +13,7 @@ VALID_CONFIDENCE = {"low", "medium", "high"}
 
 def safe_file(root, rel):
     """Return a repository-contained file path; reject traversal and symlink escapes."""
-    if not isinstance(rel, str) or not rel or "\\\\" in rel:
+    if not isinstance(rel, str) or not rel or "\\" in rel:
         return None
     candidate = Path(rel)
     if candidate.is_absolute() or ".." in candidate.parts:
