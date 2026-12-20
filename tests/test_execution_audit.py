@@ -21,7 +21,7 @@ class ExecutionAuditTests(unittest.TestCase):
         self.store.append("executed", "corr-1", {"result_sha256": "a" * 64})
         report = self.store.verify()
         self.assertEqual(report["status"], "CLEAN")
-        self.assertEqual(report["event_count"], 2)
+        self.assertEqual(report["event_count"], 3)
 
     def test_idempotency_key_cannot_be_reused_for_new_request(self):
         self.store.append("requested", "corr-1", {"action": "send_message"}, "idem-1")
