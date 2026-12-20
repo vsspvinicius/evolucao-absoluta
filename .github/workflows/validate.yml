@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: repository-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality-checks:
     name: Checks on ${{ matrix.os }} / Python ${{ matrix.python-version }}
@@ -29,6 +33,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate repository
         run: python scripts/validate_repo.py
+      - name: Generate repository health report
+        run: python scripts/audit_project_health.py --output dist/repository-health.json
       - name: Build portable distribution and SHA-256 manifest
         run: python scripts/build_distribution.py --output dist/evolucao-absoluta-portable.zip
       - name: Verify generated distribution
@@ -40,5 +46,6 @@ jobs:
           path: |
             dist/evolucao-absoluta-portable.zip
             dist/evolucao-absoluta-portable.zip.sha256
+            dist/repository-health.json
           if-no-files-found: error
           retention-days: 30
