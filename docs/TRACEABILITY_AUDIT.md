@@ -18,3 +18,6 @@ python -m unittest tests.test_audit_traceability -v
 
 ## Limites
 A existência de um arquivo de teste não prova que ele passou; a aprovação do CI prova somente o resultado dos testes executados naquele workflow. A auditoria não avalia semanticamente se um artefato implementa de fato a capacidade, não prova causalidade e não valida o comportamento do agente. A revisão humana continua necessária.
+
+## Hardening de caminhos e estrutura
+A auditoria rejeita referências de artefatos/testes que escapem da raiz do repositório, inclusive por symlink, além de validar a estrutura das listas e o domínio de confiança do mapeamento. Isso protege o auditor contra referências malformadas e evita que um caminho externo seja aceito como evidência interna.
