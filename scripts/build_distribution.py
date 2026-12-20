@@ -6,10 +6,10 @@ ROOT=Path(__file__).resolve().parents[1]
 EXCLUDED_PARTS={".git","__pycache__",".pytest_cache",".venv","venv","dist","build",".idea",".vscode"}
 EXCLUDED_NAMES={".env",".env.local",".env.production","credentials.json"}
 EXCLUDED_SUFFIXES={".pyc",".pyo",".pem",".key"}
-EXCLUDED_TOP_LEVEL={"blind","private","secrets","evidence","checkpoints"}
+EXCLUDED_TOP_LEVEL={"blind","private","secrets","evidence","checkpoints","credentials"}
 def included(path):
  rel=path.relative_to(ROOT)
- return not (any(x in EXCLUDED_PARTS for x in rel.parts) or (rel.parts and rel.parts[0] in EXCLUDED_TOP_LEVEL) or path.name in EXCLUDED_NAMES or path.suffix.lower() in EXCLUDED_SUFFIXES or path.name.endswith((".tmp",".secret",".token"))) and path.is_file()
+ return not (any(x in EXCLUDED_PARTS for x in rel.parts) or any(part.lower() in EXCLUDED_TOP_LEVEL for part in rel.parts) or (path.name in EXCLUDED_NAMES or path.name.startswith(".env.")) or path.suffix.lower() in EXCLUDED_SUFFIXES or path.name.endswith((".tmp",".secret",".token"))) and path.is_file()
 def build(output):
  manifest=json.loads((ROOT/"manifest.json").read_text(encoding="utf-8")); version=manifest["version"]; output=Path(output)
  if not output.is_absolute(): output=ROOT/output
