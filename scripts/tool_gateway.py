@@ -12,6 +12,25 @@ from scripts.security_policy import decide
 from scripts.execution_audit import DuplicateIdempotencyKey
 
 
+class ToolRegistry:
+    """Trusted runtime registry mapping policy actions to approved adapters."""
+
+    def __init__(self):
+        self._adapters = {}
+
+    def register(self, action, adapter):
+        if not isinstance(action, str) or not action.strip():
+            raise ValueError("action obrigatório.")
+        if not callable(adapter):
+            raise TypeError("adapter deve ser callable.")
+        if action in self._adapters:
+            raise ValueError("Ação já registrada: " + action)
+        self._adapters[action] = adapter
+
+    def resolve(self, action):
+        return self._adapters.get(action)
+
+
 def _validate_json_value(value):
     if value is None or isinstance(value, (str, bool, int)):
         return
@@ -57,19 +76,19 @@ def _audit(audit_store, event_type, correlation_id, payload, idempotency_key=Non
 
 def dispatch(
     request: dict,
-    executor: Callable[[Mapping], object],
+    registry: ToolRegistry,
     approval_callback: Callable[[Mapping], bool] | None = None,
     audit_store=None,
 ) -> dict:
     """Dispatch only after policy, fresh approval when needed, and durable audit.
 
-    audit_store must implement append(event_type, correlation_id, payload, idempotency_key=None).
+    registry must be created by the trusted host and maps policy actions to adapters.\n    audit_store must implement append(event_type, correlation_id, payload, idempotency_key=None).
     The caller must preserve the audit database/anchor independently for stronger trust.
     """
     if not isinstance(request, dict):
         raise TypeError("request deve ser um objeto.")
-    if not callable(executor):
-        raise TypeError("executor deve ser callable.")
+    if not isinstance(registry, ToolRegistry):
+        return {"status": "REGISTRY_REQUIRED", "execution_performed": False, "reason": "ToolRegistry confiável é obrigatório."}
     if audit_store is None or not callable(getattr(audit_store, "append", None)):
         return {"status": "AUDIT_REQUIRED", "execution_performed": False, "reason": "Armazenamento de auditoria persistente é obrigatório."}
 
@@ -95,6 +114,7 @@ def dispatch(
     correlation_id = request.get("correlation_id") or uuid.uuid4().hex
     if not isinstance(correlation_id, str) or not correlation_id.strip():
         return {"status": "INVALID_REQUEST", "execution_performed": False, "reason": "correlation_id inválido."}
+    executor = registry.resolve(action)
     audit_base = {
         "action": action, "target": target, "scope_sha256": _sha256(scope),
         "source_class": source, "payload_sha256": _sha256(request.get("payload")),
@@ -105,6 +125,13 @@ def dispatch(
         return {"status": "DUPLICATE_REQUEST", "execution_performed": False, "reason": "Chave de idempotência já utilizada; nenhum novo despacho foi iniciado."}
     except Exception as exc:
         return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
+
+    if executor is None:
+        try:
+            _audit(audit_store, "blocked", correlation_id, {**audit_base, "reason": "Ação sem adaptador registrado."})
+        except Exception:
+            return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False}
+        return {"status": "BLOCKED", "execution_performed": False, "reason": "Ação sem adaptador registrado."}
 
     policy_request = dict(request)
     policy_request["human_approval"] = False
