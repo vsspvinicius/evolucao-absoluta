@@ -15,7 +15,9 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 ## P1 — Segurança, confiabilidade e observabilidade
 - [x] Modelo de ameaças e fronteiras de confiança documentados em V12.7.
 - [x] Gate determinístico inicial para classificação de ações, bloqueio por padrão e aprovação humana; integração com runtime real permanece pendente.
-- [ ] Matriz de permissões por ferramenta/ação em cada adaptador real, privilégio mínimo e política de confirmação.
+- [x] Gateway fail-closed inicial com confirmação por ação e escopo.
+- [x] Integração da classificação de segurança ao orquestrador de missões.
+- [ ] Adaptadores reais conectados exclusivamente pelo gateway; identidade do aprovador, logs persistentes e teste de bypass.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
 
