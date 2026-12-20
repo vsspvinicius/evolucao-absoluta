@@ -11,7 +11,7 @@ O EVOLUÇÃO ABSOLUTA é composto por prompts, arquitetura documentada, ferramen
 2. Instale Python 3.10+ para usar o kit operacional (não é necessário para copiar apenas o prompt).
 3. Na pasta do projeto, execute: python ea.py check
 
-**Guia completo:** docs/INSTALLATION.md.
+**Guia completo:** docs/INSTALLATION.md. Guias de configuração para ChatGPT Projects, Ollama e Open WebUI: docs/PLATFORM_GUIDES.md.
 
 ## Duas formas de uso
 
