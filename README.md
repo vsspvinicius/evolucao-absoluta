@@ -66,3 +66,6 @@ O projeto permanece sem licença publicada (`UNLICENSED_PENDING_DECISION`). Não
 A reconciliação concorrente usa leases e fencing tokens persistidos no SQLite; eventos de reconciliação rejeitam tokens obsoletos. Consulte [V12.11 Resiliência](docs/V12_11_RESILIENCE.md) e [controle de reconciliação](docs/RECOVERY_COORDINATOR.md). CI ainda pendente.
 
 A V12.11.3 também reforça as transições válidas da auditoria, impedindo estados contraditórios pelo fluxo normal de gravação. Ainda aguarda CI.
+
+### V12.11.4 — Testes de crash (em validação)
+Os testes agora cobrem falha ao persistir o início da execução e morte abrupta durante o adaptador, incluindo recuperação da pendência e bloqueio de repetição por idempotência. A etapa aguarda CI.
