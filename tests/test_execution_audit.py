@@ -2,6 +2,7 @@
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from scripts.execution_audit import DuplicateIdempotencyKey, ExecutionAuditStore
@@ -46,7 +47,7 @@ class ExecutionAuditTests(unittest.TestCase):
 
     def test_idempotency_key_is_not_stored_in_plaintext(self):
         self.store.append("requested", "corr-private", {"action": "read"}, "secret-idempotency-value")
-        with sqlite3.connect(self.store.path) as connection:
+        with closing(sqlite3.connect(self.store.path)) as connection:
             stored = connection.execute("SELECT idempotency_key FROM audit_events WHERE sequence=1").fetchone()[0]
         self.assertNotEqual(stored, "secret-idempotency-value")
         self.assertEqual(len(stored), 64)
@@ -95,7 +96,7 @@ class ExecutionAuditTests(unittest.TestCase):
 
     def test_update_and_delete_are_rejected(self):
         self.store.append("requested", "corr-1", {"action": "read"}, "idem-1")
-        with sqlite3.connect(self.store.path) as connection:
+        with closing(sqlite3.connect(self.store.path)) as connection:
             with self.assertRaises(sqlite3.IntegrityError):
                 connection.execute("UPDATE audit_events SET event_type='changed' WHERE sequence=1")
             with self.assertRaises(sqlite3.IntegrityError):
@@ -103,7 +104,7 @@ class ExecutionAuditTests(unittest.TestCase):
 
     def test_tampering_is_detected(self):
         self.store.append("requested", "corr-1", {"action": "read"}, "idem-1")
-        with sqlite3.connect(self.store.path) as connection:
+        with closing(sqlite3.connect(self.store.path)) as connection:
             connection.execute("DROP TRIGGER audit_events_no_update")
             connection.execute("UPDATE audit_events SET payload_json='{}' WHERE sequence=1")
         self.assertEqual(self.store.verify()["status"], "BLOCKED")
