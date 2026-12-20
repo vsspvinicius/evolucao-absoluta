@@ -20,6 +20,7 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Armazenamento SQLite de auditoria append-only com cadeia SHA-256, verificação e chave de idempotência no gateway.
 - [x] Registro de adaptadores por ação, congelado antes do despacho, sem aceitar executor arbitrário como argumento de despacho.
 - [x] Fila de reconciliação para operações iniciadas e ainda sem evidência independente de verificação.
+- [x] Validação estrutural obrigatória do evento `verified` e geração de digest sobre o snapshot exato do payload aprovado.
 - [ ] Adaptadores reais conectados exclusivamente pelo gateway; identidade do aprovador, âncora externa automática e testes de bypass.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
