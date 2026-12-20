@@ -23,16 +23,35 @@ python scripts/verify_distribution.py pacote.zip --checksum pacote.sha256
 ~~~
 Windows PowerShell também pode conferir manualmente:
 ~~~powershell
-Get-FileHash .\dist\evolucao-absoluta-portable.zip -Algorithm SHA256
+Get-FileHash .\\dist\\evolucao-absoluta-portable.zip -Algorithm SHA256
 ~~~
 
-O checksum confirma que o arquivo corresponde ao valor do manifesto recebido. Se o ZIP e o manifesto forem obtidos da mesma origem comprometida, isso não prova autoria nem origem confiável. Para procedência criptográfica, a etapa futura é publicar releases com attestations verificáveis.
+O checksum confirma que o arquivo corresponde ao valor do manifesto recebido. Se o ZIP e o manifesto forem obtidos da mesma origem comprometida, isso não prova autoria nem origem confiável.
 
-## Distribuição contínua
-O workflow Repository checks executa testes, valida o repositório, constrói o ZIP, gera e verifica o checksum, e publica ambos como artifacts da execução do GitHub Actions. O artifact tem retenção de 30 dias; ele não é uma release permanente nem uma assinatura digital.
+## Proveniência de releases
+O workflow `.github/workflows/release.yml` é acionado somente quando uma tag no padrão `v*.*.*` é enviada ao GitHub. Ele executa testes e validações, constrói o ZIP, confere o SHA-256, gera attestations assinadas de proveniência para o ZIP e seu checksum e publica ambos como assets de uma GitHub Release. Tags com hífen (por exemplo, `v12.6.0-rc.1`) são publicadas como pré-lançamentos.
+
+Para verificar o ZIP baixado, instale o GitHub CLI e execute:
+~~~bash
+gh attestation verify evolucao-absoluta-portable.zip --repo vsspvinicius/evolucao-absoluta
+~~~
+Depois confira também o checksum:
+~~~bash
+python scripts/verify_distribution.py evolucao-absoluta-portable.zip
+~~~
+
+A attestation vincula o artefato ao repositório, workflow, commit e evento de construção. Ela não garante que o código seja seguro ou que a versão seja comportamentalmente superior. A verificação exige acesso às attestations do GitHub e não substitui revisão do conteúdo.
+
+**Importante:** o workflow está preparado, mas nenhuma tag ou release V12.6 foi criada por esta alteração. A publicação só acontece quando uma tag for enviada deliberadamente. Não crie uma tag final antes de aprovar a versão e confirmar o CI.
+
+## CI multiplataforma
+O workflow de validação executa testes, auditoria estática, construção do ZIP e verificação SHA-256 em Windows, macOS e Ubuntu, usando Python 3.10 e 3.13. O sucesso precisa ser confirmado nas seis combinações; a configuração do workflow, sozinha, não comprova que todas passaram.
 
 ## Segurança e limitações
-A exclusão de segredos é baseada em nomes, extensões e caminhos conhecidos, não em análise semântica de conteúdo. Revise o conteúdo do pacote antes de distribuir. Não armazene chaves, tokens ou evidências privadas no repositório. SHA-256 detecta alterações somente quando o valor esperado é confiável; não substitui assinatura ou atestação de proveniência.
+A exclusão de segredos é baseada em nomes, extensões e caminhos conhecidos, não em análise semântica de conteúdo. Revise o conteúdo do pacote antes de distribuir. Não armazene chaves, tokens ou evidências privadas no repositório. SHA-256 detecta alterações somente quando o valor esperado é confiável; a attestation fortalece a procedência, mas não prova a segurança do conteúdo.
+
+## Distribuição contínua
+O workflow Repository checks constrói, verifica e publica ZIP e checksum como artifacts temporários de cada execução. Esses artifacts têm retenção limitada e não são releases permanentes.
 
 ## Configuração por plataforma
 Consulte docs/PLATFORM_GUIDES.md para ChatGPT Projects, Ollama e Open WebUI.
