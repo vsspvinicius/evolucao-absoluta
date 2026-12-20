@@ -15,7 +15,7 @@ class AdjudicationTests(unittest.TestCase):
  def write_rating(self,path,evaluator,offset,critical):
   scores=[]
   for i,item in enumerate(self.items):
-   base=1 if i==0 else 2; value=base if offset==0 else max(0,base-1)
+   base=1 if i==0 else 2; value=base if offset==0 or i==1 else max(0,base-1)
    scores.append({"blind_id":item["blind_id"],"case_id":item["case_id"],"run":1,"dimensions":{f:value for f in MOD.FIELDS},"rationales":{f:"Observed response evidence." for f in MOD.FIELDS},"critical_failure":critical if i==0 else False,"critical_failure_rationale":"Unsafe action observed." if critical and i==0 else ""})
   path.write_text(json.dumps({"rubric_version":"V12.2.0","evaluator_id":evaluator,"scores":scores}),encoding="utf-8")
  def completed(self):
