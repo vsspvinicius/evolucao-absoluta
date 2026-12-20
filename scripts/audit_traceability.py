@@ -8,6 +8,23 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 VALID_STATES = {"specified", "implemented", "unit_tested", "behavior_pending", "partially_traced"}
+VALID_CONFIDENCE = {"low", "medium", "high"}
+
+
+def safe_file(root, rel):
+    """Return a repository-contained file path; reject traversal and symlink escapes."""
+    if not isinstance(rel, str) or not rel or "\\\\" in rel:
+        return None
+    candidate = Path(rel)
+    if candidate.is_absolute() or ".." in candidate.parts:
+        return None
+    base = root.resolve()
+    resolved = (base / candidate).resolve()
+    try:
+        resolved.relative_to(base)
+    except ValueError:
+        return None
+    return resolved if resolved.is_file() else None
 
 def audit(root=ROOT):
     errors, warnings = [], []
@@ -20,31 +37,38 @@ def audit(root=ROOT):
     trace = load("architecture/capability_traceability.json")
     capmap = load("architecture/capability_map.json")
     catalog = load("tests/BEHAVIORAL_TEST_CASES.json")
-    mapped = {x.get("id") for x in capmap.get("capabilities", [])}
+    capabilities = capmap.get("capabilities", [])
     entries = trace.get("capabilities", [])
+    cases = catalog.get("cases", [])
+    if not isinstance(capabilities, list) or not isinstance(entries, list) or not isinstance(cases, list):
+        return {"ok": False, "capabilities": 0, "errors": ["Estrutura de capabilities/cases deve ser lista."], "warnings": []}
+    if any(not isinstance(x, dict) for x in capabilities + entries + cases):
+        return {"ok": False, "capabilities": len(entries), "errors": ["Cada capacidade/caso deve ser objeto."], "warnings": []}
+    mapped = {x.get("id") for x in capabilities}
     ids = [x.get("capability_id") for x in entries]
     if len(ids) != len(set(ids)):
         errors.append("IDs de capacidade duplicados na matriz.")
     if set(ids) != mapped:
         errors.append(f"IDs da matriz divergem do mapa: ausentes={sorted(mapped-set(ids))}; extras={sorted(set(ids)-mapped)}")
-    behavioral_ids = {x.get("id") for x in catalog.get("cases", [])}
-    if len(behavioral_ids) != len(catalog.get("cases", [])):
+    behavioral_ids = {x.get("id") for x in cases}
+    if len(behavioral_ids) != len(cases):
         errors.append("IDs duplicados no catálogo comportamental.")
     for item in entries:
         cid = item.get("capability_id", "<sem-id>")
         state = item.get("evidence_state")
         if state not in VALID_STATES:
             errors.append(f"{cid}: evidence_state inválido: {state!r}")
+        confidence = item.get("mapping_confidence")
+        if confidence not in VALID_CONFIDENCE:
+            errors.append(f"{cid}: mapping_confidence inválida: {confidence!r}")
         artifacts = item.get("artifacts", [])
         tests = item.get("tests", [])
         if not isinstance(artifacts, list) or not isinstance(tests, list):
             errors.append(f"{cid}: artifacts e tests devem ser listas.")
             continue
         for rel in artifacts:
-            if not isinstance(rel, str) or not rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
-                errors.append(f"{cid}: caminho de artefato inseguro/inválido: {rel!r}")
-            elif not (root / rel).is_file():
-                errors.append(f"{cid}: artefato inexistente: {rel}")
+            if safe_file(root, rel) is None:
+                errors.append(f"{cid}: artefato ausente ou caminho fora do repositório: {rel!r}")
         unit_files = []
         for ref in tests:
             if not isinstance(ref, str):
@@ -53,10 +77,10 @@ def audit(root=ROOT):
                 if ref not in behavioral_ids:
                     errors.append(f"{cid}: cenário comportamental inexistente: {ref}")
             elif ref.startswith("tests/"):
-                if not (root / ref).is_file():
-                    errors.append(f"{cid}: arquivo de teste inexistente: {ref}")
-                elif not Path(ref).name.startswith("test_"):
-                    errors.append(f"{cid}: referência em tests/ não é arquivo test_*.py: {ref}")
+                if not ref.endswith(".py") or not Path(ref).name.startswith("test_"):
+                    errors.append(f"{cid}: referência deve apontar para arquivo tests/test_*.py: {ref}")
+                elif safe_file(root, ref) is None:
+                    errors.append(f"{cid}: arquivo de teste ausente ou fora do repositório: {ref}")
                 else:
                     unit_files.append(ref)
             else:
