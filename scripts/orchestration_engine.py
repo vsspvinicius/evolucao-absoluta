@@ -5,12 +5,26 @@ from pathlib import Path
 from scripts.pipeline_engine import run_pipeline
 from scripts.execution_planner import build_plan
 from scripts.recovery_monitor import monitor
+from scripts.security_policy import decide as decide_tool_request
 
-def orchestrate(mission, opportunity_data, inventory, outcome_data, execution_plan_data=None, execution_state=None, observations=None):
+def orchestrate(mission, opportunity_data, inventory, outcome_data, execution_plan_data=None, execution_state=None, observations=None, tool_requests=None):
     if not isinstance(mission,dict) or not isinstance(mission.get("mission_id"),str) or not mission["mission_id"].strip() or not isinstance(mission.get("objective"),str) or not mission["objective"].strip():
         return {"schema_version":"1.0","status":"BLOCKED","stage":"mission_contract","errors":["mission_id e objective são obrigatórios."]}
     if not isinstance(mission.get("constraints",[]),list) or not isinstance(mission.get("success_criteria",[]),list):
         return {"schema_version":"1.0","status":"BLOCKED","stage":"mission_contract","errors":["constraints e success_criteria devem ser listas."]}
+    if tool_requests is None:
+        tool_requests=[]
+    if not isinstance(tool_requests,list):
+        return {"schema_version":"1.0","mission_id":mission["mission_id"],"status":"BLOCKED","stage":"tool_security_gate","errors":["tool_requests deve ser uma lista."]}
+    tool_gate_reports=[]
+    for index, request in enumerate(tool_requests):
+        try:
+            decision=decide_tool_request(request)
+            tool_gate_reports.append({"index":index,**decision})
+        except (TypeError,ValueError) as exc:
+            tool_gate_reports.append({"index":index,"decision":"BLOCKED","reason":str(exc),"execution_performed":False})
+    if any(item["decision"]=="BLOCKED" for item in tool_gate_reports):
+        return {"schema_version":"1.0","mission_id":mission["mission_id"],"objective":mission["objective"],"status":"BLOCKED","stage":"tool_security_gate","tool_gate_reports":tool_gate_reports,"execution_plan":None,"monitoring":None,"decision_boundary":{"tasks_were_executed":False},"governance":["Solicitação de ferramenta bloqueada antes do planejamento."]}
     pipeline=run_pipeline(opportunity_data,inventory,outcome_data)
     stages=[{"name":"mission_contract","status":"completed"},{"name":"diagnosis_decision_outcomes","status":pipeline.get("status","UNKNOWN")}]
     if pipeline.get("status")=="BLOCKED":
@@ -25,10 +39,10 @@ def orchestrate(mission, opportunity_data, inventory, outcome_data, execution_pl
         if plan.get("status")!="BLOCKED":
             monitoring_report=monitor(plan,observations)
             stages.append({"name":"initial_state_monitoring","status":monitoring_report.get("status","UNKNOWN")})
-    status="REVIEW_REQUIRED" if pipeline.get("status")=="REVIEW_REQUIRED" or (monitoring_report and monitoring_report.get("status")=="REVIEW_REQUIRED") else "READY_FOR_HUMAN_REVIEW"
+    status="REVIEW_REQUIRED" if pipeline.get("status")=="REVIEW_REQUIRED" or (monitoring_report and monitoring_report.get("status")=="REVIEW_REQUIRED") or any(item["decision"]=="REQUIRES_APPROVAL" for item in tool_gate_reports) else "READY_FOR_HUMAN_REVIEW"
     if plan and plan.get("status")=="BLOCKED":status="REVIEW_REQUIRED"
     return {"schema_version":"1.0","mission_id":mission["mission_id"],"objective":mission["objective"],"status":status,"stages":stages,"pipeline":pipeline,"execution_plan":plan,"monitoring":monitoring_report,
-      "decision_boundary":{"selected_proposals_are_authorized":False,"tasks_were_executed":False,"authorization_required_for_external_actions":True},
+      "tool_gate_reports":tool_gate_reports,"decision_boundary":{"selected_proposals_are_authorized":False,"tasks_were_executed":False,"authorization_required_for_external_actions":True,"tool_requests_executed":False},
       "governance":["Coordena funções determinísticas existentes; não é agente autônomo geral.","Seleção não concede autorização de execução.","Planos e estados são analisados; tarefas externas não são executadas.","Estados e evidências não são autenticados pelo núcleo.","Etapa bloqueada impede alegações de sucesso global.","Revisão humana é necessária antes de qualquer ação externa."]}
 
 def main():
