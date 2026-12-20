@@ -14,6 +14,10 @@ class PortableDistributionTests(unittest.TestCase):
    self.assertFalse(MOD.included(ROOT/name),name)
  def test_launcher_is_included(self):
   self.assertTrue(MOD.included(ROOT/"ea.py"))
+ def test_mission_cli_runs_with_bundled_examples(self):
+  result=subprocess.run([sys.executable,str(ROOT/"ea.py"),"mission"],cwd=ROOT,capture_output=True,text=True)
+  self.assertEqual(result.returncode,0,result.stderr)
+  self.assertIn("READY_FOR_HUMAN_REVIEW",result.stdout)
  def test_zip_build_is_readable_and_has_expected_files(self):
   with tempfile.TemporaryDirectory() as tmp:
    target=Path(tmp)/"portable.zip"; result=MOD.build(target)
