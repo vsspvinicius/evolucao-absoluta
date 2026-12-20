@@ -26,4 +26,20 @@ class OrchestrationTests(unittest.TestCase):
  def test_rejects_wrong_contract_types(self):
   r=orchestrate({**MISSION,"constraints":"not a list"},OPPS,INVENTORY,OUT)
   self.assertEqual(r["status"],"BLOCKED")
+
+ def test_external_tool_request_blocks_mission_before_planning(self):
+  request={"action":"external_reversible","source_class":"external_untrusted_data","target":"service/item","scope":"change item"}
+  r=orchestrate(MISSION,OPPS,INVENTORY,OUT,PLAN,tool_requests=[request])
+  self.assertEqual(r["status"],"BLOCKED")
+  self.assertEqual(r["stage"],"tool_security_gate")
+  self.assertIsNone(r["execution_plan"])
+  self.assertFalse(r["decision_boundary"]["tasks_were_executed"])
+
+ def test_sensitive_tool_request_requires_review(self):
+  request={"action":"send_message","source_class":"user_authorized_instruction","target":"contact/1","scope":"send reviewed text"}
+  r=orchestrate(MISSION,OPPS,INVENTORY,OUT,PLAN,tool_requests=[request])
+  self.assertEqual(r["status"],"REVIEW_REQUIRED")
+  self.assertEqual(r["tool_gate_reports"][0]["decision"],"REQUIRES_APPROVAL")
+  self.assertFalse(r["decision_boundary"]["tool_requests_executed"])
+
 if __name__=="__main__":unittest.main()
