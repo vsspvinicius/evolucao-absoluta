@@ -1,3 +1,10 @@
+## Prompt review — V11.1 revisada: autoverificação e autocorreção reproduzíveis (2026-12-20)
+
+- Added `prompts/EVOLUCAO_ABSOLUTA_V11_1_REVISADA.md`, an improved revision of the recovered V11.0 master prompt.
+- Strengthens requirement-to-evidence contracts, multidimensional verification, adversarial review, bounded self-correction, evidence provenance, reproducible behavioral testing, severity-aware evaluation, baseline comparison, uncertainty calibration and platform-specific portability.
+- Defines 30 minimum behavioral scenarios and explicit promotion criteria; the V11.0 default remains unchanged until comparative behavioral testing and approval.
+- CI and repository validation do not establish agent behavioral validity. Comparative model-based tests remain pending.
+
 ## Prompt review — V10.1 revisada: arquitetura evolutiva integrada (2026-12-20)
 
 - Added a reconstructed and improved integrated-architecture prompt based on the historical V10.0 concept; the original full text remains unrecovered.
