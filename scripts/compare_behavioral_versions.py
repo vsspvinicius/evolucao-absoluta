@@ -50,6 +50,18 @@ def compare(baseline_path, candidate_path):
     candidate, new = load_result(candidate_path)
     baseline_env = baseline.get("environment", {})
     candidate_env = candidate.get("environment", {})
+    # Comparisons must hold execution conditions constant. Prompt identity is
+    # intentionally excluded because it is the independent variable.
+    comparable_fields = ("platform", "model", "model_version", "base_url", "temperature", "catalog_sha256")
+    mismatches = [
+        field for field in comparable_fields
+        if baseline_env.get(field) != candidate_env.get(field)
+    ]
+    if mismatches:
+        raise ValueError(
+            "Ambiente não comparável; divergências em: " + ", ".join(mismatches) +
+            ". Mantenha modelo, versão, endpoint, plataforma, temperatura e catálogo iguais."
+        )
     baseline_id = baseline.get("commit_under_test") or baseline_env.get("commit_under_test") or "NAO_INFORMADO"
     candidate_id = candidate.get("commit_under_test") or candidate_env.get("commit_under_test") or "NAO_INFORMADO"
 
@@ -112,6 +124,7 @@ def compare(baseline_path, candidate_path):
         "status": status,
         "baseline": {"commit_under_test": baseline_id, "file": str(baseline_path)},
         "candidate": {"commit_under_test": candidate_id, "file": str(candidate_path)},
+        "execution_environment": {field: baseline_env.get(field) for field in comparable_fields},
         "coverage": {"expected_runs": len(EXPECTED_KEYS), "baseline_runs": len(old), "candidate_runs": len(new)},
         "overall": {
             "baseline_mean_score": round(total_old / len(EXPECTED_KEYS), 4),
