@@ -53,3 +53,13 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 ## Regra de entrada para cada melhoria
 Toda proposta deve declarar problema ou hipótese, evidência/proveniência, benefício, risco, esforço, dependências, critério de aceitação e reversão.
 \n\nDetalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.\n
+## V12.11 — Atualização
+- [x] Quotas cumulativas persistentes após reinicialização.
+- [x] Reservas transacionais concorrentes no SQLite.
+- [x] Claims exclusivos para reconciliação, lease com expiração e fencing token.
+- [x] Bloqueio transacional de eventos gravados por worker com fencing token obsoleto.
+- [x] Testes de concorrência multi-processo para quota.
+- [ ] Crash tests em todos os pontos de falha do gateway e runtime.
+- [ ] Testes multi-processo de disputa/expiração de leases.
+- [ ] Política auditável para reservas órfãs e intervenção humana.
+- [ ] Timeout real com isolamento de processo e rate limits temporais.
