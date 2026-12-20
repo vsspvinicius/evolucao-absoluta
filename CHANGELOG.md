@@ -1,3 +1,11 @@
+## V12.1 — laboratório de inteligência comportamental (2026-12-20)
+
+- Parameterized `scripts/run_behavioral_tests.py` with `--prompt-version`; prompt identity is included in evidence and checkpoint configuration to prevent cross-version resume.
+- Hardened `scripts/compare_behavioral_versions.py` to reject comparisons with different platform, model, model version, endpoint, temperature or scenario-catalog hash. Prompt hash remains the intentional independent variable.
+- Added `scripts/compare_behavioral_matrix.py` for pairwise comparison of V11.1 vs V11.0, V12.0 vs V11.0 and V12.0 vs V11.1, with a human-review eligibility gate and no automatic promotion.
+- Added unit tests and `docs/V12_1_BEHAVIORAL_LAB.md`; updated runner guide and README.
+- Live model execution, human scoring, evaluator agreement and behavioral validation remain pending.
+
 ## V12.0 — prompt mestre consolidado candidato (2026-12-20)
 
 - Created `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md`, a unified synthesis of the V1.1–V11.1 review lineage and recovered V11.0 baseline.
