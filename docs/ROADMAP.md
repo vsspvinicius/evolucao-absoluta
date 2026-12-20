@@ -80,3 +80,13 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [ ] Executar crash tests em todos os sistemas operacionais.
 - [ ] Testar falhas reais de armazenamento (permissão negada, banco somente leitura e disco cheio) em ambiente isolado.
 - [ ] Testar lease concorrente entre processos e fencing token em CI.
+
+
+## V12.13.2 — Coleta automática de evidências CI
+- [x] Consultar execução por SHA ou ID via API REST do GitHub Actions.
+- [x] Rejeitar execução pendente, falha, workflow divergente ou commit/branch/evento incompatíveis.
+- [x] Coletar jobs e artifacts com paginação e passar o pacote ao verificador estrito existente.
+- [x] Testes offline com respostas simuladas, incluindo execução pendente e artifact ausente.
+- [ ] Executar testes e validação em CI para esta implementação.
+- [ ] Validar coleta real contra execução concluída e confirmar limites/estrutura da API em todos os casos.
+- [ ] Verificar proveniência/attestation dos artifacts separadamente; coleta de metadados não autentica o conteúdo.

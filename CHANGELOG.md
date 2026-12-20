@@ -1,3 +1,12 @@
+## [12.13.2] — Coleta automática de evidências CI (implementação inicial)
+
+- Adicionado coletor que consulta a API REST oficial do GitHub Actions para localizar uma execução por commit ou ID.
+- Coleta paginada de jobs e artifacts; valida workflow, evento, branch, SHA, conclusão, expiração e vínculo dos artifacts à execução.
+- Reutiliza o verificador estrito V12.13.1; coleta incompleta ou execução pendente falha de forma conservadora.
+- Token opcional via variável de ambiente GITHUB_TOKEN ou GH_TOKEN; nunca gravado no relatório nem passado por argumento CLI.
+- Testes offline com respostas simuladas; nenhuma chamada real de API ocorre nos testes.
+- Não verifica attestation criptográfica, não baixa artifacts e não aprova versão.
+
 ## [12.13.1] — Verificação estrita de evidências CI (em validação)\n\n- Adicionado verificador independente para pacote de evidências da matriz CI.\n- Exige os seis jobs esperados concluídos com sucesso e os seis artefatos correspondentes vinculados ao mesmo run.\n- Rejeita SHA inválido, execução fora de main/push, job ausente/falho, artefato expirado, duplicado ou de outra execução.\n- Resultado não promove versão nem autentica a origem do pacote; aprovação humana e proveniência criptográfica permanecem separadas.\n\n\n## [12.12.3] — Comparação de regressões de saúde (em validação)
 
 - Adicionado comparador de relatórios estruturados de saúde entre uma linha de base e o estado atual.
