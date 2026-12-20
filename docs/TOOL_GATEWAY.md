@@ -9,7 +9,7 @@ Fornecer um ponto único de controle para adaptadores que desejam executar opera
 3. O motor de política classifica a solicitação.
 4. Ações bloqueadas terminam sem chamar o executor.
 5. Ações que exigem aprovação só prosseguem se o host fornecer um callback confiável de confirmação e ele retornar o booleano literal `True`.
-6. A confirmação recebe ação, alvo, escopo e origem; o executor recebe exatamente o mesmo alvo e escopo.
+6. O payload é copiado, validado como JSON e congelado; a confirmação recebe ação, alvo, escopo, origem e payload imutável. O executor recebe o mesmo snapshot aprovado.
 7. O executor é chamado uma única vez. Falhas não são reportadas como sucesso.
 
 ## API
