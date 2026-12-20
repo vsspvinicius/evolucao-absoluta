@@ -1,3 +1,12 @@
+## Prompt review — V8.1 revisada: inteligência adaptativa (2026-12-20)
+
+- Added a reconstructed and improved adaptive-intelligence prompt based on the historical V8.0 concept.
+- Defines adaptive mission diagnosis, work modes, proportional depth, dynamic module/tool selection, incremental planning, adaptation triggers, controlled replanning, stability safeguards, resource-aware execution and uncertainty handling.
+- Reinforces invariant governance, explicit authorization, safe recovery, stopping criteria and the decision not to adapt.
+- Adds contextual learning, controlled calibration, meta-adaptation and 20 behavioral test scenarios.
+- Historical V8.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
 ## Prompt review — V7.1 revisada: orquestração inteligente de ferramentas (2026-12-20)
 
 - Added a reconstructed and improved tool-orchestration prompt based on the historical V7.0 concept.
