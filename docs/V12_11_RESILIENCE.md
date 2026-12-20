@@ -60,3 +60,25 @@ O ledger agora aplica validações de estado dentro da transação de append:
 - Eventos de reconciliação continuam sujeitos à validação do fencing token dentro da mesma transação.
 
 Essas regras impedem transições contraditórias por meio da API normal do ledger. Não protegem contra administrador que altere diretamente o arquivo SQLite e reconstrua os hashes; a limitação de confiança do armazenamento permanece.
+
+
+
+## V12.11.4 — Crash testing e falha fechada do ledger
+
+Foram adicionados testes que exercitam duas fronteiras críticas:
+
+1. **Falha ao persistir `execution_started`:** o gateway retorna `AUDIT_WRITE_FAILED`, e o adaptador não é chamado. Isso confirma que a gravação do início é uma barreira anterior ao efeito externo.
+2. **Morte abrupta após início e durante o adaptador:** um subprocesso registra o início, grava um marcador de efeito e termina via `os._exit`. Após reiniciar, o ledger mantém a operação pendente e a repetição com a mesma chave de idempotência é bloqueada.
+
+Também foi corrigida uma asserção de contagem de eventos que ficou desatualizada quando `execution_started` passou a ser registrado explicitamente.
+
+### O que esse teste prova — e o que não prova
+
+Prova que o ledger preserva a pendência após morte abrupta e que a mesma chave não inicia um segundo despacho pelo gateway. Não prova que todos os serviços externos oferecem idempotência, nem resolve o caso em que um serviço aceita o pedido mas a confirmação se perde. Nesse cenário, a operação continua pendente e precisa de consulta independente ao destino.
+
+### Próximos critérios
+- Executar os testes em Windows, macOS e Linux via CI.
+- Testar morte do processo antes da chamada, durante a chamada, após retorno e durante verificação.
+- Testar falha real de disco cheio/permissão negada em ambiente isolado.
+- Cobrir concorrência multi-processo para leases de reconciliação.
+- Validar recuperação com banco SQLite em modo WAL e rollback journal.
