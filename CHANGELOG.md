@@ -143,3 +143,13 @@
 - Clarifies that this review-trail label is V3.1 while the historical source concept is V3.0; historical V3.1 metaevolution remains a separate upcoming review.
 - Original historical V3.0 full prompt remains unrecovered; the new artifact is a reconstruction, not a literal original.
 - V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
+
+## Prompt review — V3.2 revisada: Metaevolução (2026-12-20)
+
+- Added reconstructed and improved metaevolution prompt based on the historical V3.1 concept.
+- Defines three evolution targets: the work object, the development method, and the architecture of the evolution process.
+- Adds contribution classification, a controlled metaevolution pipeline, generalization checks, conflict and regression audits, evidence states, memory governance, complexity control, prioritization, and acceptance criteria.
+- Explicitly distinguishes proposed, specified, implemented, tested, confirmed, and consolidated learning states.
+- Historical V3.1 full prompt remains unrecovered; the new artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
