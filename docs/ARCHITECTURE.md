@@ -8,7 +8,7 @@
 5. **Conhecimento:** organiza contexto, decisões, proveniência e validade.
 6. **Governança:** controla permissões, segurança, privacidade e reversibilidade.
 7. **Verificação:** inspeciona requisitos, fatos, lógica, operação e qualidade.
-8. **Segurança operacional:** classifica origem e ação; aplica negação por padrão. O gateway exige confirmação humana nova antes de despachar ações sensíveis, e o orquestrador bloqueia missões com solicitações de ferramenta proibidas. Adaptadores reais ainda precisam ser conectados exclusivamente pelo gateway.
+8. **Segurança operacional:** classifica origem e ação; aplica negação por padrão. O gateway exige confirmação humana nova para ações sensíveis, armazenamento de auditoria persistente e chave de idempotência antes do despacho. O payload é congelado e os eventos são encadeados por SHA-256. O orquestrador bloqueia solicitações proibidas. Adaptadores reais ainda precisam ser conectados exclusivamente pelo gateway.
 9. **Metaevolução:** melhora objeto, método e arquitetura.
 
 ## Fluxo
