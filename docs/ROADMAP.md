@@ -1,6 +1,6 @@
 # Roadmap priorizado — EVOLUÇÃO ABSOLUTA
 
-Este roadmap deriva da auditoria V1–V12.5.0. Prioridades devem ser reavaliadas quando novas evidências surgirem.
+Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas quando novas evidências surgirem.
 
 ## P0 — Fechar lacunas que impedem comprovação
 - [x] Consolidar prompt mestre candidato V12.0 e matriz de rastreabilidade; promoção permanece pendente.
@@ -13,8 +13,9 @@ Este roadmap deriva da auditoria V1–V12.5.0. Prioridades devem ser reavaliadas
 - [ ] Definir ciclo real de execução com autorização, verificação, rollback e medição.
 
 ## P1 — Segurança, confiabilidade e observabilidade
-- [ ] Threat model incluindo prompt injection, exfiltração, abuso de ferramentas, credenciais e cadeia de dependências.
-- [ ] Matriz de permissões por ferramenta/ação, privilégio mínimo e política de confirmação.
+- [x] Modelo de ameaças e fronteiras de confiança documentados em V12.7.
+- [x] Gate determinístico inicial para classificação de ações, bloqueio por padrão e aprovação humana; integração com runtime real permanece pendente.
+- [ ] Matriz de permissões por ferramenta/ação em cada adaptador real, privilégio mínimo e política de confirmação.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
 
