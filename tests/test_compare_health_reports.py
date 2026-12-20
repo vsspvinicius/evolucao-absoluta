@@ -12,20 +12,20 @@ SPEC.loader.exec_module(MODULE)
 class HealthReportComparisonTests(unittest.TestCase):
     def setUp(self):
         self.baseline = {
-            "version": "12.12.2", "repository_health": "REVIEW_REQUIRED",
+            "schema_version": "1.0", "version": "12.12.2", "repository_health": "REVIEW_REQUIRED",
             "errors": [], "warnings": ["README warning"],
             "unmapped_test_files": ["tests/test_old.py"],
             "capabilities_without_behavioral_case_mapping": ["cap-old"],
-            "ci_evidence": {"commit_sha": "old"}
+            "ci_evidence": {"commit_sha": "old", "run_id": "100"}
         }
 
     def test_detects_new_regressions_and_preserves_improvements(self):
         current = {
-            "version": "12.12.3", "repository_health": "BLOCKED",
+            "schema_version": "1.0", "version": "12.12.3", "repository_health": "BLOCKED",
             "errors": ["new structural error"], "warnings": ["README warning", "new warning"],
             "unmapped_test_files": ["tests/test_new.py"],
             "capabilities_without_behavioral_case_mapping": [],
-            "ci_evidence": {"commit_sha": "new"}
+            "ci_evidence": {"commit_sha": "new", "run_id": "101"}
         }
         result = MODULE.compare_reports(self.baseline, current)
         self.assertEqual(result["status"], "REGRESSION_DETECTED")
@@ -44,6 +44,25 @@ class HealthReportComparisonTests(unittest.TestCase):
         current["errors"] = "not-a-list"
         with self.assertRaises(ValueError):
             MODULE.compare_reports(self.baseline, current)
+
+    def test_rejects_incompatible_report_schema(self):
+        current = dict(self.baseline)
+        current["schema_version"] = "2.0"
+        with self.assertRaises(ValueError):
+            MODULE.compare_reports(self.baseline, current)
+
+    def test_rejects_non_string_entries(self):
+        current = dict(self.baseline)
+        current["warnings"] = [{"warning": "object"}]
+        with self.assertRaises(ValueError):
+            MODULE.compare_reports(self.baseline, current)
+
+    def test_commit_identity_is_not_misrepresented_as_ci_approval(self):
+        current = dict(self.baseline)
+        current["ci_evidence"] = {"commit_sha": "new", "run_id": "202"}
+        result = MODULE.compare_reports(self.baseline, current)
+        self.assertEqual(result["identity_confidence"], "COMMIT_IDENTIFIED")
+        self.assertTrue(any("não significa CI aprovada" in item for item in result["limitations"]))
 
 
 if __name__ == "__main__":
