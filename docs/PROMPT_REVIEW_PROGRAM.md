@@ -232,3 +232,14 @@ Cada prompt revisado deve:
 - Relaciona explicitamente os mecanismos existentes V11.2–V12.0 aos seus escopos documentados e limitações. Não afirma que os motores constituam runtime autônomo geral nem inventa interfaces ainda não implementadas.
 - Inclui 25 cenários comportamentais, abrangendo falhas de contrato, ciclos, concorrência, autorização, prompt injection, privacidade, estados desconhecidos, integração e falsas alegações de capacidade.
 - O prompt V11 padrão permanece inalterado. A revisão textual está concluída; execução dos cenários, comparação comportamental e validação operacional permanecem pendentes.
+
+
+## Atualização — V11.1 revisada: inteligência autoverificável e autocorretiva
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V11_1_REVISADA.md`.
+- **Proveniência:** revisão aprimorada do prompt mestre V11.0 recuperado no repositório. Não é reconstrução de fonte histórica ausente.
+- Preserva a missão e os fundamentos do V11.0 e integra a coordenação conceitual da V10.1.
+- Reforça contrato de verificação por requisito, avaliação multidimensional, revisão adversarial, autocorreção limitada, reinspeção, proveniência, testes reproduzíveis, severidade, comparação de baseline, calibração de incerteza, aprendizagem por resultados e portabilidade por ambiente.
+- Define 30 cenários comportamentais mínimos e critérios explícitos para promoção da V11.1 a prompt padrão.
+- O arquivo padrão `prompts/EVOLUCAO_ABSOLUTA_V11.md` permanece inalterado. A V11.1 é candidata revisada, não validada comportamentalmente.
+- CI e validação do repositório não comprovam comportamento do agente. Comparação V11.0 versus V11.1 em modelo real permanece pendente.
