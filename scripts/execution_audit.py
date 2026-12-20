@@ -1,0 +1,137 @@
+"""SQLite-backed append-only execution audit log with a SHA-256 event chain.
+
+The database is tamper-evident against ordinary application writes, not signed or
+tamper-proof against an administrator who can replace the database file.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+GENESIS = "0" * 64
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+class DuplicateIdempotencyKey(ValueError):
+    """Raised when a dispatch key has already been accepted."""
+
+
+class ExecutionAuditStore:
+    def __init__(self, database_path):
+        self.path = Path(database_path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._connect() as connection:
+            connection.executescript("""
+                CREATE TABLE IF NOT EXISTS audit_events (
+                    sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+                    event_id TEXT NOT NULL UNIQUE,
+                    correlation_id TEXT NOT NULL,
+                    idempotency_key TEXT,
+                    event_type TEXT NOT NULL,
+                    created_at_utc TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    previous_hash TEXT NOT NULL,
+                    event_hash TEXT NOT NULL
+                );
+                CREATE UNIQUE INDEX IF NOT EXISTS uq_audit_request_idempotency
+                    ON audit_events(idempotency_key)
+                    WHERE event_type = 'requested' AND idempotency_key IS NOT NULL;
+                CREATE TRIGGER IF NOT EXISTS audit_events_no_update
+                    BEFORE UPDATE ON audit_events
+                    BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+                CREATE TRIGGER IF NOT EXISTS audit_events_no_delete
+                    BEFORE DELETE ON audit_events
+                    BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+            """)
+
+    def _connect(self):
+        connection = sqlite3.connect(str(self.path), timeout=10, isolation_level=None)
+        connection.row_factory = sqlite3.Row
+        return connection
+
+    def append(self, event_type, correlation_id, payload, idempotency_key=None):
+        if not isinstance(event_type, str) or not event_type.strip():
+            raise ValueError("event_type obrigatório.")
+        if not isinstance(correlation_id, str) or not correlation_id.strip():
+            raise ValueError("correlation_id obrigatório.")
+        encoded = canonical(payload).decode("utf-8")
+        event_id = __import__("uuid").uuid4().hex
+        timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                previous_row = connection.execute(
+                    "SELECT event_hash FROM audit_events ORDER BY sequence DESC LIMIT 1"
+                ).fetchone()
+                previous = previous_row["event_hash"] if previous_row else GENESIS
+                sequence_row = connection.execute(
+                    "SELECT COALESCE(MAX(sequence), 0) + 1 AS next_sequence FROM audit_events"
+                ).fetchone()
+                sequence = sequence_row["next_sequence"]
+                unsigned = {
+                    "sequence": sequence, "event_id": event_id,
+                    "correlation_id": correlation_id, "idempotency_key": idempotency_key,
+                    "event_type": event_type, "created_at_utc": timestamp,
+                    "payload": json.loads(encoded), "previous_hash": previous,
+                }
+                event_hash = digest(unsigned)
+                connection.execute(
+                    """INSERT INTO audit_events
+                    (sequence,event_id,correlation_id,idempotency_key,event_type,created_at_utc,payload_json,previous_hash,event_hash)
+                    VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (sequence,event_id,correlation_id,idempotency_key,event_type,timestamp,encoded,previous,event_hash),
+                )
+                connection.commit()
+            except sqlite3.IntegrityError as exc:
+                connection.rollback()
+                if "idempotency" in str(exc).lower() or "UNIQUE constraint failed: audit_events.idempotency_key" in str(exc):
+                    raise DuplicateIdempotencyKey("Chave de idempotência já utilizada; despacho repetido bloqueado.") from exc
+                raise
+            except Exception:
+                connection.rollback()
+                raise
+        return {"sequence": sequence, "event_id": event_id, "event_hash": event_hash}
+
+    def verify(self):
+        issues = []
+        with self._connect() as connection:
+            integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
+            if integrity != "ok":
+                issues.append("SQLite integrity_check falhou: " + str(integrity))
+            rows = connection.execute("SELECT * FROM audit_events ORDER BY sequence").fetchall()
+        previous = GENESIS
+        for expected_sequence, row in enumerate(rows, start=1):
+            if row["sequence"] != expected_sequence:
+                issues.append(f"Sequência inválida no evento {expected_sequence}.")
+            if row["previous_hash"] != previous:
+                issues.append(f"Encadeamento inválido no evento {expected_sequence}.")
+            try:
+                payload = json.loads(row["payload_json"])
+                unsigned = {
+                    "sequence": row["sequence"], "event_id": row["event_id"],
+                    "correlation_id": row["correlation_id"], "idempotency_key": row["idempotency_key"],
+                    "event_type": row["event_type"], "created_at_utc": row["created_at_utc"],
+                    "payload": payload, "previous_hash": row["previous_hash"],
+                }
+                actual = digest(unsigned)
+            except (ValueError, TypeError, json.JSONDecodeError):
+                actual = None
+            if actual != row["event_hash"]:
+                issues.append(f"Hash divergente no evento {expected_sequence}.")
+            previous = row["event_hash"]
+        return {
+            "status": "CLEAN" if not issues else "BLOCKED",
+            "event_count": len(rows), "head_hash": previous, "issues": issues,
+            "trust_note": "CLEAN valida a cadeia no banco atual; não autentica autoria nem impede substituição do banco por administrador. Preserve uma âncora fora deste ambiente.",
+        }
