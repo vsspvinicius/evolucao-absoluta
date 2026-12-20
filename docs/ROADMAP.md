@@ -3,6 +3,9 @@
 Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orientativas e devem ser reavaliadas quando novas evidências surgirem.
 
 ## P0 — Fechar lacunas que impedem comprovação
+- [x] Consolidar prompt mestre candidato V12.0 e matriz de rastreabilidade; promoção permanece pendente.
+- [x] Preparar laboratório comparativo V11.0/V11.1/V12.0 com identidade de versão, comparação sob ambiente controlado e gate sem promoção automática.
+- [ ] Executar as três baterias em ambiente comum e obter avaliação humana independente.
 - [x] Criar matriz inicial de rastreabilidade V1–V11 para as 12 capacidades: princípio, requisito, artefato, teste e estado de evidência. A revisão por fontes primárias históricas permanece aberta.
 - [x] Auditar referências cruzadas entre capacidades, artefatos, cenários e testes unitários; auditoria semântica e revisão por fontes primárias continuam abertas.
 - [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
