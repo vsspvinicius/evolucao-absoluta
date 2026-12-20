@@ -110,6 +110,39 @@ class ExecutionAuditStore:
                 raise
         return {"sequence": sequence, "event_id": event_id, "event_hash": event_hash}
 
+    def unresolved_executions(self):
+        """List dispatched operations without an independently recorded verification event."""
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                "SELECT correlation_id, event_type, payload_json, sequence FROM audit_events ORDER BY sequence"
+            ).fetchall()
+        states = {}
+        for row in rows:
+            state = states.setdefault(row["correlation_id"], {"correlation_id": row["correlation_id"], "started": False, "verified": False, "last_state": None, "last_sequence": 0, "metadata": {}})
+            payload = json.loads(row["payload_json"])
+            if row["event_type"] == "execution_started":
+                state["started"] = True
+                state["last_state"] = "STARTED"
+                state["metadata"] = payload
+            elif row["event_type"] == "executed":
+                state["last_state"] = "ADAPTER_RETURNED_UNVERIFIED"
+            elif row["event_type"] == "execution_outcome_unknown":
+                state["last_state"] = "OUTCOME_UNKNOWN"
+            elif row["event_type"] == "verified":
+                state["verified"] = True
+            state["last_sequence"] = row["sequence"]
+        pending = [
+            {
+                "correlation_id": item["correlation_id"],
+                "state": item["last_state"],
+                "last_sequence": item["last_sequence"],
+                "metadata": item["metadata"],
+                "requires_reconciliation": True,
+            }
+            for item in states.values() if item["started"] and not item["verified"]
+        ]
+        return {"status": "RECONCILIATION_REQUIRED" if pending else "CLEAN", "pending_count": len(pending), "items": pending}
+
     def verify(self):
         issues = []
         with closing(self._connect()) as connection:
@@ -148,9 +181,12 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     verify = sub.add_parser("verify", help="Verificar integridade do banco de auditoria.")
     verify.add_argument("database")
+    pending = sub.add_parser("pending", help="Listar operações que aguardam reconciliação externa.")
+    pending.add_argument("database")
     args = parser.parse_args()
     try:
-        report = ExecutionAuditStore(args.database).verify()
+        store = ExecutionAuditStore(args.database)
+        report = store.verify() if args.command == "verify" else store.unresolved_executions()
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report["status"] == "CLEAN" else 1
     except (OSError, sqlite3.Error, ValueError) as exc:
