@@ -63,6 +63,12 @@ class BlindEvaluationTests(unittest.TestCase):
         version, result_path, evidence_dir = self.sources[1]
         data = json.loads(result_path.read_text(encoding="utf-8"))
         data["environment"]["model"] = "different-model"
+        for record in data["results"]:
+            evidence_path = evidence_dir / record["evidence_reference"]
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            evidence["model"] = "different-model"
+            evidence_path.write_text(json.dumps(evidence), encoding="utf-8")
+            record["evidence_sha256"] = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
         result_path.write_text(json.dumps(data), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "ambientes incompatíveis"):
             PREP.prepare(self.sources)
