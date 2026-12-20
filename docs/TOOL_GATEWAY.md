@@ -66,7 +66,7 @@ O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_
 
 ## Auditoria e idempotência (V12.9)
 
-O despacho falha fechado sem armazenamento persistente de auditoria e chave de idempotência. O payload é validado como JSON, copiado e congelado antes da confirmação. O hash do payload e do escopo é registrado sem armazenar seu conteúdo integral. Reutilizar uma chave retorna `DUPLICATE_REQUEST` sem chamar o executor.
+O despacho falha fechado sem armazenamento persistente de auditoria e chave de idempotência. O payload é validado como JSON, copiado e congelado antes da confirmação. Hashes do destino, payload, escopo e chave de idempotência são registrados sem armazenar esses valores integrais. Reutilizar uma chave retorna `DUPLICATE_REQUEST` sem chamar o executor.
 
 ## Registro de adaptadores
 
