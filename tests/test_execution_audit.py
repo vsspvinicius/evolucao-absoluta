@@ -17,6 +17,7 @@ class ExecutionAuditTests(unittest.TestCase):
 
     def test_append_and_verify_chain(self):
         self.store.append("requested", "corr-1", {"action": "read"}, "idem-1")
+        self.store.append("execution_started", "corr-1", {"action": "read"})
         self.store.append("executed", "corr-1", {"result_sha256": "a" * 64})
         report = self.store.verify()
         self.assertEqual(report["status"], "CLEAN")
@@ -49,6 +50,35 @@ class ExecutionAuditTests(unittest.TestCase):
             stored = connection.execute("SELECT idempotency_key FROM audit_events WHERE sequence=1").fetchone()[0]
         self.assertNotEqual(stored, "secret-idempotency-value")
         self.assertEqual(len(stored), 64)
+
+    def test_execution_started_cannot_be_duplicated(self):
+        self.store.append("requested", "corr-state", {"action": "write"}, "idem-state")
+        self.store.append("execution_started", "corr-state", {"action": "write"})
+        with self.assertRaises(ValueError):
+            self.store.append("execution_started", "corr-state", {"action": "write"})
+
+    def test_executed_requires_execution_started(self):
+        self.store.append("requested", "corr-no-start", {"action": "write"}, "idem-no-start")
+        with self.assertRaises(ValueError):
+            self.store.append("executed", "corr-no-start", {"result_sha256": "a" * 64})
+
+    def test_verified_and_not_executed_are_mutually_exclusive(self):
+        self.store.append("requested", "corr-terminal", {"action": "write"}, "idem-terminal")
+        self.store.append("execution_started", "corr-terminal", {"action": "write"})
+        claim = self.store.claim_reconciliation("corr-terminal", owner_id="test-worker")
+        self.store.append("reconciled_not_executed", "corr-terminal", {
+            "observation_reference": "query/1",
+            "verification_method": "destination-query",
+            "verifier": "trusted-host",
+            "retry_authorized": False,
+        }, lease_claim=claim)
+        with self.assertRaises(ValueError):
+            self.store.append("verified", "corr-terminal", {
+                "evidence_reference": "receipt.json",
+                "evidence_sha256": "f" * 64,
+                "verification_method": "destination-query",
+                "verifier": "trusted-host",
+            })
 
     def test_verified_event_requires_prior_execution_started(self):
         with self.assertRaises(ValueError):
