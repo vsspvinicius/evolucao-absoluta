@@ -8,11 +8,12 @@ Em 20/12/2026, a forma indicada para manter instruções e materiais reutilizáv
 
 1. Abra ChatGPT e crie um Projeto chamado EVOLUÇÃO ABSOLUTA.
 2. Abra as configurações do Projeto e localize o campo Instruções.
-3. Copie o texto de prompts/EVOLUCAO_ABSOLUTA_V11.md e cole nas instruções. Se o limite de texto da interface impedir, não corte arbitrariamente: use uma versão compacta preparada e validada ou escolha outro ambiente.
-4. Adicione como fontes os documentos essenciais: docs/ARCHITECTURE.md, docs/GOVERNANCE.md, docs/INSTALLATION.md e docs/VERSION_HISTORY.md.
-5. Salve e inicie um novo chat dentro do Projeto.
-6. Teste com uma missão pequena, solicite diagnóstico, plano, critérios de verificação e limites explícitos.
-7. Se compartilhar o Projeto, revise permissões e remova dados privados antes de convidar outras pessoas.
+3. Copie prompts/EVOLUCAO_ABSOLUTA_V11_CHATGPT_PROJECT_BOOTSTRAP.md para o campo Instruções. Esse inicializador curto direciona o modelo ao documento mestre anexado.
+4. Adicione como fonte o arquivo completo prompts/EVOLUCAO_ABSOLUTA_V11.md e os documentos essenciais docs/ARCHITECTURE.md, docs/GOVERNANCE.md, docs/INSTALLATION.md e docs/VERSION_HISTORY.md.
+5. Confirme que o arquivo mestre aparece nas fontes do Projeto. Se a plataforma não conseguir consultar o conteúdo anexado, não considere a instalação completa; use um ambiente que aceite instruções de sistema mais longas ou faça testes adicionais.
+6. Salve e inicie um novo chat dentro do Projeto.
+7. Teste com uma missão pequena, solicite diagnóstico, plano, critérios de verificação e limites explícitos.
+8. Se compartilhar o Projeto, revise permissões e remova dados privados antes de convidar outras pessoas.
 
 Fontes oficiais:
 - Projetos: https://help.openai.com/pt-br/articles/10169521-projects-in-chatgpt
