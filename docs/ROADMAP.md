@@ -24,10 +24,13 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Contrato tipado e registro congelado de adaptadores com capacidades e permissões declaradas.
 - [x] Runtime de adaptadores integrado ao gateway, com verificação independente e validador de evidência confiável do host.
 - [ ] Adaptadores reais conectados exclusivamente pelo runtime; identidade do aprovador, âncora externa automática e testes de bypass.
-- [x] Limites cumulativos persistentes por adaptador/ação, com reservas transacionais e comportamento conservador após crash (V12.11 inicial).\n- [ ] Imposição de timeout por isolamento de processo e quotas temporais/rate limits externos.
+- [x] Limites cumulativos persistentes por adaptador/ação, com reservas transacionais e comportamento conservador após crash (V12.11 inicial).
+- [ ] Imposição de timeout por isolamento de processo e quotas temporais/rate limits externos.
 - [x] Coordenador de reconciliação conservadora: consulta independente, classificação applied/not_applied/unknown e fechamento somente com evidência validada.
 - [x] Operações not_applied podem ser encerradas sem autorização automática de retry; estado unknown permanece pendente.
-- [ ] Testes de falhas em todos os crash points do gateway/runtime, incluindo morte do processo real e persistência após reinício.\n- [x] Testes iniciais de reinicialização, concorrência local e encerramento abrupto para reservas persistentes de quota; cobertura completa de crash points permanece pendente.\n- [ ] Lease/claim com fencing token para impedir reconciliação concorrente da mesma operação.
+- [ ] Testes de falhas em todos os crash points do gateway/runtime, incluindo morte do processo real e persistência após reinício.
+- [x] Testes iniciais de reinicialização, concorrência local e encerramento abrupto para reservas persistentes de quota; cobertura completa de crash points permanece pendente.
+- [x] Lease/claim com fencing token para impedir reconciliação concorrente da mesma operação (implementado; testes multi-processo ainda pendentes).
 - [ ] Adaptadores de verificação externos reais, timeout imposto por isolamento e quotas persistentes.
 - [ ] Rollback/compensação específico por adaptador, com aprovação e verificação próprias.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
@@ -52,7 +55,10 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 
 ## Regra de entrada para cada melhoria
 Toda proposta deve declarar problema ou hipótese, evidência/proveniência, benefício, risco, esforço, dependências, critério de aceitação e reversão.
-\n\nDetalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.\n
+
+
+Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
+
 ## V12.11 — Atualização
 - [x] Quotas cumulativas persistentes após reinicialização.
 - [x] Reservas transacionais concorrentes no SQLite.
@@ -60,7 +66,7 @@ Toda proposta deve declarar problema ou hipótese, evidência/proveniência, ben
 - [x] Bloqueio transacional de eventos gravados por worker com fencing token obsoleto.
 - [x] Testes de concorrência multi-processo para quota.
 - [ ] Crash tests em todos os pontos de falha do gateway e runtime.
-- [ ] Testes multi-processo de disputa/expiração de leases.
+- [ ] Testes multi-processo de disputa/expiração de leases (processos independentes; não confundir com concorrência entre threads).
 - [ ] Política auditável para reservas órfãs e intervenção humana.
 - [ ] Timeout real com isolamento de processo e rate limits temporais.
 
