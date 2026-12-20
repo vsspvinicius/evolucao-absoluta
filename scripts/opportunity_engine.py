@@ -204,7 +204,7 @@ def main():
         for target, payload in ((args.output, report), (args.proposals_output, report["decision_engine_input"])):
             with Path(target).open("x", encoding="utf-8") as stream:
                 json.dump(payload, stream, ensure_ascii=False, indent=2)
-                stream.write("\\n")
+                stream.write("\n")
         return 0
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)
