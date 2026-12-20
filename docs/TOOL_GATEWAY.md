@@ -14,8 +14,10 @@ Fornecer um ponto único de controle para adaptadores que desejam executar opera
 
 ## API
 ```python
+from scripts.execution_audit import ExecutionAuditStore
 from scripts.tool_gateway import dispatch, ToolRegistry
 
+audit = ExecutionAuditStore("runtime/execution-audit.sqlite3")
 registry = ToolRegistry()
 registry.register("send_message", connected_adapter)
 registry.freeze()
@@ -26,9 +28,11 @@ result = dispatch(
         "target": "contact/123",
         "scope": "send the reviewed message text to contact/123",
         "payload": {"text": "Approved text"},
+        "idempotency_key": "message-send-0001",
     },
     registry=registry,
     approval_callback=trusted_host_confirmation,
+    audit_store=audit,
 )
 ```
 
