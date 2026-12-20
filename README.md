@@ -46,11 +46,15 @@ Versão do repositório: **12.5.0**. Prompt padrão: **V11.0**. V12.0 é candida
 
 O kit não é um agente autônomo geral: não chama automaticamente ferramentas externas, não executa ações no mundo real, não concede permissões e não cria memória persistente independente da plataforma.
 
-## Integridade e segurança
+## Integridade e proveniência
 
-O construtor gera um arquivo SHA-256 ao lado do ZIP. Verifique o pacote com `python scripts/verify_distribution.py caminho/do/pacote.zip`. O checksum detecta alteração em relação ao valor esperado, mas não autentica a origem se pacote e checksum forem obtidos da mesma fonte comprometida. A exclusão de segredos usa caminhos e extensões conhecidos; revise o pacote antes de redistribuir.
+O construtor gera um arquivo SHA-256 ao lado do ZIP. Verifique o pacote com `python scripts/verify_distribution.py caminho/do/pacote.zip`. O checksum detecta alteração em relação ao valor esperado, mas não autentica a origem se pacote e checksum forem obtidos da mesma fonte comprometida.
 
-Não versionar chaves, credenciais, pacotes cegos privados, dados pessoais ou evidências sensíveis. Começar com permissões mínimas e exigir aprovação humana para ações externas ou irreversíveis.
+O CI está configurado para validar seis combinações: Windows, macOS e Ubuntu com Python 3.10 e 3.13. O workflow de release gera attestations assinadas e publica ZIP/checksum quando uma tag versionada é enviada. Consulte [Distribuição](docs/DISTRIBUTION.md). A configuração ainda precisa passar pela primeira execução multiplataforma e por uma release candidata; não há release V12.6 publicada.
+
+## Segurança
+
+A exclusão de segredos usa caminhos e extensões conhecidos; revise o pacote antes de distribuir. Não versionar chaves, credenciais, pacotes cegos privados, dados pessoais ou evidências sensíveis. Começar com permissões mínimas e exigir aprovação humana para ações externas ou irreversíveis.
 
 ## Licença
 
