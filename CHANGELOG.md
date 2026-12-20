@@ -4,7 +4,9 @@
 - Gateway passa a exigir ToolRegistry do runtime, audit_store e idempotency_key; ausência de registro, auditoria ou chave impede despacho.
 - Adaptadores são resolvidos por ação registrada; chamadas com ação não registrada são bloqueadas e auditadas.
 - Reutilização da chave bloqueia segundo despacho.
-- Eventos registram solicitação, decisão, aprovação, início, retorno ou resultado incerto; payload e escopo são representados por hashes para minimizar exposição.
+- Eventos registram solicitação, decisão, aprovação, início, retorno ou resultado incerto; payload, escopo, destino e chave de idempotência são representados por hashes para minimizar exposição.
+- Registro de adaptadores deve ser congelado antes do despacho; cada solicitação recebe correlation ID gerado pelo gateway.
+- Fila de reconciliação identifica operações iniciadas sem evento independente `verified`; retorno do adaptador não equivale à confirmação do efeito externo.
 - Payload é validado como JSON, copiado e congelado antes da aprovação e do despacho.
 - Resultado não registrado após retorno do adaptador é tratado como incerto.
 - Limitações: banco local não autentica aprovador, não impede substituição por administrador e não prova o efeito no serviço externo.
