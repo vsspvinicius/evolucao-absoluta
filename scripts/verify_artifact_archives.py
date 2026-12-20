@@ -66,12 +66,14 @@ def download_and_verify(artifact_id, expected, destination, token=None):
     destination.parent.mkdir(parents=True, exist_ok=True)
     digest, total = hashlib.sha256(), 0
     opener = urllib.request.build_opener(SafeRedirect())
+    created = False
     try:
         with opener.open(request, timeout=60) as response:
             length = response.headers.get("Content-Length")
             if length and int(length) > MAX_ARCHIVE:
                 raise VerificationError("ZIP excede limite de download.")
             with destination.open("xb") as output:
+                created = True
                 while True:
                     chunk = response.read(1024 * 1024)
                     if not chunk:
@@ -88,7 +90,8 @@ def download_and_verify(artifact_id, expected, destination, token=None):
         return {"artifact_id": artifact_id, "sha256": actual, "bytes": total,
                 "entries": entries, "expanded_bytes": expanded, "status": "ARCHIVE_BYTES_VERIFIED"}
     except Exception:
-        destination.unlink(missing_ok=True)
+        if created:
+            destination.unlink(missing_ok=True)
         raise
 
 def verify_bundle(bundle, output_dir, token=None):

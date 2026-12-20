@@ -15,3 +15,8 @@ GITHUB_TOKEN=... python scripts/verify_artifact_archives.py dist/ci-evidence.jso
 ```
 
 O estado ARTIFACT_ARCHIVES_VERIFIED comprova correspondência dos bytes com o digest e conformidade estrutural básica. Não aprova semântica, agente ou release.
+
+
+## Hardening adicional
+
+Falhas durante o download removem somente o arquivo criado pela tentativa atual. Um destino que já existia é preservado. Os testes também validam essa proteção e a sintaxe do teste de digest inválido.
