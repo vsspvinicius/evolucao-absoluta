@@ -1,3 +1,12 @@
+## Prompt review — V9.1 revisada: inteligência sistêmica e otimização global (2026-12-20)
+
+- Added a reconstructed and improved systemic-intelligence prompt based on the historical V9.0 concept.
+- Defines system boundaries, component/dependency mapping, global objectives, operational diagnosis, root-cause hypotheses, observed versus structural bottlenecks, indirect effects, feedback loops, local/global optimization, trade-offs, scenarios, resilience and sustainability.
+- Adds intervention prioritization, controlled experimentation, human-impact governance, outcome measurement and contextual learning.
+- Explicitly distinguishes structural graph centrality from measured operational bottlenecks, hypotheses from causal proof, scenarios from forecasts, and recommendations from implemented changes.
+- Historical V9.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
 ## Prompt review — V8.1 revisada: inteligência adaptativa (2026-12-20)
 
 - Added a reconstructed and improved adaptive-intelligence prompt based on the historical V8.0 concept.
