@@ -1,10 +1,10 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "12.4.1",
+  "version": "12.5.0",
   "type": "portable-prompt-architecture-documentation-diagnostic-decision-and-traceability-toolkit",
   "language": "pt-BR",
-  "status": "portable-installers-launcher-and-clean-distribution-added-agent-behavioral-validation-pending",
+  "status": "portable-distribution-sha256-integrity-verification-added-agent-behavioral-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
   "directories": [
     "architecture",
