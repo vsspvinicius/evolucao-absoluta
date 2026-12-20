@@ -63,3 +63,10 @@ Toda proposta deve declarar problema ou hipótese, evidência/proveniência, ben
 - [ ] Testes multi-processo de disputa/expiração de leases.
 - [ ] Política auditável para reservas órfãs e intervenção humana.
 - [ ] Timeout real com isolamento de processo e rate limits temporais.
+
+## V12.11.4 — Atualização
+- [x] Testar falha ao gravar `execution_started` e garantir que nenhum adaptador seja chamado.
+- [x] Testar encerramento abrupto após início, persistência da pendência e bloqueio da repetição com a mesma chave.
+- [ ] Executar crash tests em todos os sistemas operacionais.
+- [ ] Testar falhas reais de armazenamento (permissão negada, banco somente leitura e disco cheio) em ambiente isolado.
+- [ ] Testar lease concorrente entre processos e fencing token em CI.
