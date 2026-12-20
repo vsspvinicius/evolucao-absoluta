@@ -2,21 +2,20 @@
 
 **Arquitetura universal de análise, construção, melhoria contínua e evolução autoverificável.**
 
-O EVOLUÇÃO ABSOLUTA é composto por prompts, arquitetura documentada, ferramentas determinísticas e protocolos de avaliação. Pode ser usado em plataformas de IA que aceitem instruções de sistema; seu kit operacional também pode ser executado localmente com Python.
+O EVOLUÇÃO ABSOLUTA reúne prompts, arquitetura documentada, ferramentas determinísticas e protocolos de avaliação. Pode ser usado em plataformas de IA que aceitem instruções de sistema; seu kit operacional também pode ser executado localmente com Python.
 
 ## Comece em 3 passos
 
-1. Baixe em Code → Download ZIP ou clone:
-   git clone https://github.com/vsspvinicius/evolucao-absoluta.git
+1. Baixe em Code → Download ZIP ou clone: `git clone https://github.com/vsspvinicius/evolucao-absoluta.git`
 2. Instale Python 3.10+ para usar o kit operacional (não é necessário para copiar apenas o prompt).
-3. Na pasta do projeto, execute: python ea.py check
+3. Na pasta do projeto, execute: `python ea.py check`.
 
-**Guia completo:** docs/INSTALLATION.md. Guias de configuração para ChatGPT Projects, Ollama e Open WebUI: docs/PLATFORM_GUIDES.md.
+**Guia completo:** docs/INSTALLATION.md. Guias de ChatGPT Projects, Ollama e Open WebUI: docs/PLATFORM_GUIDES.md.
 
 ## Duas formas de uso
 
-- Agente por prompt: copie prompts/EVOLUCAO_ABSOLUTA_V11.md para as instruções de sistema da plataforma de IA. É a versão padrão atual.
-- Kit operacional: use ea.py para testar, validar e executar os motores determinísticos incluídos.
+- **Agente por prompt:** copie `prompts/EVOLUCAO_ABSOLUTA_V11.md` para as instruções de sistema. V11.0 é a versão padrão.
+- **Kit operacional:** use `ea.py` para testar, validar e executar os motores determinísticos incluídos.
 
 Comandos rápidos:
 
@@ -26,29 +25,33 @@ python ea.py prompt
 python ea.py test
 python ea.py check
 python ea.py mission
+python scripts/build_distribution.py
+python scripts/verify_distribution.py dist/evolucao-absoluta-portable.zip
 ~~~
 
-No Windows, também há ea.bat; no macOS/Linux, execute sh ea.sh.
+No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
 
 ## O que contém
 
-- prompts/: linhagem histórica, reconstruções identificadas e prompts candidatos.
-- architecture/: contratos, inventário de capacidades, dependências e exemplos JSON.
-- scripts/: motores determinísticos, auditorias, execução comportamental e adjudicação.
-- tests/: testes unitários e cenários comportamentais.
-- docs/: instalação, arquitetura, governança, avaliação e histórico.
-- manifest.json: metadados e versão.
+- `prompts/`: linhagem histórica, reconstruções identificadas e prompts candidatos.
+- `architecture/`: contratos, inventário de capacidades, dependências e exemplos JSON.
+- `scripts/`: motores determinísticos, auditorias, execução comportamental, construção e verificação do pacote.
+- `tests/`: testes unitários e cenários comportamentais.
+- `docs/`: instalação, arquitetura, governança, avaliação e histórico.
+- `manifest.json`: metadados e versão.
 
 ## Estado de maturidade
 
-Versão do repositório: 12.4.0. Prompt padrão: V11.0. V12.0 é candidato, não validado como superior. Testes automatizados verificam código e contratos implementados; não provam por si só a qualidade do agente em qualquer modelo.
+Versão do repositório: **12.5.0**. Prompt padrão: **V11.0**. V12.0 é candidato, não validado como superior. Testes automatizados verificam código e contratos implementados; não provam por si só a qualidade do agente em qualquer modelo.
 
-O kit não é um agente autônomo geral: não chama automaticamente ferramentas externas, não executa ações no mundo real, não concede permissões e não cria memória persistente independente da plataforma. Essas capacidades dependem de integração e validação específicas.
+O kit não é um agente autônomo geral: não chama automaticamente ferramentas externas, não executa ações no mundo real, não concede permissões e não cria memória persistente independente da plataforma.
 
 ## Integridade e segurança
+
+O construtor gera um arquivo SHA-256 ao lado do ZIP. Verifique o pacote com `python scripts/verify_distribution.py caminho/do/pacote.zip`. O checksum detecta alteração em relação ao valor esperado, mas não autentica a origem se pacote e checksum forem obtidos da mesma fonte comprometida. A exclusão de segredos usa caminhos e extensões conhecidos; revise o pacote antes de redistribuir.
 
 Não versionar chaves, credenciais, pacotes cegos privados, dados pessoais ou evidências sensíveis. Começar com permissões mínimas e exigir aprovação humana para ações externas ou irreversíveis.
 
 ## Licença
 
-O projeto permanece sem licença publicada (UNLICENSED_PENDING_DECISION). Não o anuncie como open source nem redistribua comercialmente até a licença ser definida pelo titular. Consulte docs/INSTALLATION.md.
+O projeto permanece sem licença publicada (`UNLICENSED_PENDING_DECISION`). Não o anuncie como open source nem redistribua comercialmente até a licença ser definida pelo titular. Consulte docs/INSTALLATION.md.
