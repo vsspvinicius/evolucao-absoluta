@@ -74,3 +74,8 @@
 - Nenhum caminho de retry, rollback ou compensação automática foi criado.
 - Testes simulam recuperação após crash e verificam invariantes de não repetição.
 \n## V12.11 inicial — Resiliência após reinicialização\n- Adicionado limitador persistente de chamadas por adaptador/ação, com reservas transacionais no SQLite.\n- Reservas não resolvidas permanecem cobrando capacidade após crash; sem liberação automática insegura.\n- Testes de reinicialização, concorrência e encerramento abrupto. CI ainda pendente.\n
+## V12.11.2 — Fencing de reconciliação
+- Claims exclusivos por operação, leases expirantes e fencing tokens monotônicos.
+- Eventos de reconciliação validam o claim na mesma transação SQLite que grava o evento.
+- Testes de exclusividade, expiração, fencing obsoleto e concorrência de quota entre processos.
+- CI ainda pendente; não constitui release validada.
