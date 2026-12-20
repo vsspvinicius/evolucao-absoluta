@@ -75,7 +75,8 @@ def _freeze(value):
 def _snapshot_payload(value):
     _validate_json_value(value)
     normalized = json.loads(json.dumps(value, ensure_ascii=False, allow_nan=False))
-    return _freeze(normalized)
+    encoded = json.dumps(normalized, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return _freeze(normalized), hashlib.sha256(encoded).hexdigest()
 
 
 def _sha256(value):
@@ -108,6 +109,8 @@ def dispatch(
         return {"status": "AUDIT_REQUIRED", "execution_performed": False, "reason": "Armazenamento de auditoria persistente é obrigatório."}
 
     action = request.get("action")
+    if not isinstance(action, str) or not action.strip():
+        return {"status": "INVALID_REQUEST", "execution_performed": False, "reason": "action obrigatório."}
     target = request.get("target")
     scope = request.get("scope")
     source = request.get("source_class")
@@ -122,7 +125,7 @@ def dispatch(
         return {"status": "INVALID_REQUEST", "execution_performed": False, "reason": "approval_callback deve ser callable."}
 
     try:
-        payload = _snapshot_payload(request.get("payload"))
+        payload, payload_sha256 = _snapshot_payload(request.get("payload"))
     except ValueError as exc:
         return {"status": "INVALID_PAYLOAD", "execution_performed": False, "reason": str(exc)}
 
@@ -130,7 +133,7 @@ def dispatch(
     executor = registry.resolve(action)
     audit_base = {
         "action": action, "target_sha256": _sha256(target), "scope_sha256": _sha256(scope),
-        "source_class": source, "payload_sha256": _sha256(request.get("payload")),
+        "source_class": source, "payload_sha256": payload_sha256,
     }
     try:
         _audit(audit_store, "requested", correlation_id, audit_base, idempotency_key)
