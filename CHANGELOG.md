@@ -73,3 +73,4 @@
 - Integridade comprometida bloqueia a reconciliação antes de qualquer consulta externa.
 - Nenhum caminho de retry, rollback ou compensação automática foi criado.
 - Testes simulam recuperação após crash e verificam invariantes de não repetição.
+\n## V12.11 inicial — Resiliência após reinicialização\n- Adicionado limitador persistente de chamadas por adaptador/ação, com reservas transacionais no SQLite.\n- Reservas não resolvidas permanecem cobrando capacidade após crash; sem liberação automática insegura.\n- Testes de reinicialização, concorrência e encerramento abrupto. CI ainda pendente.\n
