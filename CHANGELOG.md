@@ -6,7 +6,8 @@
 - Reutilização da chave bloqueia segundo despacho.
 - Eventos registram solicitação, decisão, aprovação, início, retorno ou resultado incerto; payload, escopo, destino e chave de idempotência são representados por hashes para minimizar exposição.
 - Registro de adaptadores deve ser congelado antes do despacho; cada solicitação recebe correlation ID gerado pelo gateway.
-- Fila de reconciliação identifica operações iniciadas sem evento independente `verified`; retorno do adaptador não equivale à confirmação do efeito externo.
+- Fila de reconciliação identifica operações iniciadas sem evento independente `verified`; esse evento exige referência, digest, método e verificador. Retorno do adaptador não equivale à confirmação do efeito externo.
+- Hash do payload é calculado sobre a mesma cópia normalizada e imutável que segue para aprovação e execução.
 - Payload é validado como JSON, copiado e congelado antes da aprovação e do despacho.
 - Resultado não registrado após retorno do adaptador é tratado como incerto.
 - Limitações: banco local não autentica aprovador, não impede substituição por administrador e não prova o efeito no serviço externo.
