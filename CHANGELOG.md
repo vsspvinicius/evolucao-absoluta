@@ -1,3 +1,13 @@
+## [12.12.3] — Comparação de regressões de saúde (em validação)
+
+- Adicionado comparador de relatórios estruturados de saúde entre uma linha de base e o estado atual.
+- Detecta novos erros, avisos, arquivos de teste sem rastreabilidade, capacidades sem cenários mapeados e piora do estado global.
+- Registra melhorias resolvidas e referências de commit quando presentes.
+- Modo informativo por padrão; \`--fail-on-regression\` habilita falha explícita quando o usuário escolhe esse gate.
+- Testes cobrem regressões, melhorias, ausência de regressões e estrutura inválida.
+- O comparador não seleciona nem autentica a linha de base; a CI ainda publica relatórios para comparação externa controlada.
+
+
 ## [12.12.2] — Auditoria automática da saúde do repositório (em validação)
 
 - Adicionado \`scripts/audit_project_health.py\`, agregando as auditorias existentes de arquitetura e rastreabilidade.
