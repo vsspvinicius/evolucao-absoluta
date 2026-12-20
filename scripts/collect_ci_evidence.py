@@ -131,6 +131,7 @@ def collect_evidence(commit=None, run_id=None, token=None):
             "workflow_path": run.get("path"),
             "status": run.get("status"),
             "conclusion": run.get("conclusion"),
+            "created_at": run.get("created_at"),
         },
         "jobs": [
             {"name": item.get("name"), "status": item.get("status"),
@@ -140,6 +141,7 @@ def collect_evidence(commit=None, run_id=None, token=None):
         "artifacts": [
             {"name": item.get("name"), "id": item.get("id"),
              "expired": item.get("expired"),
+             "digest": item.get("digest"),
              "workflow_run_id": (item.get("workflow_run") or {}).get("id")}
             for item in artifacts if isinstance(item, dict)
         ],

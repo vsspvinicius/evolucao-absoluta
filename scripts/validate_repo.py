@@ -55,6 +55,7 @@ required = [
     "scripts/collect_ci_evidence.py", "tests/test_collect_ci_evidence.py", "docs/CI_EVIDENCE_COLLECTION.md",
     ".github/workflows/ci-evidence.yml", "tests/test_ci_evidence_workflow.py", "docs/CI_EVIDENCE_AUTOMATION.md",
     "scripts/verify_artifact_attestation.py", "tests/test_verify_artifact_attestation.py", "docs/CI_EVIDENCE_PROVENANCE.md",
+    "scripts/build_provenance_record.py", "tests/test_build_provenance_record.py", "docs/CI_PROVENANCE_RECORD.md",
     "architecture/improvement_proposals.example.json", "scripts/decision_engine.py",
     "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md",
     "architecture/opportunity_diagnostic.example.json", "scripts/opportunity_engine.py",

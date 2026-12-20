@@ -43,12 +43,18 @@ jobs:
           python scripts/verify_ci_evidence.py
           dist/ci-evidence.json
           --output dist/ci-verification.json
+      - name: Build per-run provenance record
+        run: >-
+          python scripts/build_provenance_record.py
+          dist/ci-evidence.json dist/ci-verification.json
+          --output dist/ci-provenance.json
       - name: Generate signed provenance for evidence reports
         uses: actions/attest@v4
         with:
           subject-path: |
             dist/ci-evidence.json
             dist/ci-verification.json
+            dist/ci-provenance.json
       - name: Verify signed provenance and signer identity
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,6 +62,7 @@ jobs:
           python scripts/verify_artifact_attestation.py
           dist/ci-evidence.json
           dist/ci-verification.json
+          dist/ci-provenance.json
           --repo vsspvinicius/evolucao-absoluta
           --signer-workflow vsspvinicius/evolucao-absoluta/.github/workflows/ci-evidence.yml
           --source-ref refs/heads/main
@@ -67,6 +74,7 @@ jobs:
           path: |
             dist/ci-evidence.json
             dist/ci-verification.json
+            dist/ci-provenance.json
             dist/attestation-verification.json
           if-no-files-found: error
           retention-days: 90

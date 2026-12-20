@@ -34,7 +34,8 @@ class CollectorTests(unittest.TestCase):
         ]
         self.artifacts = [
             {"name": name, "id": index + 10, "expired": False,
-             "workflow_run": {"id": 456}}
+             "workflow_run": {"id": 456},
+             "digest": "sha256:" + format(index + 10, "064x")}
             for index, name in enumerate(sorted(VERIFY.EXPECTED_ARTIFACTS))
         ]
 

@@ -26,7 +26,8 @@ class CIEvidenceVerificationTests(unittest.TestCase):
                 for name in sorted(MODULE.EXPECTED_JOBS)
             ],
             "artifacts": [
-                {"name": name, "id": index + 1, "expired": False, "workflow_run_id": 123}
+                {"name": name, "id": index + 1, "expired": False, "workflow_run_id": 123,
+                 "digest": "sha256:" + format(index + 1, "064x")}
                 for index, name in enumerate(sorted(MODULE.EXPECTED_ARTIFACTS))
             ]
         }
@@ -59,6 +60,16 @@ class CIEvidenceVerificationTests(unittest.TestCase):
 
     def test_rejects_expired_artifact(self):
         self.bundle["artifacts"][0]["expired"] = True
+        with self.assertRaises(ValueError):
+            MODULE.verify_evidence(self.bundle)
+
+    def test_rejects_missing_artifact_digest(self):
+        self.bundle["artifacts"][0].pop("digest")
+        with self.assertRaises(ValueError):
+            MODULE.verify_evidence(self.bundle)
+
+    def test_rejects_malformed_artifact_digest(self):
+        self.bundle["artifacts"][0]["digest"] = "sha256:xyz"
         with self.assertRaises(ValueError):
             MODULE.verify_evidence(self.bundle)
 

@@ -80,6 +80,9 @@ def verify_evidence(bundle):
             raise ValueError(f"Artefato expirado ou estado de expiração desconhecido: {name}")
         if artifact.get("workflow_run_id") != run_id:
             raise ValueError(f"Artefato não pertence à execução declarada: {name}")
+        digest = artifact.get("digest")
+        if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            raise ValueError(f"Digest SHA-256 ausente ou inválido: {name}")
         artifact_names.append(name)
         artifact_ids.append(artifact_id)
     if (len(artifact_names) != len(set(artifact_names))
@@ -98,6 +101,7 @@ def verify_evidence(bundle):
         "successful_jobs": len(job_names),
         "expected_jobs": len(EXPECTED_JOBS),
         "artifacts": len(artifact_names),
+        "artifact_digests_verified": len(artifact_names),
         "limitations": [
             "O verificador valida a estrutura e os estados declarados no pacote; não consulta a API do GitHub.",
             "A origem e a integridade do pacote de evidências precisam ser verificadas separadamente.",

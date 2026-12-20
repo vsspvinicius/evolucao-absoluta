@@ -1,3 +1,13 @@
+## [12.13.5] — Registro de proveniência por execução (implementação)
+
+- Coletor preserva os digests SHA-256 fornecidos pela API REST do GitHub para os ZIPs de artifacts.
+- Verificador rejeita digest ausente ou malformado e contabiliza os digests estruturalmente conferidos.
+- Novo registro por execução vincula commit, workflow run, seis artifacts, IDs, digests e hashes dos relatórios.
+- Workflow gera attestation também para o registro e publica o conjunto completo.
+- O registro não aprova release nem afirma inspeção dos bytes baixados; baseline histórica permanece pendente.
+- Testes offline cobrem digest, vínculo de execução, commit e unicidade.
+- CI e execução ponta a ponta pendentes.
+
 ## [12.13.4] — Proveniência criptográfica das evidências (implementação)
 
 - Workflow de pós-execução agora gera attestations SLSA para os relatórios de evidência e verificação.
