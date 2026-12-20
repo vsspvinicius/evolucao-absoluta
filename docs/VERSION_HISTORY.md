@@ -36,3 +36,5 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V12.7.0 (em validação):** modelo de ameaças, fronteiras de confiança, política operacional e gate determinístico de autorização; integração com runtime real pendente.
 
 - **V12.8.0 (em validação):** gateway de ferramentas fail-closed com confirmação humana vinculada a ação/alvo/escopo, integração do gate ao orquestrador e tratamento explícito de resultado incerto após exceção do executor.
+
+- **V12.9.0 (em validação):** auditoria persistente SQLite encadeada por SHA-256, idempotência obrigatória no gateway, snapshot imutável do payload e verificação de integridade.
