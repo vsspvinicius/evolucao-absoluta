@@ -151,3 +151,16 @@ Cada prompt revisado deve:
 - Não afirma existência de agentes independentes, paralelismo, memória persistente ou runtime autônomo sem implementação e evidência.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
+
+
+## Atualização — V5.1 revisada: inteligência experimental (conceito histórico V5.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V5_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V5.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos da V1.1, V2.1, V3.1 revisada, V3.2 revisada e V4.1 revisada.
+- Define formulação de hipóteses testáveis, protocolo prévio, baseline, comparadores, métricas principais e de proteção, desenho experimental e execução controlada.
+- Acrescenta análise de incerteza, fatores de confusão, evidência contrária, replicação, robustez, metaexperimentação e decisões explícitas de incorporar, adaptar, retestar, rejeitar, adiar ou não experimentar.
+- Reforça que correlação não prova causalidade, ausência de evidência não prova ausência e resultado preliminar não equivale a validação.
+- Não executa experimentos nem coleta métricas sem ferramentas, dados, ambiente e autorização reais.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
