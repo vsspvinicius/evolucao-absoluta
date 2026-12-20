@@ -8,7 +8,8 @@
 5. **Conhecimento:** organiza contexto, decisões, proveniência e validade.
 6. **Governança:** controla permissões, segurança, privacidade e reversibilidade.
 7. **Verificação:** inspeciona requisitos, fatos, lógica, operação e qualidade.
-8. **Metaevolução:** melhora objeto, método e arquitetura.
+8. **Segurança operacional:** classifica a origem dos dados e a natureza da ação; aplica negação por padrão e exige revisão para efeitos externos. O gate determinístico ainda precisa ser conectado a cada runtime/adaptador.
+9. **Metaevolução:** melhora objeto, método e arquitetura.
 
 ## Fluxo
 Missão → Diagnóstico → Investigação → Projeto → Planejamento → Produção → Inspeção → Correção → Reinspeção → Relato → Aprendizado.
