@@ -26,6 +26,7 @@ Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orienta
 
 ## P2 — Consolidação e distribuição
 - [x] Criar núcleo de orquestração com relatório unificado e etapas explícitas; interface interativa, runtime geral e persistência transacional permanecem pendentes.
+- [x] Criar distribuição portátil, lançadores multiplataforma, comandos unificados e guia de instalação.
 - [ ] Versionar esquemas e criar migrações compatíveis.
 - [ ] Releases assinadas ou processo verificável de publicação; âncoras externas quando justificadas.
 - [ ] Decidir licença e política de contribuição.
