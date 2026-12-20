@@ -262,3 +262,7 @@ Cada prompt revisado deve:
 - A matriz V11.0 × V11.1 × V12.0 produz três comparações pareadas e bloqueia elegibilidade para revisão quando encontra regressões ou falhas críticas na V12.0.
 - Elegibilidade não é promoção: aprovação humana explícita e revisão da validade das evidências continuam obrigatórias.
 - Testes de modelo real, pontuação independente e validação comportamental permanecem pendentes.
+
+## V12.1 — Laboratório de Inteligência Comportamental
+
+A etapa adiciona identidade explícita de versão no executor, proteção de retomada contra mistura de prompts, comparabilidade por ambiente e uma matriz de três versões. A matriz calcula comparações pareadas V11.1/V11.0, V12.0/V11.0 e V12.0/V11.1. O gate apenas identifica elegibilidade para revisão humana; não promove prompts. Execução em modelos reais, pontuação independente, concordância entre avaliadores e validação comportamental continuam pendentes.
