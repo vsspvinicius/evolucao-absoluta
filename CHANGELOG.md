@@ -153,3 +153,13 @@
 - Explicitly distinguishes proposed, specified, implemented, tested, confirmed, and consolidated learning states.
 - Historical V3.1 full prompt remains unrecovered; the new artifact is a reconstruction, not a literal original.
 - V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
+
+## Prompt review — V4.1 revisada: arquitetura modular, orquestração e governança (2026-12-20)
+
+- Added reconstructed and improved modular-architecture prompt based on the historical V4.0 concept.
+- Defines layered architecture, module contracts, capability selection, orchestration flow, dependency/conflict management, failure isolation and recovery.
+- Strengthens cross-cutting governance, engineering memory, traceability, regression prevention, versioning, architectural validation and meta-engineering.
+- Separates documentary consistency, structural integrity, technical integration, behavioral validation and operational effectiveness.
+- Historical V4.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
