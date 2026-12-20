@@ -94,6 +94,19 @@ class ExecutionAuditStore:
         with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
+                if event_type == "verified":
+                    started = connection.execute(
+                        "SELECT 1 FROM audit_events WHERE correlation_id=? AND event_type='execution_started' LIMIT 1",
+                        (correlation_id,),
+                    ).fetchone()
+                    already_verified = connection.execute(
+                        "SELECT 1 FROM audit_events WHERE correlation_id=? AND event_type='verified' LIMIT 1",
+                        (correlation_id,),
+                    ).fetchone()
+                    if not started:
+                        raise ValueError("Não é possível verificar uma operação sem execution_started.")
+                    if already_verified:
+                        raise ValueError("Esta operação já possui evento verified.")
                 previous_row = connection.execute(
                     "SELECT event_hash FROM audit_events ORDER BY sequence DESC LIMIT 1"
                 ).fetchone()
