@@ -84,6 +84,24 @@ class OpportunityEngineTests(unittest.TestCase):
         self.assertEqual(result["status"], "REVIEW_REQUIRED")
         self.assertEqual(result["decision_engine_input"]["proposals"], [])
 
+    def test_cli_outputs_are_valid_json_with_real_trailing_newline(self):
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "report.json"
+            proposals = Path(directory) / "proposals.json"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/opportunity_engine.py"),
+                 "--output", str(report), "--proposals-output", str(proposals)],
+                cwd=directory, capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for path in (report, proposals):
+                raw = path.read_bytes()
+                self.assertTrue(raw.endswith(b"\n"))
+                json.loads(raw.decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
