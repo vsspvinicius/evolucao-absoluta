@@ -26,7 +26,7 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(mod.VerificationError): mod.inspect_zip(p)
     def test_rejects_digest_mismatch(self):
         with self.assertRaises(mod.VerificationError):
-            mod.download_and_verify(10, "sha256:" + "0"*64, Path(self.tmp.name)/"out.zip")
+            mod.download_and_verify(10, "sha256:bad, Path(self.tmp.name)/"out.zip")
     def test_rejects_redirect_host(self):
         from urllib.request import Request
         with self.assertRaises(mod.VerificationError):

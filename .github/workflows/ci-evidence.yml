@@ -85,5 +85,6 @@ jobs:
             dist/ci-verification.json
             dist/ci-provenance.json
             dist/attestation-verification.json
+            dist/artifact-digest-verification.json
           if-no-files-found: error
           retention-days: 90
