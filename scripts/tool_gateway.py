@@ -17,8 +17,15 @@ class ToolRegistry:
 
     def __init__(self):
         self._adapters = {}
+        self._frozen = False
+
+    @property
+    def is_frozen(self):
+        return self._frozen
 
     def register(self, action, adapter):
+        if self._frozen:
+            raise RuntimeError("ToolRegistry congelado; não é possível registrar novos adaptadores.")
         if not isinstance(action, str) or not action.strip():
             raise ValueError("action obrigatório.")
         if not callable(adapter):
@@ -26,6 +33,12 @@ class ToolRegistry:
         if action in self._adapters:
             raise ValueError("Ação já registrada: " + action)
         self._adapters[action] = adapter
+
+    def freeze(self):
+        if not self._frozen:
+            self._adapters = MappingProxyType(dict(self._adapters))
+            self._frozen = True
+        return self
 
     def resolve(self, action):
         return self._adapters.get(action)
@@ -89,6 +102,8 @@ def dispatch(
         raise TypeError("request deve ser um objeto.")
     if not isinstance(registry, ToolRegistry):
         return {"status": "REGISTRY_REQUIRED", "execution_performed": False, "reason": "ToolRegistry confiável é obrigatório."}
+    if not registry.is_frozen:
+        return {"status": "REGISTRY_NOT_FROZEN", "execution_performed": False, "reason": "ToolRegistry deve ser congelado antes do despacho."}
     if audit_store is None or not callable(getattr(audit_store, "append", None)):
         return {"status": "AUDIT_REQUIRED", "execution_performed": False, "reason": "Armazenamento de auditoria persistente é obrigatório."}
 
