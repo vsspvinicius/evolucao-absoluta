@@ -48,22 +48,28 @@ def dispatch(
     if policy["decision"] == "REQUIRES_APPROVAL":
         if approval_callback is None:
             return {"status": "APPROVAL_REQUIRED", "execution_performed": False, "reason": policy["reason"]}
-        approved = approval_callback(context)
+        try:
+            approved = approval_callback(context)
+        except Exception as exc:
+            return {"status": "APPROVAL_CHECK_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
         if approved is not True:
             return {"status": "APPROVAL_DENIED", "execution_performed": False, "reason": "Aprovação humana explícita não confirmada."}
 
-    try:
-        result = executor(MappingProxyType({
+    execution_context = MappingProxyType({
             "action": action,
             "target": target,
             "scope": scope,
             "payload": request.get("payload"),
             "source_class": source,
-        }))
+        })
+    try:
+        result = executor(execution_context)
     except Exception as exc:
         return {
-            "status": "EXECUTION_FAILED",
-            "execution_performed": False,
+            "status": "EXECUTION_OUTCOME_UNKNOWN",
+            "execution_started": True,
+            "execution_performed": None,
             "error_type": type(exc).__name__,
+            "reason": "O executor lançou exceção; pode ter ocorrido efeito parcial. Verificar o destino antes de repetir.",
         }
-    return {"status": "EXECUTED", "execution_performed": True, "result": result}
+    return {"status": "EXECUTED", "execution_started": True, "execution_performed": True, "result": result}
