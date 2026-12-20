@@ -54,6 +54,12 @@ class ToolGatewayTests(unittest.TestCase):
         executed = self.calls[-1][1]
         self.assertEqual(executed["payload"]["status"], "ready")
 
+    def test_non_string_payload_keys_are_rejected(self):
+        request = {**self.request, "payload": {1: "ambiguous"}}
+        with self.assertRaises(ValueError):
+            dispatch(request, self.executor, self.approve)
+        self.assertEqual(self.calls, [])
+
     def test_non_json_payload_is_rejected_before_approval_or_execution(self):
         request = {**self.request, "payload": {"unsafe": object()}}
         with self.assertRaises(ValueError):
