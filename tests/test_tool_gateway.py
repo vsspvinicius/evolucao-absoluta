@@ -46,6 +46,10 @@ class ToolGatewayTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.registry.register("another_action", self.executor)
 
+    def test_frozen_registry_adapter_map_cannot_be_mutated(self):
+        with self.assertRaises(TypeError):
+            self.registry._adapters["external_reversible"] = lambda _: None
+
     def test_unfrozen_registry_fails_closed(self):
         registry = ToolRegistry()
         registry.register("external_reversible", self.executor)
