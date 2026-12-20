@@ -1,3 +1,13 @@
+## [12.4.1] — Portable Edition
+
+- Added cross-platform command-line launcher: ea.py, Windows ea.bat and POSIX ea.sh.
+- Added unified commands for version, prompt export, unit tests, repository checks and deterministic mission orchestration.
+- Added a standard-library ZIP builder with exclusions for common secrets, private evaluation packages and local evidence.
+- Expanded installation guide for Windows, macOS, Linux, prompt-only setup, local model endpoints, updates and safety.
+- Added distribution tests and a CI artifact build after repository checks.
+- This is packaging and usability work; it does not change the default V11 prompt or establish behavioral superiority.
+- License remains undecided; no open-source or commercial redistribution grant is claimed.
+
 ## [12.4.0] — Adjudicação independente e cega
 
 - Adicionado fluxo para gerar template apenas com dimensões e falhas críticas discordantes entre dois avaliadores.
