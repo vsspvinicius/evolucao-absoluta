@@ -7,6 +7,7 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Consolidar prompt mestre candidato V12.0 e matriz de rastreabilidade; promoção permanece pendente.
 - [x] Preparar laboratório comparativo V11.0/V11.1/V12.0 com identidade de versão e gate sem promoção automática.
 - [x] Implementar avaliação cega, concordância entre avaliadores e adjudicação por terceiro revisor.
+- [x] Agregar auditorias de arquitetura e rastreabilidade em relatório automático de saúde, com captura de metadados CI e alertas não bloqueantes; aprovação multiplataforma e validação comportamental continuam pendentes.
 - [ ] Executar baterias em ambiente comum e obter avaliação humana independente.
 - [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
 - [ ] Executar bateria comportamental em ambiente autorizado e viável.
