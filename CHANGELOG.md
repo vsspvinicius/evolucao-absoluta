@@ -1,7 +1,8 @@
 ## [12.8.0] — Gateway de ferramentas com aprovação vinculada (em validação)
 
 - Criado gateway fail-closed que aplica a política V12.7 antes de chamar um adaptador.
-- Ações externas/sensíveis exigem callback confiável de confirmação, novo para cada ação e vinculado ao alvo e escopo.
+- Ações externas/sensíveis exigem callback confiável de confirmação, novo para cada ação e vinculado ao alvo, escopo e snapshot imutável do payload.
+- Payload é validado como JSON estrito; alterações concorrentes depois da aprovação não modificam o conteúdo encaminhado ao executor.
 - Booleanos enviados no payload não simulam aprovação humana.
 - O orquestrador agora classifica solicitações de ferramentas: pedidos proibidos bloqueiam a missão e ações sensíveis exigem revisão.
 - Testes cobrem bloqueio de conteúdo externo, ações desconhecidas, aprovação, escopo, despacho único e falhas do adaptador.
