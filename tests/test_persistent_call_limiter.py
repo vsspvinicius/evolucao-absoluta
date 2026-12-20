@@ -59,6 +59,27 @@ class PersistentCallLimiterTests(unittest.TestCase):
         self.assertEqual(sum(token is not None for token in tokens), 3)
         self.assertEqual(limiter.snapshot("adapter:write")["reserved"], 3)
 
+    def test_concurrent_processes_never_exceed_quota(self):
+        import subprocess
+        import sys
+        code = (
+            "import sys; from scripts.persistent_call_limiter import PersistentCallLimiter; "
+            "t=PersistentCallLimiter(sys.argv[1]).reserve('adapter:multi', 2); "
+            "print('YES' if t else 'NO')"
+        )
+        processes = [
+            subprocess.Popen(
+                [sys.executable, "-c", code, str(self.path)],
+                cwd=str(Path(__file__).resolve().parents[1]),
+                stdout=subprocess.PIPE, text=True,
+            )
+            for _ in range(6)
+        ]
+        outcomes = [process.communicate(timeout=20)[0].strip() for process in processes]
+        self.assertEqual(outcomes.count("YES"), 2)
+        self.assertEqual(outcomes.count("NO"), 4)
+        self.assertEqual(PersistentCallLimiter(self.path).snapshot("adapter:multi")["reserved"], 2)
+
     def test_abrupt_process_exit_keeps_reservation_charged(self):
         import os
         import subprocess
