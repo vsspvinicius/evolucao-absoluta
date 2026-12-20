@@ -128,15 +128,24 @@ def dispatch(
 
     if policy["decision"] == "REQUIRES_APPROVAL":
         if approval_callback is None:
-            _audit(audit_store, "approval_required", correlation_id, audit_base)
+            try:
+                _audit(audit_store, "approval_required", correlation_id, audit_base)
+            except Exception as exc:
+                return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
             return {"status": "APPROVAL_REQUIRED", "execution_performed": False, "reason": policy["reason"]}
         try:
             approved = approval_callback(context)
         except Exception as exc:
-            _audit(audit_store, "approval_check_failed", correlation_id, {**audit_base, "error_type": type(exc).__name__})
+            try:
+                _audit(audit_store, "approval_check_failed", correlation_id, {**audit_base, "error_type": type(exc).__name__})
+            except Exception:
+                return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
             return {"status": "APPROVAL_CHECK_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
         if approved is not True:
-            _audit(audit_store, "approval_denied", correlation_id, audit_base)
+            try:
+                _audit(audit_store, "approval_denied", correlation_id, audit_base)
+            except Exception as exc:
+                return {"status": "AUDIT_WRITE_FAILED", "execution_performed": False, "error_type": type(exc).__name__}
             return {"status": "APPROVAL_DENIED", "execution_performed": False, "reason": "Aprovação humana explícita não confirmada."}
         try:
             _audit(audit_store, "approved", correlation_id, audit_base)
