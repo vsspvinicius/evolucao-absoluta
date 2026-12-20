@@ -1,3 +1,11 @@
+## [12.4.0] — Adjudicação independente e cega
+
+- Adicionado fluxo para gerar template apenas com dimensões e falhas críticas discordantes entre dois avaliadores.
+- Terceiro revisor precisa ter identidade distinta, justificar cada decisão e resolver todas as divergências antes da emissão do relatório.
+- Preserva notas e justificativas originais A/B, decisões finais e justificativas de adjudicação sem sobrescrever arquivos.
+- Divergências sobre falhas críticas exigem decisão explícita true/false; não há média automática nem voto por maioria.
+- Relatório permanece cego e não promove prompts; a avaliação real e a validade das decisões humanas continuam pendentes.
+
 ## [12.3.0] — Concordância entre avaliadores
 
 - Adicionado comparador cego de duas avaliações independentes, sem exigir a chave de identidade das versões.
