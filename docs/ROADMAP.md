@@ -8,6 +8,7 @@ Este roadmap deriva da auditoria integral V1–V11.4.0. Prioridades são orienta
 - [x] Implementar pacote cego, chave privada separada e abertura pós-pontuação para avaliação independente.
 - [ ] Executar as três baterias em ambiente comum e obter avaliação humana independente.
 - [x] Implementar métricas cegas de concordância entre avaliadores e relatório de divergências.
+- [x] Implementar adjudicação cega por terceiro revisor com preservação das avaliações originais.
 - [ ] Conduzir avaliação independente real, adjudicar divergências e revisar confiabilidade das notas.
 - [x] Criar matriz inicial de rastreabilidade V1–V11 para as 12 capacidades: princípio, requisito, artefato, teste e estado de evidência. A revisão por fontes primárias históricas permanece aberta.
 - [x] Auditar referências cruzadas entre capacidades, artefatos, cenários e testes unitários; auditoria semântica e revisão por fontes primárias continuam abertas.
