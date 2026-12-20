@@ -179,7 +179,7 @@ def main():
         print(rendered)
         if args.output:
             with Path(args.output).open("x", encoding="utf-8") as stream:
-                stream.write(rendered + "\\n")
+                stream.write(rendered + "\n")
         return 1 if report["status"] == "BLOCKED" else 0
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         print(f"ERRO: {exc}", file=sys.stderr)
