@@ -61,3 +61,4 @@ A exclusão de segredos usa caminhos e extensões conhecidos; revise o pacote an
 ## Licença
 
 O projeto permanece sem licença publicada (`UNLICENSED_PENDING_DECISION`). Não o anuncie como open source nem redistribua comercialmente até a licença ser definida pelo titular. Consulte docs/INSTALLATION.md.
+\n\n### Resiliência V12.11 (em validação)\nLimites cumulativos de chamadas agora podem persistir entre reinicializações; consulte [documentação V12.11](docs/V12_11_RESILIENCE.md). A validação CI desta etapa ainda está pendente.\n
