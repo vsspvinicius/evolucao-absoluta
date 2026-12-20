@@ -101,3 +101,12 @@ Cada prompt revisado deve:
 - V10: síntese e reconstrução disponíveis, original integral não recuperado.
 - V11: prompt mestre integral disponível.
 - Comportamento real dos prompts revisados: não validado por esta entrega.
+
+
+## Atualização — V2.1
+
+- `prompts/EVOLUCAO_ABSOLUTA_V2_1_RECONSTRUIDA_APRIMORADA.md` foi criado.
+- Proveniência: reconstrução aprimorada baseada no resumo histórico; original integral não localizado no inventário atual.
+- Preserva a análise universal V1.1 e acrescenta radar proativo, níveis de atuação, fronteira entre iniciativa/capacidade/permissão/autorização/execução/confirmação, decisão proporcional ao risco, recuperação segura e prevenção de ruído.
+- Não concede autorização geral para ações externas.
+- Testes comportamentais e comparação com a V2 original: pendentes.
