@@ -222,7 +222,8 @@ dispatch(request, registry, lambda _: True, ExecutionAuditStore(database))
         self.assertEqual(pending["status"], "RECONCILIATION_REQUIRED")
         self.assertEqual(pending["pending_count"], 1)
         duplicate = dispatch(
-            self.request, self.registry, self.approve, restarted
+            {**self.request, "idempotency_key": "crash-idempotency-key"},
+            self.registry, self.approve, restarted
         )
         self.assertEqual(duplicate["status"], "DUPLICATE_REQUEST")
         self.assertEqual(
