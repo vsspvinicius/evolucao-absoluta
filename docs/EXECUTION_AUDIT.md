@@ -19,9 +19,11 @@ O banco guarda metadados mínimos e hashes do payload/escopo, não o conteúdo i
 ## Uso
 ```python
 from scripts.execution_audit import ExecutionAuditStore
-from scripts.tool_gateway import dispatch
+from scripts.tool_gateway import dispatch, ToolRegistry
 
 audit = ExecutionAuditStore("runtime/execution-audit.sqlite3")
+registry = ToolRegistry()
+registry.register("send_message", connected_adapter)
 result = dispatch(
     {
         "action": "send_message",
@@ -31,7 +33,7 @@ result = dispatch(
         "payload": {"text": "Reviewed message"},
         "idempotency_key": "message-campaign-2026-0001",
     },
-    executor=connected_adapter,
+    registry=registry,
     approval_callback=trusted_host_confirmation,
     audit_store=audit,
 )
