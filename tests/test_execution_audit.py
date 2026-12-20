@@ -50,6 +50,15 @@ class ExecutionAuditTests(unittest.TestCase):
         self.assertNotEqual(stored, "secret-idempotency-value")
         self.assertEqual(len(stored), 64)
 
+    def test_verified_event_requires_prior_execution_started(self):
+        with self.assertRaises(ValueError):
+            self.store.append("verified", "corr-not-started", {
+                "evidence_reference": "receipts/item.json",
+                "evidence_sha256": "e" * 64,
+                "verification_method": "read-after-write",
+                "verifier": "trusted-runtime",
+            })
+
     def test_verified_event_requires_independent_evidence_metadata(self):
         with self.assertRaises(ValueError):
             self.store.append("verified", "corr-invalid", {"evidence_sha256": "c" * 64})
