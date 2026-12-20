@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 errors = []
 required = [
     "README.md", "CHANGELOG.md", "ea.py", "ea.bat", "ea.sh",
+    "tests/test_release_workflow_contract.py", ".github/workflows/release.yml",
     "scripts/build_distribution.py", "scripts/verify_distribution.py",
     "tests/test_portable_distribution.py", "docs/DISTRIBUTION.md", "docs/PLATFORM_GUIDES.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
