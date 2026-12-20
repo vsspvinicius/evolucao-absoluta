@@ -266,3 +266,7 @@ Cada prompt revisado deve:
 ## V12.1 — Laboratório de Inteligência Comportamental
 
 A etapa adiciona identidade explícita de versão no executor, proteção de retomada contra mistura de prompts, comparabilidade por ambiente e uma matriz de três versões. A matriz calcula comparações pareadas V11.1/V11.0, V12.0/V11.0 e V12.0/V11.1. O gate apenas identifica elegibilidade para revisão humana; não promove prompts. Execução em modelos reais, pontuação independente, concordância entre avaliadores e validação comportamental continuam pendentes.
+
+## V12.2 — Avaliação independente e cega
+
+Adicionados gerador de pacote cego, template de pontuação, chave privada separada e processo de abertura da identidade somente após congelamento das notas. O gerador valida a cobertura de 22 execuções por versão, hashes de evidências e igualdade dos campos de ambiente comparáveis. A chave não é criptografada; o anonimato é operacional e pode ser enfraquecido pelo próprio conteúdo das respostas. A avaliação por pessoas, a concordância entre avaliadores e a validação comportamental real permanecem pendentes.
