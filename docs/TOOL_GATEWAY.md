@@ -29,7 +29,7 @@ result = dispatch(
 )
 ```
 
-O exemplo é ilustrativo; o gateway não fornece adaptadores nem interface de confirmação.
+O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_key` única. Consulte [Auditoria persistente de execução](EXECUTION_AUDIT.md) para o exemplo completo. O gateway não fornece adaptadores nem interface de confirmação.
 
 ## Requisitos do host
 - O callback precisa abrir uma confirmação real e inequívoca para o usuário.
@@ -55,3 +55,8 @@ O exemplo é ilustrativo; o gateway não fornece adaptadores nem interface de co
 - Booleanos fornecidos no payload não simulam confirmação.
 - Falha de executor nunca é relatada como execução bem-sucedida.
 - Testes unitários passam em Windows, macOS e Linux.
+
+
+## Auditoria e idempotência (V12.9)
+
+O despacho falha fechado sem armazenamento persistente de auditoria e chave de idempotência. O payload é validado como JSON, copiado e congelado antes da confirmação. O hash do payload e do escopo é registrado sem armazenar seu conteúdo integral. Reutilizar uma chave retorna `DUPLICATE_REQUEST` sem chamar o executor.
