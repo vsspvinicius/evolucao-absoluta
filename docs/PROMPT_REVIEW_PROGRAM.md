@@ -137,3 +137,17 @@ Cada prompt revisado deve:
 - Não afirma autoalteração persistente nem concede novas permissões; implementação, memória e execução dependem de infraestrutura e autorização reais.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
+
+
+## Atualização — V4.1 revisada: arquitetura modular, orquestração e governança (conceito histórico V4.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V4_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V4.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos da V1.1, V2.1, V3.1 revisada e V3.2 revisada.
+- Define arquitetura em camadas: núcleo de missão, orquestração, capacidades especializadas, governança transversal e evidência/memória de engenharia.
+- Estabelece contrato para cada módulo, seleção mínima de capacidades, fluxo de orquestração, gestão de dependências e conflitos, isolamento de falhas e recuperação.
+- Reforça governança transversal, versionamento, compatibilidade, antirregressão, validação arquitetural e metaengenharia.
+- Distingue arquitetura documental, integridade estrutural, integração técnica, validação comportamental e eficácia operacional.
+- Não afirma existência de agentes independentes, paralelismo, memória persistente ou runtime autônomo sem implementação e evidência.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
