@@ -18,7 +18,8 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Gateway fail-closed inicial com confirmação por ação e escopo.
 - [x] Integração da classificação de segurança ao orquestrador de missões.
 - [x] Armazenamento SQLite de auditoria append-only com cadeia SHA-256, verificação e chave de idempotência no gateway.
-- [x] Registro de adaptadores por ação, sem aceitar executor arbitrário como argumento de despacho.
+- [x] Registro de adaptadores por ação, congelado antes do despacho, sem aceitar executor arbitrário como argumento de despacho.
+- [x] Fila de reconciliação para operações iniciadas e ainda sem evidência independente de verificação.
 - [ ] Adaptadores reais conectados exclusivamente pelo gateway; identidade do aprovador, âncora externa automática e testes de bypass.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
