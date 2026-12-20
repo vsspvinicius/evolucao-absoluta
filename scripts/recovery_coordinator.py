@@ -62,6 +62,9 @@ class RecoveryCoordinator:
                     )
                     results.append({"correlation_id": correlation_id, "state": "CONFIRMED_APPLIED"})
                 elif state == "not_applied":
+                    for field in ("observation_reference", "verification_method", "verifier"):
+                        if not isinstance(observation.get(field), str) or not observation[field].strip():
+                            raise ValueError("Estado not_applied exige referência, método e verificador.")
                     self._audit.append(
                         "reconciled_not_executed", correlation_id,
                         {"observation_reference": str(observation.get("observation_reference", "")),
