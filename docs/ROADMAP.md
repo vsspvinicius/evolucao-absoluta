@@ -9,7 +9,7 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Implementar avaliação cega, concordância entre avaliadores e adjudicação por terceiro revisor.
 - [x] Agregar auditorias de arquitetura e rastreabilidade em relatório automático de saúde, com captura de metadados CI e alertas não bloqueantes.
 - [x] Comparar relatórios de saúde por linha de base explícita, detectando regressões estruturadas e melhorias resolvidas; seleção/autenticação automática de baseline permanece pendente.
-- [ ] Persistir histórico de relatórios CI por commit e integrar comparação com baseline aprovada após confirmar proveniência dos artifacts.
+- [x] Criar verificador estrutural de evidências da matriz CI (seis jobs e seis artifacts vinculados ao mesmo run); coleta/autenticação automática permanece pendente.\n- [ ] Persistir histórico de relatórios CI por commit e integrar comparação com baseline aprovada após confirmar proveniência dos artifacts.
 - [ ] Executar baterias em ambiente comum e obter avaliação humana independente.
 - [ ] Definir contrato operacional do agente e fronteira entre prompt, runtime, ferramentas e memória.
 - [ ] Executar bateria comportamental em ambiente autorizado e viável.

@@ -51,6 +51,7 @@ required = [
     "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
     "scripts/audit_project_health.py", "tests/test_audit_project_health.py",
     "scripts/compare_health_reports.py", "tests/test_compare_health_reports.py",
+    "scripts/verify_ci_evidence.py", "tests/test_verify_ci_evidence.py", "docs/CI_EVIDENCE_VERIFICATION.md",
     "architecture/improvement_proposals.example.json", "scripts/decision_engine.py",
     "tests/test_decision_engine.py", "docs/DECISION_ENGINE.md",
     "architecture/opportunity_diagnostic.example.json", "scripts/opportunity_engine.py",

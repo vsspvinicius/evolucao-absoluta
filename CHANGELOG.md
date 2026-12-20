@@ -1,4 +1,4 @@
-## [12.12.3] — Comparação de regressões de saúde (em validação)
+## [12.13.1] — Verificação estrita de evidências CI (em validação)\n\n- Adicionado verificador independente para pacote de evidências da matriz CI.\n- Exige os seis jobs esperados concluídos com sucesso e os seis artefatos correspondentes vinculados ao mesmo run.\n- Rejeita SHA inválido, execução fora de main/push, job ausente/falho, artefato expirado, duplicado ou de outra execução.\n- Resultado não promove versão nem autentica a origem do pacote; aprovação humana e proveniência criptográfica permanecem separadas.\n\n\n## [12.12.3] — Comparação de regressões de saúde (em validação)
 
 - Adicionado comparador de relatórios estruturados de saúde entre uma linha de base e o estado atual.
 - Detecta novos erros, avisos, arquivos de teste sem rastreabilidade, capacidades sem cenários mapeados e piora do estado global.
