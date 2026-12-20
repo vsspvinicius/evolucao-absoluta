@@ -1,3 +1,11 @@
+## [12.13.6] — Verificação dos bytes dos artifacts (implementação inicial)
+
+- Adicionado verificador para baixar ZIPs, recalcular SHA-256 e comparar com digest da API.
+- Redirecionamentos HTTPS restritos a hosts GitHub de armazenamento; credenciais removidas nos redirects.
+- Inspeção sem extração com limites de tamanho, entradas, razão de compressão, traversal, caminhos absolutos e links simbólicos.
+- Testes offline para digest divergente, host não confiável, traversal e ZIP inválido.
+- Integração com proveniência/attestation e validação CI real ainda pendentes.
+
 ## [12.13.5] — Registro de proveniência por execução (implementação)
 
 - Coletor preserva os digests SHA-256 fornecidos pela API REST do GitHub para os ZIPs de artifacts.

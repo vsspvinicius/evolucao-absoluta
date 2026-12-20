@@ -112,3 +112,12 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [ ] Confirmar execução real de ponta a ponta no GitHub Actions.
 - [ ] Verificar attestation dos ZIPs de distribuição em matriz e estabelecer vínculo com os relatórios de saúde.
 - [ ] Definir política de proteção da branch padrão e revisores autorizados.
+
+
+## V12.13.6 — Verificação dos bytes dos artifacts
+- [x] Implementar download dos seis ZIPs e recálculo SHA-256 contra os digests da API.
+- [x] Restringir redirects HTTPS e remover credenciais dos redirecionamentos.
+- [x] Inspecionar ZIP sem extração, com limites e bloqueio de traversal/symlink.
+- [ ] Integrar relatório ao registro de proveniência e attestation.
+- [ ] Executar testes e validar CI real.
+- [ ] Retomar validação comportamental independente do agente.

@@ -43,6 +43,14 @@ jobs:
           python scripts/verify_ci_evidence.py
           dist/ci-evidence.json
           --output dist/ci-verification.json
+      - name: Download and verify actual artifact ZIP bytes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/verify_artifact_archives.py
+          dist/ci-evidence.json
+          --output-dir dist/artifacts
+          --report dist/artifact-digest-verification.json
       - name: Build per-run provenance record
         run: >-
           python scripts/build_provenance_record.py
@@ -55,6 +63,7 @@ jobs:
             dist/ci-evidence.json
             dist/ci-verification.json
             dist/ci-provenance.json
+            dist/artifact-digest-verification.json
       - name: Verify signed provenance and signer identity
         env:
           GH_TOKEN: ${{ github.token }}

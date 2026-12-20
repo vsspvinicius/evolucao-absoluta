@@ -41,12 +41,12 @@ class CIEvidenceWorkflowContractTests(unittest.TestCase):
     def test_collects_verifies_attests_and_uploads_reports(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         for required in (
-            "scripts/collect_ci_evidence.py",
+            "scripts/collect_ci_evidence.py", "scripts/verify_artifact_archives.py",
             "scripts/verify_ci_evidence.py",
             "scripts/verify_artifact_attestation.py",
             "actions/attest@v4",
             "dist/ci-evidence.json",
-            "dist/ci-verification.json",
+            "dist/ci-verification.json", "dist/artifact-digest-verification.json",
             "dist/attestation-verification.json",
             "actions/upload-artifact@v4",
             "if-no-files-found: error",

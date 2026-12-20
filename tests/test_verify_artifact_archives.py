@@ -1,0 +1,38 @@
+"""Tests for archive digest and ZIP safety verification."""
+import hashlib, importlib.util, tempfile, unittest, zipfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("archives", ROOT / "scripts/verify_artifact_archives.py")
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+
+class ArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.good = Path(self.tmp.name) / "good.zip"
+        with zipfile.ZipFile(self.good, "w", zipfile.ZIP_DEFLATED) as z: z.writestr("docs/readme.txt", "safe")
+    def tearDown(self): self.tmp.cleanup()
+    def test_valid_zip(self):
+        self.assertEqual(mod.inspect_zip(self.good), (1, 4))
+    def test_rejects_traversal(self):
+        p = Path(self.tmp.name) / "bad.zip"
+        with zipfile.ZipFile(p, "w") as z: z.writestr("../escape", "x")
+        with self.assertRaises(mod.VerificationError): mod.inspect_zip(p)
+    def test_rejects_absolute_path(self):
+        p = Path(self.tmp.name) / "abs.zip"
+        with zipfile.ZipFile(p, "w") as z: z.writestr("/rooted", "x")
+        with self.assertRaises(mod.VerificationError): mod.inspect_zip(p)
+    def test_rejects_malformed_zip(self):
+        p = Path(self.tmp.name) / "bad.zip"; p.write_bytes(b"not zip")
+        with self.assertRaises(mod.VerificationError): mod.inspect_zip(p)
+    def test_rejects_digest_mismatch(self):
+        with self.assertRaises(mod.VerificationError):
+            mod.download_and_verify(10, "sha256:" + "0"*64, Path(self.tmp.name)/"out.zip")
+    def test_rejects_redirect_host(self):
+        from urllib.request import Request
+        with self.assertRaises(mod.VerificationError):
+            mod.SafeRedirect().redirect_request(Request("https://api.github.com/x"), None, 302, "Found", {}, "https://evil.example/x")
+    def test_requires_six_artifacts(self):
+        b={"repository":mod.REPOSITORY,"run":{"id":2,"status":"completed","conclusion":"success"},"artifacts":[]}
+        with self.assertRaises(mod.VerificationError): mod.verify_bundle(b, self.tmp.name)
+
+if __name__ == "__main__": unittest.main()
