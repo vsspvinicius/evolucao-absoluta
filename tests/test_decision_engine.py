@@ -68,6 +68,22 @@ class DecisionEngineTests(unittest.TestCase):
         data["proposals"] = data["proposals"] * 5
         self.assertEqual(ENGINE.evaluate(data)["status"], "BLOCKED")
 
+    def test_cli_output_is_valid_json_with_real_trailing_newline(self):
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "decision.json"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/decision_engine.py"),
+                 "--output", str(output)],
+                cwd=directory, capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            raw = output.read_bytes()
+            self.assertTrue(raw.endswith(b"\n"))
+            json.loads(raw.decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
