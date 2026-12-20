@@ -105,7 +105,7 @@ class ExecutionAuditStore:
         with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
-                if event_type in {"verified", "reconciled_not_executed", "reconciliation_unknown", "reconciliation_failed"}:
+                if (event_type in {"reconciled_not_executed", "reconciliation_unknown", "reconciliation_failed"}\n                        or (event_type == "verified" and isinstance(payload, dict) and payload.get("reconciled") is True)):
                     if not isinstance(lease_claim, dict):
                         raise PermissionError("Evento de reconciliação exige lease/fencing claim.")
                     lease = connection.execute(
