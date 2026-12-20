@@ -165,6 +165,70 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
         self.assertEqual(self.calls, [])
 
+    def test_failure_to_persist_execution_started_prevents_adapter_call(self):
+        class FailsAtExecutionStart:
+            def __init__(self, delegate):
+                self.delegate = delegate
+            def append(self, event_type, *args, **kwargs):
+                if event_type == "execution_started":
+                    raise OSError("simulated database write failure")
+                return self.delegate.append(event_type, *args, **kwargs)
+        result = dispatch(
+            self.request, self.registry, self.approve,
+            FailsAtExecutionStart(self.audit),
+        )
+        self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
+        self.assertEqual(
+            sum(1 for call in self.calls if call[0] == "execute"), 0
+        )
+        self.assertEqual(self.audit.unresolved_executions()["status"], "CLEAN")
+
+    def test_abrupt_process_exit_after_execution_start_is_recoverable_and_not_retried(self):
+        import subprocess
+        import sys
+        marker_path = Path(self.temp.name) / "effect.marker"
+        database_path = self.audit.path
+        code = """
+import os, sys
+from pathlib import Path
+from scripts.execution_audit import ExecutionAuditStore
+from scripts.tool_gateway import ToolRegistry, dispatch
+database, marker = sys.argv[1], sys.argv[2]
+def effect(context):
+    Path(marker).write_text("effect-started", encoding="utf-8")
+    os._exit(73)
+registry = ToolRegistry()
+registry.register("external_reversible", effect)
+registry.freeze()
+request = {
+    "action": "external_reversible",
+    "source_class": "user_authorized_instruction",
+    "target": "test-service/item/42",
+    "scope": "update only item 42",
+    "payload": {"status": "ready"},
+    "idempotency_key": "crash-idempotency-key",
+}
+dispatch(request, registry, lambda _: True, ExecutionAuditStore(database))
+"""
+        completed = subprocess.run(
+            [sys.executable, "-c", code, str(database_path), str(marker_path)],
+            cwd=str(Path(__file__).resolve().parents[1]),
+            timeout=20, check=False,
+        )
+        self.assertEqual(completed.returncode, 73)
+        self.assertTrue(marker_path.exists())
+        restarted = ExecutionAuditStore(database_path)
+        pending = restarted.unresolved_executions()
+        self.assertEqual(pending["status"], "RECONCILIATION_REQUIRED")
+        self.assertEqual(pending["pending_count"], 1)
+        duplicate = dispatch(
+            self.request, self.registry, self.approve, restarted
+        )
+        self.assertEqual(duplicate["status"], "DUPLICATE_REQUEST")
+        self.assertEqual(
+            sum(1 for call in self.calls if call[0] == "execute"), 0
+        )
+
     def test_audit_chain_is_clean_after_dispatch(self):
         dispatch(self.request, self.registry, self.approve, self.audit)
         self.assertEqual(self.audit.verify()["status"], "CLEAN")
