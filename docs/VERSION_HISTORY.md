@@ -30,3 +30,4 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V12.3.0:** métricas de concordância entre avaliadores, incluindo kappa ponderado e divergências por dimensão.
 - **V12.4.0:** adjudicação cega por terceiro revisor, preservando avaliações originais.
 - **V12.4.1:** distribuição portátil, lançadores multiplataforma, CLI unificada, construção de ZIP, documentação de instalação e guias de plataforma.
+- **V12.5.0:** geração e verificação independente de SHA-256 para distribuição portátil; CI publica ZIP e checksum juntos. O checksum não autentica sozinho a origem do pacote.
