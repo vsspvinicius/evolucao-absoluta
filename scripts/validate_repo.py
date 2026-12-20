@@ -12,7 +12,7 @@ required = [
     "scripts/security_policy.py", "tests/test_security_policy.py", "docs/THREAT_MODEL.md", "docs/SECURITY_POLICY.md",
     "scripts/tool_gateway.py", "tests/test_tool_gateway.py", "docs/TOOL_GATEWAY.md",
     "scripts/adapter_contract.py", "tests/test_adapter_contract.py", "docs/ADAPTER_CONTRACT.md",
-    "scripts/adapter_runtime.py", "tests/test_adapter_runtime.py", "docs/ADAPTER_RUNTIME.md",
+    "scripts/adapter_runtime.py", "tests/test_adapter_runtime.py", "docs/ADAPTER_RUNTIME.md",\n    "scripts/persistent_call_limiter.py", "tests/test_persistent_call_limiter.py",
     "scripts/recovery_coordinator.py", "tests/test_recovery_coordinator.py", "docs/RECOVERY_COORDINATOR.md",
     "scripts/execution_audit.py", "tests/test_execution_audit.py", "tests/test_cli_audit.py", "docs/EXECUTION_AUDIT.md",
     "scripts/build_distribution.py", "scripts/verify_distribution.py",
