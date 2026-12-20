@@ -1,6 +1,7 @@
 """Tests for conservative recovery/reconciliation; no retry is ever dispatched."""
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from scripts.adapter_contract import VerificationEvidence
@@ -120,7 +121,7 @@ class RecoveryCoordinatorTests(unittest.TestCase):
 
     def test_tampered_ledger_blocks_recovery(self):
         import sqlite3
-        with sqlite3.connect(self.audit.path) as conn:
+        with closing(sqlite3.connect(self.audit.path)) as conn:
             conn.execute("DROP TRIGGER audit_events_no_update")
             conn.execute("UPDATE audit_events SET payload_json='{}' WHERE sequence=1")
         called = []
