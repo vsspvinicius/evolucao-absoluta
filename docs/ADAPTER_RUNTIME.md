@@ -26,3 +26,15 @@ O campo timeout ainda é declarativo: não existe isolamento/terminação garant
 
 ## Escopo
 Os testes usam adaptadores simulados e banco SQLite temporário. Não foi conectado serviço externo real, nem realizada transação, envio, publicação ou alteração de dados.
+
+
+## Limites persistentes — V12.11 inicial
+
+O runtime usa `PersistentCallLimiter` no mesmo banco SQLite da auditoria. O limite declarado por adaptador/ação é reservado de forma transacional antes do despacho e permanece após recriar o runtime.
+
+- Despacho que não chegou a `execution_started`: a reserva é liberada.
+- Despacho que iniciou execução: a reserva é convertida em consumo persistente.
+- Processo encerrado abruptamente com reserva em aberto: a reserva continua ocupando capacidade. Isso é deliberadamente conservador; não há liberação automática porque não é possível provar que o efeito externo não começou.
+- Duas instâncias disputando a mesma quota usam `BEGIN IMMEDIATE`; a capacidade não pode ser excedida pela concorrência local ao mesmo arquivo SQLite.
+
+A quota é um limite cumulativo persistido por `adapter_id:action`, não uma taxa por minuto e não substitui rate limiting do serviço externo. Reservas órfãs podem reduzir disponibilidade e exigem reconciliação administrativa segura; não devem ser removidas automaticamente.
