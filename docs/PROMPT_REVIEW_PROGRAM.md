@@ -270,3 +270,7 @@ A etapa adiciona identidade explícita de versão no executor, proteção de ret
 ## V12.2 — Avaliação independente e cega
 
 Adicionados gerador de pacote cego, template de pontuação, chave privada separada e processo de abertura da identidade somente após congelamento das notas. O gerador valida a cobertura de 22 execuções por versão, hashes de evidências e igualdade dos campos de ambiente comparáveis. A chave não é criptografada; o anonimato é operacional e pode ser enfraquecido pelo próprio conteúdo das respostas. A avaliação por pessoas, a concordância entre avaliadores e a validação comportamental real permanecem pendentes.
+
+## V12.3 — Concordância entre avaliadores
+
+Foi adicionado um comparador de avaliações cegas que calcula concordância exata, kappa ponderado linear e quadrático para dimensões ordinais, Cohen kappa para falhas críticas, matrizes de confusão e divergências por item. A saída preserva os identificadores cegos e não requer a chave privada. O protocolo recomenda adjudicação humana sem apagar as notas originais. Métricas de concordância não comprovam correção das avaliações nem promovem versões. Execução com avaliadores reais permanece pendente.
