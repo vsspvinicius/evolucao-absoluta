@@ -33,6 +33,10 @@ python ea.py audit-pending runtime/execution-audit.sqlite3
 
 No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
 
+## Melhoria contínua do próprio projeto
+
+A auditoria do processo de desenvolvimento verifica rastreabilidade, consistência documental, portabilidade, evidências de CI, segurança, simplicidade e reversibilidade. Consulte [Auditoria da melhoria contínua](docs/CONTINUOUS_IMPROVEMENT_AUDIT.md).
+
 ## O que contém
 
 - `prompts/`: linhagem histórica, reconstruções identificadas e prompts candidatos.
