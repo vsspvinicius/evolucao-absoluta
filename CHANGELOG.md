@@ -1,3 +1,14 @@
+## [12.12.2] — Auditoria automática da saúde do repositório (em validação)
+
+- Adicionado \`scripts/audit_project_health.py\`, agregando as auditorias existentes de arquitetura e rastreabilidade.
+- O relatório identifica testes sem associação declarada à matriz, capacidades sem mapeamento de cenários, divergências básicas entre manifesto/README e metadados do job CI.
+- Integrado à matriz CI multiplataforma; cada job publica o relatório junto do pacote portátil e checksum.
+- Adicionada política de concorrência para cancelar execuções obsoletas da mesma referência e reduzir a fila de CI.
+- Corrigida a gravação de quebra de linha nos arquivos JSON produzidos por opportunity_engine e decision_engine; testes CLI verificam JSON válido e newline real.
+- Avisos de mapeamento/documentação não bloqueiam CI; bloqueios estruturais objetivos continuam falhando.
+- Limitação: relatório agregado não comprova cobertura efetiva, qualidade comportamental, aprovação de todos os jobs nem aprendizagem autônoma. A etapa aguarda CI.
+
+
 ## [12.10.0] — Runtime de adaptadores e verificação independente (em validação)
 
 - Adicionado contrato tipado de adaptadores com identidade, capacidades, risco, permissões, reversibilidade, timeout declarado, idempotência, limite de chamadas, rollback e formato de evidência.
