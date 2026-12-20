@@ -11,6 +11,7 @@ import sqlite3
 import argparse
 import sys
 import re
+import uuid
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,6 +62,16 @@ class ExecutionAuditStore:
                 CREATE TRIGGER IF NOT EXISTS audit_events_no_delete
                     BEFORE DELETE ON audit_events
                     BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+                CREATE TABLE IF NOT EXISTS recovery_leases (
+                    correlation_id TEXT PRIMARY KEY,
+                    owner_id TEXT NOT NULL,
+                    fencing_token INTEGER NOT NULL,
+                    lease_until_epoch REAL NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS recovery_fencing_counters (
+                    correlation_id TEXT PRIMARY KEY,
+                    last_token INTEGER NOT NULL
+                );
             """)
 
     def _connect(self):
@@ -68,7 +79,7 @@ class ExecutionAuditStore:
         connection.row_factory = sqlite3.Row
         return connection
 
-    def append(self, event_type, correlation_id, payload, idempotency_key=None):
+    def append(self, event_type, correlation_id, payload, idempotency_key=None, lease_claim=None):
         if not isinstance(event_type, str) or not event_type.strip():
             raise ValueError("event_type obrigatório.")
         if not isinstance(correlation_id, str) or not correlation_id.strip():
@@ -94,6 +105,18 @@ class ExecutionAuditStore:
         with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             try:
+                if event_type in {"verified", "reconciled_not_executed", "reconciliation_unknown", "reconciliation_failed"}:
+                    if not isinstance(lease_claim, dict):
+                        raise PermissionError("Evento de reconciliação exige lease/fencing claim.")
+                    lease = connection.execute(
+                        "SELECT owner_id, fencing_token, lease_until_epoch FROM recovery_leases WHERE correlation_id=?",
+                        (correlation_id,),
+                    ).fetchone()
+                    import time
+                    if (lease is None or lease["owner_id"] != lease_claim.get("owner_id")
+                            or lease["fencing_token"] != lease_claim.get("fencing_token")
+                            or lease["lease_until_epoch"] <= time.time()):
+                        raise PermissionError("Lease expirado ou fencing token obsoleto; evento recusado.")
                 if event_type == "verified":
                     started = connection.execute(
                         "SELECT 1 FROM audit_events WHERE correlation_id=? AND event_type='execution_started' LIMIT 1",
@@ -138,6 +161,76 @@ class ExecutionAuditStore:
                 connection.rollback()
                 raise
         return {"sequence": sequence, "event_id": event_id, "event_hash": event_hash}
+
+    def claim_reconciliation(self, correlation_id, owner_id=None, lease_seconds=60):
+        """Atomically claim one pending reconciliation and issue a monotonic fencing token."""
+        import time
+        if not isinstance(correlation_id, str) or not correlation_id.strip():
+            raise ValueError("correlation_id obrigatório.")
+        if isinstance(lease_seconds, bool) or not isinstance(lease_seconds, (int, float)) or lease_seconds <= 0:
+            raise ValueError("lease_seconds deve ser positivo.")
+        owner_id = owner_id or uuid.uuid4().hex
+        if not isinstance(owner_id, str) or not owner_id.strip():
+            raise ValueError("owner_id inválido.")
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                current = connection.execute(
+                    "SELECT owner_id, fencing_token, lease_until_epoch FROM recovery_leases WHERE correlation_id=?",
+                    (correlation_id,),
+                ).fetchone()
+                now = time.time()
+                if current is not None and current["lease_until_epoch"] > now:
+                    connection.rollback()
+                    return None
+                counter = connection.execute(
+                    "SELECT last_token FROM recovery_fencing_counters WHERE correlation_id=?",
+                    (correlation_id,),
+                ).fetchone()
+                token = (counter["last_token"] if counter else 0) + 1
+                connection.execute(
+                    "INSERT INTO recovery_fencing_counters(correlation_id,last_token) VALUES (?,?) "
+                    "ON CONFLICT(correlation_id) DO UPDATE SET last_token=excluded.last_token",
+                    (correlation_id, token),
+                )
+                connection.execute(
+                    "INSERT INTO recovery_leases(correlation_id,owner_id,fencing_token,lease_until_epoch) "
+                    "VALUES (?,?,?,?) ON CONFLICT(correlation_id) DO UPDATE SET "
+                    "owner_id=excluded.owner_id,fencing_token=excluded.fencing_token,lease_until_epoch=excluded.lease_until_epoch",
+                    (correlation_id, owner_id, token, now + float(lease_seconds)),
+                )
+                connection.commit()
+                return {"correlation_id": correlation_id, "owner_id": owner_id, "fencing_token": token}
+            except Exception:
+                connection.rollback()
+                raise
+
+    def renew_reconciliation_lease(self, claim, lease_seconds=60):
+        import time
+        if not isinstance(claim, dict):
+            return False
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            cursor = connection.execute(
+                "UPDATE recovery_leases SET lease_until_epoch=? WHERE correlation_id=? "
+                "AND owner_id=? AND fencing_token=? AND lease_until_epoch>?",
+                (time.time() + float(lease_seconds), claim.get("correlation_id"),
+                 claim.get("owner_id"), claim.get("fencing_token"), time.time()),
+            )
+            connection.commit()
+            return cursor.rowcount == 1
+
+    def release_reconciliation_lease(self, claim):
+        if not isinstance(claim, dict):
+            return False
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            cursor = connection.execute(
+                "DELETE FROM recovery_leases WHERE correlation_id=? AND owner_id=? AND fencing_token=?",
+                (claim.get("correlation_id"), claim.get("owner_id"), claim.get("fencing_token")),
+            )
+            connection.commit()
+            return cursor.rowcount == 1
 
     def unresolved_executions(self):
         """List dispatched operations without an independently recorded verification event."""
