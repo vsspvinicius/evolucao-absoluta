@@ -40,3 +40,6 @@ Este histórico é um resumo, não substitui prompts integrais de versões anter
 - **V12.9.0 (em validação):** auditoria persistente SQLite encadeada por SHA-256, idempotência obrigatória no gateway, snapshot imutável do payload e verificação de integridade.
 
 - **V12.9.1 (em validação):** endurecimento do gateway com registro de adaptadores congelado, auditoria SQLite, idempotência, payload imutável e fila de reconciliação para operações sem evento de verificação independente.
+
+
+- **V12.10.0 (em validação):** contratos tipados e registro de capacidades de adaptadores, runtime integrado ao gateway, limites de chamada no processo e verificação independente de evidência via validador confiável do host. Integração externa real, imposição de timeout e validação CI ainda pendentes.
