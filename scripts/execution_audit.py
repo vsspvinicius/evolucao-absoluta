@@ -141,6 +141,9 @@ class ExecutionAuditStore:
 
     def unresolved_executions(self):
         """List dispatched operations without an independently recorded verification event."""
+        integrity_report = self.verify()
+        if integrity_report["status"] != "CLEAN":
+            return {"status": "BLOCKED", "pending_count": None, "items": [], "integrity_issues": integrity_report["issues"]}
         with closing(self._connect()) as connection:
             rows = connection.execute(
                 "SELECT correlation_id, event_type, payload_json, sequence FROM audit_events ORDER BY sequence"
@@ -159,7 +162,8 @@ class ExecutionAuditStore:
                 state["last_state"] = "OUTCOME_UNKNOWN"
             elif row["event_type"] == "verified":
                 valid_evidence = (
-                    isinstance(payload.get("evidence_reference"), str) and bool(payload["evidence_reference"].strip())
+                    isinstance(payload, dict)
+                    and isinstance(payload.get("evidence_reference"), str) and bool(payload["evidence_reference"].strip())
                     and isinstance(payload.get("evidence_sha256"), str) and bool(HEX64.fullmatch(payload["evidence_sha256"]))
                     and isinstance(payload.get("verification_method"), str) and bool(payload["verification_method"].strip())
                     and isinstance(payload.get("verifier"), str) and bool(payload["verifier"].strip())
