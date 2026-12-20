@@ -77,6 +77,7 @@ class ExecutionAuditTests(unittest.TestCase):
             connection.execute("DROP TRIGGER audit_events_no_update")
             connection.execute("UPDATE audit_events SET payload_json='{}' WHERE sequence=1")
         self.assertEqual(self.store.verify()["status"], "BLOCKED")
+        self.assertEqual(self.store.unresolved_executions()["status"], "BLOCKED")
 
 
 if __name__ == "__main__":
