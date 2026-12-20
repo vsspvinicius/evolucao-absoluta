@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,6 +57,7 @@ class TraceabilityAuditTests(unittest.TestCase):
         tmp, root = self.make_repo(mutate)
         with tmp: self.assertFalse(audit(root)["ok"])
 
+    @unittest.skipIf(os.name == "nt", "criação de symlink pode exigir privilégio no Windows")
     def test_artifact_symlink_escape_detected(self):
         def mutate(root, trace):
             outside = root.parent / "outside-prompt.md"
