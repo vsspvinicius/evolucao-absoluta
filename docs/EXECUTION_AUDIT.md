@@ -61,4 +61,4 @@ Uma chave repetida retorna `DUPLICATE_REQUEST` e não inicia outro despacho. Se 
 - O banco local não autentica o usuário que aprovou a operação.
 - A cadeia não é assinatura digital, WORM storage nem prova independente de execução.
 - Para confiança mais forte, preserve uma âncora em outro ambiente protegido, fora da máquina que executa o agente.
-- A evidência `executed` significa que o adaptador retornou e o retorno foi registrado; não prova, por si só, que o serviço externo produziu o efeito esperado. A confirmação exige leitura/reconciliação independente do destino.
+- A evidência `executed` significa que o adaptador retornou e o retorno foi registrado; não prova, por si só, que o serviço externo produziu o efeito esperado. A operação permanece na fila `audit-pending` até o host registrar um evento `verified` com evidência independente da leitura do destino. O ledger não produz essa verificação sozinho.
