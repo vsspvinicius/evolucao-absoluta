@@ -28,7 +28,7 @@ python ea.py check
 python ea.py mission
 ~~~
 
-No Windows, também há ea.bat; no macOS/Linux, ea.sh.
+No Windows, também há ea.bat; no macOS/Linux, execute sh ea.sh.
 
 ## O que contém
 
