@@ -1,3 +1,13 @@
+## Prompt review — V7.1 revisada: orquestração inteligente de ferramentas (2026-12-20)
+
+- Added a reconstructed and improved tool-orchestration prompt based on the historical V7.0 concept.
+- Defines mission diagnosis, proportional tool selection, capability contracts, dependency planning, preflight checks, authorization boundaries, untrusted-content handling, budgets, idempotency, state management, failure recovery, result verification, multi-system coordination, observability and resumability.
+- Adds safeguards for unknown outcomes, non-idempotent retries, partial effects, compensation and irreversible operations.
+- Maps the method to existing V11.8.0 execution planning, V11.9.0 recovery monitoring and V12.0.0 orchestration engines while explicitly preserving their implementation limits.
+- Adds 20 behavioral test scenarios and acceptance dimensions.
+- Historical V7.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
 ## Prompt review — V6.1 revisada: memória e aprendizagem contínua (2026-12-20)
 
 - Added a reconstructed and improved memory and continuous-learning prompt based on the historical V6.0 concept.
