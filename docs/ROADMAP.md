@@ -21,7 +21,11 @@ Este roadmap deriva da auditoria V1–V12.7. Prioridades devem ser reavaliadas q
 - [x] Registro de adaptadores por ação, congelado antes do despacho, sem aceitar executor arbitrário como argumento de despacho.
 - [x] Fila de reconciliação para operações iniciadas e ainda sem evidência independente de verificação.
 - [x] Validação estrutural obrigatória do evento `verified` e geração de digest sobre o snapshot exato do payload aprovado.
-- [ ] Adaptadores reais conectados exclusivamente pelo gateway; identidade do aprovador, âncora externa automática e testes de bypass.
+- [x] Contrato tipado e registro congelado de adaptadores com capacidades e permissões declaradas.
+- [x] Runtime de adaptadores integrado ao gateway, com verificação independente e validador de evidência confiável do host.
+- [ ] Adaptadores reais conectados exclusivamente pelo runtime; identidade do aprovador, âncora externa automática e testes de bypass.
+- [ ] Imposição de timeout por isolamento de processo e limites persistentes de chamadas.
+- [ ] Reconciliação automática somente por consulta independente do estado externo; sem repetição de operações incertas.
 - [ ] Telemetria de qualidade, custo, latência, falhas, retries, recuperação e resultados.
 - [ ] Testes de integração e falha para adaptadores de plataforma.
 
