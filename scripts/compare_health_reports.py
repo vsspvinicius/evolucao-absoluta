@@ -1,23 +1,41 @@
 #!/usr/bin/env python3
-"""Compare two repository-health reports and identify evidence-backed regressions."""
+"""Compare compatible repository-health reports and identify structured regressions."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
+SUPPORTED_SCHEMA = "1.0"
+
 
 def _items(report, key):
     value = report.get(key, [])
-    if not isinstance(value, list):
-        raise ValueError(f"Campo {key!r} deve ser uma lista.")
-    return {str(item) for item in value}
+    if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+        raise ValueError(f"Campo {key!r} deve ser uma lista de strings.")
+    return set(value)
+
+
+def _validate_report(report, label):
+    if not isinstance(report, dict):
+        raise ValueError(f"{label}: relatório deve ser um objeto JSON.")
+    schema = report.get("schema_version")
+    if schema != SUPPORTED_SCHEMA:
+        raise ValueError(f"{label}: schema_version incompatível ou ausente: {schema!r}.")
+    state = report.get("repository_health")
+    if state not in {"CLEAN", "REVIEW_REQUIRED", "BLOCKED"}:
+        raise ValueError(f"{label}: repository_health inválido ou ausente.")
+    evidence = report.get("ci_evidence", {})
+    if not isinstance(evidence, dict):
+        raise ValueError(f"{label}: ci_evidence deve ser um objeto.")
+    for field in ("errors", "warnings", "unmapped_test_files",
+                  "capabilities_without_behavioral_case_mapping"):
+        _items(report, field)
 
 
 def compare_reports(baseline, current):
-    if not isinstance(baseline, dict) or not isinstance(current, dict):
-        raise ValueError("Os relatórios devem ser objetos JSON.")
-    regressions = []
-    improvements = []
+    _validate_report(baseline, "baseline")
+    _validate_report(current, "current")
+    regressions, improvements = [], []
     for key, label in (
         ("errors", "erro"),
         ("warnings", "aviso"),
@@ -30,30 +48,27 @@ def compare_reports(baseline, current):
         improvements.extend({"type": key, "item": item, "description": f"Resolvido {label}: {item}"}
                             for item in sorted(before - after))
 
-    old_state = baseline.get("repository_health", "UNKNOWN")
-    new_state = current.get("repository_health", "UNKNOWN")
+    old_state, new_state = baseline["repository_health"], current["repository_health"]
     rank = {"CLEAN": 0, "REVIEW_REQUIRED": 1, "BLOCKED": 2}
-    if old_state in rank and new_state in rank and rank[new_state] > rank[old_state]:
-        regressions.append({
-            "type": "repository_health",
-            "item": f"{old_state}->{new_state}",
-            "description": f"Estado global piorou de {old_state} para {new_state}."
-        })
-    if old_state in rank and new_state in rank and rank[new_state] < rank[old_state]:
-        improvements.append({
-            "type": "repository_health",
-            "item": f"{old_state}->{new_state}",
-            "description": f"Estado global melhorou de {old_state} para {new_state}."
-        })
+    if rank[new_state] > rank[old_state]:
+        regressions.append({"type": "repository_health", "item": f"{old_state}->{new_state}",
+                            "description": f"Estado global piorou de {old_state} para {new_state}."})
+    if rank[new_state] < rank[old_state]:
+        improvements.append({"type": "repository_health", "item": f"{old_state}->{new_state}",
+                             "description": f"Estado global melhorou de {old_state} para {new_state}."})
 
-    old_version = baseline.get("version")
-    new_version = current.get("version")
+    base_ci, current_ci = baseline.get("ci_evidence", {}), current.get("ci_evidence", {})
+    base_sha, current_sha = base_ci.get("commit_sha"), current_ci.get("commit_sha")
+    evidence_complete = all(isinstance(x, str) and x for x in (base_sha, current_sha))
     return {
-        "schema_version": "1.0",
-        "baseline_version": old_version,
-        "current_version": new_version,
-        "baseline_commit": baseline.get("ci_evidence", {}).get("commit_sha"),
-        "current_commit": current.get("ci_evidence", {}).get("commit_sha"),
+        "schema_version": SUPPORTED_SCHEMA,
+        "baseline_version": baseline.get("version"),
+        "current_version": current.get("version"),
+        "baseline_commit": base_sha,
+        "current_commit": current_sha,
+        "baseline_run_id": base_ci.get("run_id"),
+        "current_run_id": current_ci.get("run_id"),
+        "identity_confidence": "COMMIT_IDENTIFIED" if evidence_complete else "LOCAL_OR_INCOMPLETE",
         "regression_count": len(regressions),
         "improvement_count": len(improvements),
         "status": "REGRESSION_DETECTED" if regressions else "NO_NEW_REGRESSIONS_DETECTED",
@@ -61,9 +76,10 @@ def compare_reports(baseline, current):
         "improvements": improvements,
         "limitations": [
             "A comparação só detecta diferenças nos campos estruturados listados; não avalia qualidade do código nem cobertura real.",
-            "Relatórios devem ser produzidos pelo mesmo schema e critérios para comparação válida.",
+            "Schemas diferentes ou ausentes são rejeitados; migrações entre schemas exigem conversão explícita.",
+            "Commit identificado não significa CI aprovada; run_id é metadado, não verificação de conclusão.",
             "Ausência de regressões detectadas não equivale a aprovação comportamental ou ausência de defeitos.",
-            "O relatório atual não é autenticado; use artefatos CI confiáveis e attestations para estabelecer proveniência."
+            "O comparador não autentica os relatórios nem escolhe uma baseline aprovada."
         ]
     }
 
