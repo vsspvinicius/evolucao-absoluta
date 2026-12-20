@@ -32,7 +32,7 @@ result = dispatch(
 )
 ```
 
-O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_key` única. Consulte [Auditoria persistente de execução](EXECUTION_AUDIT.md) para o exemplo completo. O gateway não fornece adaptadores nem interface de confirmação.
+O gateway exige também um `ExecutionAuditStore` persistente e uma `idempotency_key` única. O host deve criar e congelar o `ToolRegistry` antes do uso. Consulte [Auditoria persistente de execução](EXECUTION_AUDIT.md) para o exemplo completo. O gateway não fornece adaptadores nem interface de confirmação.
 
 ## Requisitos do host
 - O callback precisa abrir uma confirmação real e inequívoca para o usuário.
