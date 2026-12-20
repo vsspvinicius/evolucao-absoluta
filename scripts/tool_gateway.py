@@ -126,9 +126,7 @@ def dispatch(
     except ValueError as exc:
         return {"status": "INVALID_PAYLOAD", "execution_performed": False, "reason": str(exc)}
 
-    correlation_id = request.get("correlation_id") or uuid.uuid4().hex
-    if not isinstance(correlation_id, str) or not correlation_id.strip():
-        return {"status": "INVALID_REQUEST", "execution_performed": False, "reason": "correlation_id inválido."}
+    correlation_id = uuid.uuid4().hex
     executor = registry.resolve(action)
     audit_base = {
         "action": action, "target_sha256": _sha256(target), "scope_sha256": _sha256(scope),
