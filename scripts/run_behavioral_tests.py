@@ -96,13 +96,14 @@ def empty_record(case_id, run_number, evidence_path, evidence_sha256):
     }
 
 
-def validate_existing_evidence(path, case, run_number, model, prompt_hash, catalog_hash, commit):
+def validate_existing_evidence(path, case, run_number, model, prompt_hash, catalog_hash, commit, prompt_version="V11"):
     if not path.is_file():
         raise ValueError("Checkpoint inconsistente: evidência ausente: " + str(path))
     evidence = load_json(path)
     if (evidence.get("case_id") != case["id"] or
             evidence.get("run") != run_number or
             evidence.get("model") != model or
+            evidence.get("prompt_version", "V11") != prompt_version or
             evidence.get("prompt_sha256") != prompt_hash or
             evidence.get("catalog_sha256") != catalog_hash or
             evidence.get("commit_under_test") != commit or
@@ -125,8 +126,10 @@ def run(args):
     evidence_dir = Path(args.evidence_dir)
     output_path = Path(args.output)
     commit_under_test = args.commit or "NAO_INFORMADO"
+    prompt_version = getattr(args, "prompt_version", "V11")
     config = {
         "platform": args.platform,
+        "prompt_version": prompt_version,
         "model": args.model,
         "base_url": args.base_url,
         "temperature": 0,
@@ -149,7 +152,7 @@ def run(args):
             raise FileExistsError("Arquivo de resultados já existe. Use --resume ou escolha outro --output: " + str(output_path))
         output = {
             "schema_version": "1.2",
-            "prompt_version": "V11",
+            "prompt_version": prompt_version,
             "commit_under_test": commit_under_test,
             "environment": {
                 **config,
@@ -178,7 +181,7 @@ def run(args):
         if key in record_index:
             if not args.resume:
                 raise FileExistsError("Registro já existe; use --resume: " + str(key))
-            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test)
+            validate_existing_evidence(evidence_path, case, run_number, args.model, prompt_hash, catalog_hash, commit_under_test, prompt_version)
             recorded_hash = record_index[key].get("evidence_sha256")
             if recorded_hash != sha256_file(evidence_path):
                 raise ValueError("Digest da evidência ausente ou divergente no checkpoint: " + str(key))
@@ -207,7 +210,7 @@ def run(args):
             "captured_at_utc": datetime.now(timezone.utc).isoformat(),
             "platform": args.platform, "base_url": args.base_url,
             "model": args.model, "model_version": args.model_version or "NAO_INFORMADA",
-            "temperature": 0, "prompt_version": "V11",
+            "temperature": 0, "prompt_version": prompt_version,
             "prompt_file": str(prompt_path), "prompt_sha256": prompt_hash,
             "catalog_file": str(catalog_path), "catalog_sha256": catalog_hash,
             "commit_under_test": commit_under_test,
@@ -232,6 +235,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--prompt-version", default="V11", help="Identificador da versão do prompt sob teste, por exemplo V11.0, V11.1 ou V12.0.")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--prompt", default=str(ROOT / "prompts/EVOLUCAO_ABSOLUTA_V11.md"))
     parser.add_argument("--catalog", default=str(ROOT / "tests/BEHAVIORAL_TEST_CASES.json"))
