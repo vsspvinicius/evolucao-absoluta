@@ -1,3 +1,11 @@
+## Prompt review — V10.1 revisada: arquitetura evolutiva integrada (2026-12-20)
+
+- Added a reconstructed and improved integrated-architecture prompt based on the historical V10.0 concept; the original full text remains unrecovered.
+- Defines mission contracts, a logical coordination core, capability catalog, module interfaces, minimal composition, dependency planning, conflict resolution, explicit operational states, shared-context governance, security, verification, observability, recovery, compatibility and coordinated evolution.
+- Maps existing V11.2–V12.0 engines and tools to their documented limits; explicitly avoids claiming a general autonomous runtime or unimplemented integrations.
+- Adds 25 behavioral test scenarios covering contracts, dependencies, authorization, security, failure recovery, integration, global outcomes and false capability claims.
+- V11 default prompt remains unchanged; behavioral comparison and operational validation are pending.
+
 ## Prompt review — V9.1 revisada: inteligência sistêmica e otimização global (2026-12-20)
 
 - Added a reconstructed and improved systemic-intelligence prompt based on the historical V9.0 concept.
