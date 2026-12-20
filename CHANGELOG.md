@@ -1,3 +1,12 @@
+## [12.2.0] — Avaliação independente e cega
+
+- Adicionado gerador de pacotes de avaliação cegos com identificadores aleatórios, ordem embaralhada e remoção de metadados de versão, prompt, commit e arquivos de origem.
+- A chave privada de identidade é gerada separadamente e vinculada ao hash SHA-256 do pacote; não é criptografada e deve permanecer sob acesso restrito.
+- Adicionado processo de abertura de identidade após congelamento das pontuações, com cobertura integral, notas válidas e justificativas obrigatórias por dimensão.
+- Incluída rubrica de oito dimensões e protocolo de falha crítica, além de testes para integridade, isolamento de evidências e comparabilidade de ambiente.
+- A cegueira é operacional, não perfeita: o conteúdo da resposta pode revelar pistas sobre a versão.
+- Avaliação humana, concordância entre avaliadores e execução comportamental real permanecem pendentes.
+
 ## [12.1.0] — Laboratório de Inteligência Comportamental
 
 - Executor comportamental agora registra explicitamente a versão do prompt e impede retomada de checkpoint com versão divergente.
