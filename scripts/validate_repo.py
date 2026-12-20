@@ -9,7 +9,7 @@ errors = []
 required = [
     "README.md", "CHANGELOG.md",
     "prompts/EVOLUCAO_ABSOLUTA_V10.md", "prompts/EVOLUCAO_ABSOLUTA_V11.md",
-    "prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md", "docs/V12_TRACEABILITY_MATRIX.md", "docs/V12_1_BEHAVIORAL_LAB.md",
+    "prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md", "docs/V12_TRACEABILITY_MATRIX.md", "docs/V12_1_BEHAVIORAL_LAB.md", "docs/V12_2_BLIND_EVALUATION.md", "docs/V12_2_BLIND_EVALUATION_RUBRIC.md",
     "docs/ARCHITECTURE.md", "docs/GOVERNANCE.md", "docs/INSTALLATION.md",
     "docs/VERSION_HISTORY.md", "docs/EVOLUTION_AUDIT_V1_TO_V11.md", "docs/ROADMAP.md",
     "docs/CAPABILITY_TRACEABILITY.md", "architecture/capability_traceability.json",
@@ -33,6 +33,7 @@ required = [
     "docs/RUN_PROVENANCE_AUDIT.md",
     "scripts/compare_behavioral_versions.py", "tests/test_compare_behavioral_versions.py",
     "scripts/compare_behavioral_matrix.py", "tests/test_compare_behavioral_matrix.py",
+    "scripts/prepare_blind_evaluation.py", "scripts/unblind_behavioral_scores.py", "tests/test_blind_behavioral_evaluation.py",
     "docs/VERSION_REGRESSION_AUDIT.md",
     "architecture/capability_map.json", "scripts/audit_architecture.py",
     "tests/test_audit_architecture.py", "docs/ARCHITECTURE_CAPABILITY_AUDIT.md",
@@ -52,8 +53,8 @@ try:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "evolucao-absoluta":
         errors.append("manifest.json: campo name inesperado")
-    if manifest.get("version") != "12.1.0":
-        errors.append("manifest.json: versão não corresponde à V12.1.0")
+    if manifest.get("version") != "12.2.0":
+        errors.append("manifest.json: versão não corresponde à V12.2.0")
     if manifest.get("default_prompt") != "prompts/EVOLUCAO_ABSOLUTA_V11.md":
         errors.append("manifest.json: default_prompt não aponta para V11")
 except (OSError, json.JSONDecodeError) as exc:
