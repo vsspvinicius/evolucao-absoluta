@@ -21,3 +21,7 @@ O workflow Repository checks executa testes, valida o repositório, constrói o 
 
 ## Segurança e limitações
 A exclusão de segredos é baseada em nomes, extensões e caminhos conhecidos, não em análise semântica de conteúdo. Revise o conteúdo do pacote antes de distribuir. Não armazene chaves, tokens ou evidências privadas no repositório. Não há assinatura criptográfica do ZIP nesta etapa.
+
+
+## Configuração por plataforma
+Consulte docs/PLATFORM_GUIDES.md para ChatGPT Projects, Ollama e Open WebUI, com passos específicos e protocolo mínimo de teste.
