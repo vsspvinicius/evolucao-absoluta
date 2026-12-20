@@ -1,3 +1,11 @@
+## V12.0 — prompt mestre consolidado candidato (2026-12-20)
+
+- Created `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md`, a unified synthesis of the V1.1–V11.1 review lineage and recovered V11.0 baseline.
+- Created `docs/V12_TRACEABILITY_MATRIX.md` mapping each source version and capability to the consolidated prompt, including preserved, merged, specialized and explicitly non-promised capabilities.
+- V12.0 is a candidate, not the default prompt. V11.0 remains unchanged pending controlled behavioral comparison, regression review and explicit promotion.
+- No claim of autonomous runtime, persistent memory, continuous monitoring, model retraining or universal platform compatibility is made.
+- Behavioral comparison V11.0 vs V11.1 vs V12.0 remains pending.
+
 ## Prompt review — V11.1 revisada: autoverificação e autocorreção reproduzíveis (2026-12-20)
 
 - Added `prompts/EVOLUCAO_ABSOLUTA_V11_1_REVISADA.md`, an improved revision of the recovered V11.0 master prompt.
