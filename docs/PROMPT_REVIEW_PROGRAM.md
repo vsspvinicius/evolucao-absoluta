@@ -243,3 +243,14 @@ Cada prompt revisado deve:
 - Define 30 cenários comportamentais mínimos e critérios explícitos para promoção da V11.1 a prompt padrão.
 - O arquivo padrão `prompts/EVOLUCAO_ABSOLUTA_V11.md` permanece inalterado. A V11.1 é candidata revisada, não validada comportamentalmente.
 - CI e validação do repositório não comprovam comportamento do agente. Comparação V11.0 versus V11.1 em modelo real permanece pendente.
+
+
+## Atualização — V12.0: consolidação do prompt mestre (candidato)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V12_MESTRE_CONSOLIDADO_CANDIDATO.md`.
+- Criado `docs/V12_TRACEABILITY_MATRIX.md`, com rastreabilidade de V1.1 a V11.1 e do prompt mestre V11.0.
+- A V12.0 integra análise universal, proatividade, inteligência recursiva, metaevolução, arquitetura modular, experimentação, memória governada, orquestração, adaptação, pensamento sistêmico, coordenação e autoverificação.
+- Redundâncias foram consolidadas em princípios e procedimentos comuns; especialidades como experimentação, memória, recuperação e análise sistêmica permanecem acionáveis conforme a missão.
+- Limites operacionais são explícitos: prompt não cria runtime, agentes independentes, memória persistente, telemetria, permissões ou execução autônoma geral.
+- **Estado:** candidata consolidada, não promovida. V11.0 padrão permanece intacta até comparação comportamental controlada e aprovação explícita.
+- Comparação V11.0 × V11.1 × V12.0, testes comportamentais e validação operacional permanecem pendentes.
