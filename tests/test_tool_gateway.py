@@ -36,6 +36,15 @@ class ToolGatewayTests(unittest.TestCase):
         self.calls.append(("approve", dict(context)))
         return True
 
+    def test_registry_is_mandatory(self):
+        result = dispatch(self.request, self.executor, self.approve, self.audit)
+        self.assertEqual(result["status"], "REGISTRY_REQUIRED")
+        self.assertEqual(self.calls, [])
+
+    def test_registry_rejects_duplicate_action_registration(self):
+        with self.assertRaises(ValueError):
+            self.registry.register("external_reversible", self.executor)
+
     def test_audit_store_is_mandatory(self):
         result = dispatch(self.request, self.registry, self.approve)
         self.assertEqual(result["status"], "AUDIT_REQUIRED")
@@ -60,7 +69,7 @@ class ToolGatewayTests(unittest.TestCase):
             self.request["payload"]["status"] = "tampered-after-review"
             self.assertEqual(context["target"], "test-service/item/42")
             return True
-        result = dispatch(self.request, self.executor, mutate_after_review, self.audit)
+        result = dispatch(self.request, self.registry, mutate_after_review, self.audit)
         self.assertEqual(result["status"], "EXECUTED")
         executed = self.calls[-1][1]
         self.assertEqual(executed["payload"]["status"], "ready")
