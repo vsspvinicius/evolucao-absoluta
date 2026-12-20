@@ -163,3 +163,13 @@
 - Separates documentary consistency, structural integrity, technical integration, behavioral validation and operational effectiveness.
 - Historical V4.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
 - V11 default prompt remains unchanged; behavioral comparison and validation are pending.
+
+
+## Prompt review — V5.1 revisada: inteligência experimental (2026-12-20)
+
+- Added reconstructed and improved experimental-intelligence prompt based on the historical V5.0 concept.
+- Defines testable hypotheses, preregistered criteria, baselines, comparators, primary and guardrail metrics, controlled execution, uncertainty analysis, confounders, counterevidence, replication and robustness.
+- Adds explicit decisions to adopt, conditionally adopt, retest, adapt, reject, defer or not experiment.
+- Includes meta-experimentation and safeguards against metric gaming, cherry-picking, overfitting and false causal claims.
+- Historical V5.0 full prompt remains unrecovered; this artifact is a reconstruction, not a literal original.
+- V11 default prompt remains unchanged; behavioral comparison and validation are pending.
