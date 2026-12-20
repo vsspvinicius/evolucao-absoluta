@@ -59,6 +59,27 @@ class PersistentCallLimiterTests(unittest.TestCase):
         self.assertEqual(sum(token is not None for token in tokens), 3)
         self.assertEqual(limiter.snapshot("adapter:write")["reserved"], 3)
 
+    def test_abrupt_process_exit_keeps_reservation_charged(self):
+        import os
+        import subprocess
+        import sys
+        code = (
+            "import os, sys; "
+            "from scripts.persistent_call_limiter import PersistentCallLimiter; "
+            "limiter=PersistentCallLimiter(sys.argv[1]); "
+            "assert limiter.reserve('adapter:crash', 1); "
+            "os._exit(23)"
+        )
+        completed = subprocess.run(
+            [sys.executable, "-c", code, str(self.path)],
+            cwd=str(Path(__file__).resolve().parents[1]),
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 23)
+        restarted = PersistentCallLimiter(self.path)
+        self.assertIsNone(restarted.reserve("adapter:crash", 1))
+        self.assertEqual(restarted.snapshot("adapter:crash")["reserved"], 1)
+
     def test_invalid_limits_are_rejected(self):
         limiter = PersistentCallLimiter(self.path)
         for value in (0, -1, True, 1.5):
