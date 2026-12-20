@@ -50,6 +50,9 @@ class ExecutionAuditStore:
                 CREATE UNIQUE INDEX IF NOT EXISTS uq_audit_request_idempotency
                     ON audit_events(idempotency_key)
                     WHERE event_type = 'requested' AND idempotency_key IS NOT NULL;
+                CREATE UNIQUE INDEX IF NOT EXISTS uq_audit_request_correlation
+                    ON audit_events(correlation_id)
+                    WHERE event_type = 'requested';
                 CREATE TRIGGER IF NOT EXISTS audit_events_no_update
                     BEFORE UPDATE ON audit_events
                     BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
