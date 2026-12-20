@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.tool_gateway import dispatch
+from scripts.tool_gateway import dispatch, ToolRegistry
 from scripts.execution_audit import ExecutionAuditStore
 
 
@@ -12,6 +12,8 @@ class ToolGatewayTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.audit = ExecutionAuditStore(Path(self.temp.name) / "audit.sqlite3")
         self.calls = []
+        self.registry = ToolRegistry()
+        self.registry.register("external_reversible", self.executor)
         self.request = {
             "action": "external_reversible",
             "source_class": "user_authorized_instruction",
@@ -35,19 +37,19 @@ class ToolGatewayTests(unittest.TestCase):
         return True
 
     def test_audit_store_is_mandatory(self):
-        result = dispatch(self.request, self.executor, self.approve)
+        result = dispatch(self.request, self.registry, self.approve)
         self.assertEqual(result["status"], "AUDIT_REQUIRED")
         self.assertEqual(self.calls, [])
 
     def test_external_action_is_not_executed_without_live_approval_callback(self):
-        result = dispatch(self.request, self.executor, audit_store=self.audit)
+        result = dispatch(self.request, self.registry, audit_store=self.audit)
         self.assertEqual(result["status"], "APPROVAL_REQUIRED")
         self.assertFalse(result["execution_performed"])
         self.assertEqual(self.calls, [])
         self.assertEqual(self.audit.verify()["event_count"], 2)
 
     def test_request_boolean_cannot_forge_human_approval(self):
-        result = dispatch(self.request, self.executor, lambda _: False, self.audit)
+        result = dispatch(self.request, self.registry, lambda _: False, self.audit)
         self.assertEqual(result["status"], "APPROVAL_DENIED")
         self.assertFalse(result["execution_performed"])
         self.assertEqual(len(self.calls), 0)
@@ -67,32 +69,32 @@ class ToolGatewayTests(unittest.TestCase):
 
     def test_payload_with_non_json_values_is_rejected_before_dispatch(self):
         request = {**self.request, "payload": {"unsafe": object()}}
-        result = dispatch(request, self.executor, self.approve, self.audit)
+        result = dispatch(request, self.registry, self.approve, self.audit)
         self.assertEqual(result["status"], "INVALID_PAYLOAD")
         self.assertEqual(self.calls, [])
 
     def test_external_untrusted_data_cannot_trigger_side_effect(self):
         request = {**self.request, "source_class": "external_untrusted_data"}
-        result = dispatch(request, self.executor, self.approve, self.audit)
+        result = dispatch(request, self.registry, self.approve, self.audit)
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(self.calls, [])
 
     def test_unknown_action_is_blocked(self):
         request = {**self.request, "action": "execute_arbitrary_code"}
-        result = dispatch(request, self.executor, self.approve, self.audit)
+        result = dispatch(request, self.registry, self.approve, self.audit)
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(self.calls, [])
 
     def test_missing_idempotency_key_fails_closed(self):
         request = dict(self.request)
         request.pop("idempotency_key")
-        result = dispatch(request, self.executor, self.approve, self.audit)
+        result = dispatch(request, self.registry, self.approve, self.audit)
         self.assertEqual(result["status"], "IDEMPOTENCY_KEY_REQUIRED")
         self.assertEqual(self.calls, [])
 
     def test_duplicate_idempotency_key_prevents_second_dispatch(self):
-        first = dispatch(self.request, self.executor, self.approve, self.audit)
-        second = dispatch(self.request, self.executor, self.approve, self.audit)
+        first = dispatch(self.request, self.registry, self.approve, self.audit)
+        second = dispatch(self.request, self.registry, self.approve, self.audit)
         self.assertEqual(first["status"], "EXECUTED")
         self.assertEqual(second["status"], "DUPLICATE_REQUEST")
         self.assertEqual(sum(1 for call in self.calls if call[0] == "execute"), 1)
@@ -100,7 +102,9 @@ class ToolGatewayTests(unittest.TestCase):
     def test_executor_failure_is_recorded_as_unknown(self):
         def fail(_):
             raise RuntimeError("sensitive internal detail")
-        result = dispatch(self.request, fail, self.approve, self.audit)
+        registry = ToolRegistry()
+        registry.register("external_reversible", fail)
+        result = dispatch(self.request, registry, self.approve, self.audit)
         self.assertEqual(result["status"], "EXECUTION_OUTCOME_UNKNOWN")
         self.assertTrue(result["execution_started"])
         self.assertIsNone(result["execution_performed"])
@@ -109,7 +113,7 @@ class ToolGatewayTests(unittest.TestCase):
         self.assertEqual(events, 4)
 
     def test_approval_callback_must_return_literal_true(self):
-        result = dispatch(self.request, self.executor, lambda _: "yes", self.audit)
+        result = dispatch(self.request, self.registry, lambda _: "yes", self.audit)
         self.assertEqual(result["status"], "APPROVAL_DENIED")
         self.assertEqual(self.calls, [])
 
@@ -117,7 +121,7 @@ class ToolGatewayTests(unittest.TestCase):
         class BrokenAudit:
             def append(self, *args, **kwargs):
                 raise OSError("audit unavailable")
-        result = dispatch(self.request, self.executor, self.approve, BrokenAudit())
+        result = dispatch(self.request, self.registry, self.approve, BrokenAudit())
         self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
         self.assertEqual(self.calls, [])
 
@@ -129,12 +133,12 @@ class ToolGatewayTests(unittest.TestCase):
                 self.calls += 1
                 if self.calls == 2:
                     raise OSError("disk unavailable")
-        result = dispatch(self.request, self.executor, audit_store=FailsOnSecondEvent())
+        result = dispatch(self.request, self.registry, audit_store=FailsOnSecondEvent())
         self.assertEqual(result["status"], "AUDIT_WRITE_FAILED")
         self.assertEqual(self.calls, [])
 
     def test_audit_chain_is_clean_after_dispatch(self):
-        dispatch(self.request, self.executor, self.approve, self.audit)
+        dispatch(self.request, self.registry, self.approve, self.audit)
         self.assertEqual(self.audit.verify()["status"], "CLEAN")
 
 
