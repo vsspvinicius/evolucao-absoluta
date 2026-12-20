@@ -23,12 +23,16 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Validate repository
         run: python scripts/validate_repo.py
-      - name: Build portable distribution
+      - name: Build portable distribution and SHA-256 manifest
         run: python scripts/build_distribution.py --output dist/evolucao-absoluta-portable.zip
-      - name: Upload portable distribution
+      - name: Verify generated distribution
+        run: python scripts/verify_distribution.py dist/evolucao-absoluta-portable.zip
+      - name: Upload portable distribution and checksum
         uses: actions/upload-artifact@v4
         with:
           name: evolucao-absoluta-portable
-          path: dist/evolucao-absoluta-portable.zip
+          path: |
+            dist/evolucao-absoluta-portable.zip
+            dist/evolucao-absoluta-portable.zip.sha256
           if-no-files-found: error
           retention-days: 30
