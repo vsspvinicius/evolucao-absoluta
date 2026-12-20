@@ -5,7 +5,6 @@ its registries, audit store, approval callback and evidence validator.
 """
 from __future__ import annotations
 
-from threading import RLock
 from types import MappingProxyType
 from collections.abc import Callable, Mapping
 
@@ -34,8 +33,8 @@ class AdapterRuntime:
         self._permissions = frozenset(granted_permissions)
         self._evidence_validator = evidence_validator
         self._approval = approval_callback
-        self._lock = RLock()
-        self._call_counts = {item.descriptor.action: 0 for item in contracts.descriptors()}
+        from scripts.persistent_call_limiter import PersistentCallLimiter
+        self._call_limiter = PersistentCallLimiter(audit_store.path)
 
     def execute(self, request: dict) -> dict:
         """Run one declared operation. Unverified outcomes are never auto-retried."""
@@ -55,10 +54,11 @@ class AdapterRuntime:
             return {"status": "CAPABILITY_DENIED", "execution_performed": False,
                     "reason": str(exc)}
         descriptor = registered.descriptor
-        with self._lock:
-            if self._call_counts[action] >= descriptor.max_calls:
-                return {"status": "CALL_LIMIT_REACHED", "execution_performed": False}
-            self._call_counts[action] += 1
+        quota_scope = descriptor.adapter_id + ":" + descriptor.action
+        quota_token = self._call_limiter.reserve(quota_scope, descriptor.max_calls)
+        if quota_token is None:
+            return {"status": "CALL_LIMIT_REACHED", "execution_performed": False,
+                    "reason": "Limite persistente atingido; reinicializar o runtime não restaura quota."}
 
         execution_result = {}
         execution_context = {}
@@ -90,9 +90,18 @@ class AdapterRuntime:
             approval_callback=self._approval,
             audit_store=self._audit,
         )
+        if gateway_result.get("execution_started") is True:
+            if not self._call_limiter.commit(quota_token):
+                return {
+                    "status": "RECONCILIATION_REQUIRED",
+                    "execution_started": True,
+                    "execution_performed": None,
+                    "correlation_id": gateway_result.get("correlation_id"),
+                    "reason": "Execução iniciada, mas a reserva persistente de quota não pôde ser finalizada.",
+                }
+        else:
+            self._call_limiter.release(quota_token)
         if gateway_result.get("status") != "EXECUTED":
-            with self._lock:
-                self._call_counts[action] -= 1
             return gateway_result
 
         if self._evidence_validator is None:
