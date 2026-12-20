@@ -37,7 +37,7 @@ No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
 
 - `prompts/`: linhagem histórica, reconstruções identificadas e prompts candidatos.
 - `architecture/`: contratos, inventário de capacidades, dependências e exemplos JSON.
-- `scripts/`: motores determinísticos, auditorias, execução comportamental, construção e verificação do pacote.
+- `scripts/`: motores determinísticos, auditorias, runtime de adaptadores com gateway e verificação independente, execução comportamental, construção e verificação do pacote.
 - `tests/`: testes unitários e cenários comportamentais.
 - `docs/`: instalação, arquitetura, governança, avaliação e histórico.
 - `manifest.json`: metadados e versão.
@@ -46,7 +46,7 @@ No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
 
 Versão do repositório: **12.5.0**. Prompt padrão: **V11.0**. V12.0 é candidato, não validado como superior. Testes automatizados verificam código e contratos implementados; não provam por si só a qualidade do agente em qualquer modelo.
 
-O kit não é um agente autônomo geral: não chama automaticamente ferramentas externas, não executa ações no mundo real, não concede permissões e não cria memória persistente independente da plataforma.
+O runtime V12.10 integra contratos de adaptadores ao gateway e permite validação independente de evidências por um componente confiável do host. Os testes usam adaptadores simulados; não há conexão com serviços externos nem prova de operação no mundo real. O kit não é um agente autônomo geral: não concede permissões, não oferece sandbox e não cria memória persistente independente da plataforma. Timeout declarado ainda não é imposto; resultados incertos permanecem pendentes e não são repetidos automaticamente.
 
 ## Integridade e proveniência
 
