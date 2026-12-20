@@ -1,10 +1,10 @@
 {
   "name": "evolucao-absoluta",
   "title": "EVOLUÇÃO ABSOLUTA",
-  "version": "12.2.0",
+  "version": "12.3.0",
   "type": "prompt-architecture-documentation-diagnostic-decision-and-traceability",
   "language": "pt-BR",
-  "status": "blind-evaluation-packet-and-private-key-workflow-added-agent-behavioral-validation-pending",
+  "status": "blind-inter-rater-agreement-and-adjudication-report-added-agent-behavioral-validation-pending",
   "default_prompt": "prompts/EVOLUCAO_ABSOLUTA_V11.md",
   "directories": [
     "architecture",
