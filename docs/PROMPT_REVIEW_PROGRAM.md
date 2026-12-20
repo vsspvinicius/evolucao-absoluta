@@ -164,3 +164,19 @@ Cada prompt revisado deve:
 - Não executa experimentos nem coleta métricas sem ferramentas, dados, ambiente e autorização reais.
 - O prompt V11 padrão permanece inalterado.
 - Revisão textual concluída; comparação comportamental e validação permanecem pendentes.
+
+
+## Atualização — V6.1 revisada: memória e aprendizagem contínua (conceito histórico V6.0)
+
+- Criado `prompts/EVOLUCAO_ABSOLUTA_V6_1_REVISADA_RECONSTRUIDA_APRIMORADA.md`.
+- **Proveniência:** reconstrução técnica aprimorada baseada no registro histórico da V6.0; o prompt integral original não foi localizado no inventário atual.
+- Preserva os fundamentos da V1.1, V2.1, V3.1 revisada, V3.2 revisada, V4.1 revisada e V5.1 revisada.
+- Estrutura memória em quatro camadas: contexto, projeto, engenharia e longo prazo.
+- Define ciclo de captura, classificação, qualificação, deduplicação, resolução de conflitos, consolidação, preservação, recuperação, aplicação, reavaliação e aprendizagem.
+- Estabelece proveniência, validade temporal, confiança, sensibilidade, escopo, retenção, privacidade, correção e supersessão.
+- Separa declarações, observações, fontes externas, inferências, hipóteses, resultados testados, confirmados, contestados e invalidados.
+- Acrescenta recuperação seletiva, aprendizagem por resultados, critérios de generalização, métricas de qualidade da memória, testes de aceitação e metaaprendizagem.
+- Relaciona conceitualmente a aprendizagem por resultados à V11.6.0 sem afirmar que o motor de resultados implementa toda a arquitetura de memória.
+- Não cria armazenamento persistente, não acessa dados indisponíveis e não executa exclusões sem mecanismos reais e autorização.
+- O prompt V11 padrão permanece inalterado.
+- Revisão textual concluída; testes comportamentais comparativos e validação operacional permanecem pendentes.
