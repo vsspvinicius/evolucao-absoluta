@@ -76,6 +76,7 @@ class DecisionEngineTests(unittest.TestCase):
             output = Path(directory) / "decision.json"
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/decision_engine.py"),
+                 str(ROOT / "architecture/improvement_proposals.example.json"),
                  "--output", str(output)],
                 cwd=directory, capture_output=True, text=True
             )
