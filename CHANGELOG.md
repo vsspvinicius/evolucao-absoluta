@@ -85,3 +85,10 @@
 - Bloqueia início duplicado, execução sem início e estados terminais contraditórios.
 - Testes adicionais das invariantes do ledger.
 - CI ainda pendente.
+
+## V12.11.4 — Crash testing e fail-closed
+- Teste de falha na gravação de `execution_started`, confirmando que o adaptador não é chamado.
+- Teste com subprocesso encerrado abruptamente após início da execução; operação permanece pendente após reinicialização.
+- Repetição com a mesma chave de idempotência é recusada.
+- Corrigida asserção de contagem do ledger após a inclusão de `execution_started`.
+- CI pendente.
