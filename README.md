@@ -27,6 +27,7 @@ python ea.py check
 python ea.py mission
 python scripts/build_distribution.py
 python scripts/verify_distribution.py dist/evolucao-absoluta-portable.zip
+python scripts/execution_audit.py verify runtime/execution-audit.sqlite3
 ~~~
 
 No Windows, também há `ea.bat`; no macOS/Linux, execute `sh ea.sh`.
