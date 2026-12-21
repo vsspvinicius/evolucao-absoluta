@@ -24,7 +24,6 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         if result:
             for key in ("Authorization", "Cookie"):
                 result.remove_header(key)
-                result.remove_unredirected_header(key)
         return result
 
 def inspect_zip(path):

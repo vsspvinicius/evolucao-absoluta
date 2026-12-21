@@ -4,7 +4,7 @@ O verificador baixa os seis ZIPs da matriz, recalcula SHA-256 sobre os bytes rec
 
 ## Proteções
 - URL de download construída a partir do ID numérico e endpoint oficial.
-- Redirecionamentos apenas por HTTPS para hosts GitHub de armazenamento; Authorization e Cookie são removidos.
+- Redirecionamentos apenas por HTTPS para hosts GitHub de armazenamento; Authorization e Cookie são removidos usando a API compatível de urllib Request.
 - Limite de 250 MiB por ZIP, 500 MiB expandidos, 10.000 entradas e razão máxima de compressão 1.000.
 - Rejeita caminhos absolutos, traversal, links simbólicos e ZIP malformado.
 - Não extrai nem executa conteúdo; falha fechada se um dos seis ZIPs falhar.

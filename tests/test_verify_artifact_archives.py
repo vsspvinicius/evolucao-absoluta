@@ -33,6 +33,13 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             mod.download_and_verify(10, "sha256:" + "0" * 64, target)
         self.assertEqual(target.read_bytes(), b"keep this file")
+    def test_redirect_removes_credentials(self):
+        from urllib.request import Request
+        request = Request("https://api.github.com/x", headers={"Authorization":"Bearer secret","Cookie":"session=secret"})
+        redirected = mod.SafeRedirect().redirect_request(request, None, 302, "Found", {}, "https://objects.githubusercontent.com/file")
+        self.assertNotIn("Authorization", redirected.headers)
+        self.assertNotIn("Cookie", redirected.headers)
+
     def test_rejects_redirect_host(self):
         from urllib.request import Request
         with self.assertRaises(mod.VerificationError):
