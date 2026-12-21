@@ -120,5 +120,5 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [x] Inspecionar ZIP sem extração, com limites e bloqueio de traversal/symlink.
 - [x] Integrar relatório ao registro de proveniência, conferir run/commit/IDs/digests e incluir o hash no registro.
 - [x] Incluir relatório de verificação dos ZIPs na geração de attestation e verificador independente.
-- [ ] Executar workflow complementar e confirmar download real, hash, inspeção dos seis ZIPs e attestation.
+- [x] Executar workflow complementar no commit 5a1f2d5 e confirmar download real, hash, inspeção dos seis ZIPs e attestation; commits posteriores de hardening aguardam CI própria.
 - [ ] Retomar validação comportamental independente do agente.

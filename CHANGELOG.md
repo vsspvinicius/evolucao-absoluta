@@ -169,3 +169,11 @@
 - Rejeita IDs booleanos/ inválidos e digests malformados no relatório de verificação dos ZIPs.
 - Adiciona testes para IDs e digests adulterados e confirma que os quatro relatórios são verificados individualmente por attestation.
 - A CI do commit anterior permanece pendente; estes testes ainda dependem de execução para serem considerados validados.
+
+
+### V12.13.6 — endurecimento estrutural adicional
+
+- Rejeita caminhos ZIP com segmentos vazios ou `.`, nomes duplicados e cabeçalho Content-Length malformado.
+- Valida SHA-40 do commit e os seis nomes exatos da matriz antes de baixar artifacts.
+- Adiciona testes offline para caminhos, entradas duplicadas e Content-Length inválido.
+- A execução ponta a ponta do workflow complementar para o commit 5a1f2d5 foi concluída com sucesso; a CI dos commits posteriores de hardening está em andamento.

@@ -20,3 +20,12 @@ O estado ARTIFACT_ARCHIVES_VERIFIED comprova correspondência dos bytes com o di
 ## Hardening adicional
 
 Falhas durante o download removem somente o arquivo criado pela tentativa atual. Um destino que já existia é preservado. Os testes também validam essa proteção e a sintaxe do teste de digest inválido.
+
+
+### Endurecimento adicional de estrutura
+
+- Rejeita segmentos de caminho vazios e `.`, além de traversal, caminhos absolutos, drives Windows e links simbólicos.
+- Rejeita nomes de entradas ZIP duplicados.
+- Valida `Content-Length` antes de iniciar a gravação e remove somente arquivos parciais criados pela tentativa atual.
+- Valida SHA-40 do commit e exige exatamente os seis nomes de artifacts da matriz Ubuntu/Windows/macOS com Python 3.10/3.13.
+- Essas verificações são cobertas por testes offline; a confirmação da CI para os commits mais recentes ainda é necessária.
