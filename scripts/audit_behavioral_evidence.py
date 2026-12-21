@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only audit of captured behavioral evidence."""
-import argparse, hashlib, json, sys
+import argparse, hashlib, json, re, sys
 from datetime import datetime
 from pathlib import Path
 
