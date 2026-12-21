@@ -33,11 +33,19 @@ def inspect_zip(path):
             if len(entries) > MAX_ENTRIES:
                 raise VerificationError("Quantidade de entradas excedida.")
             expanded = 0
+            seen_names = set()
             for item in entries:
                 name = item.filename.replace("\\", "/")
+                raw_parts = name.split("/")
                 parts = PurePosixPath(name).parts
-                if not name or name.startswith("/") or PurePosixPath(name).is_absolute() or any(p in ("..", "") for p in parts) or re.match(r"^[A-Za-z]:", name):
+                if (not name or "\\x00" in name or name.startswith("/") or
+                        PurePosixPath(name).is_absolute() or
+                        any(part in (".", "..", "") for part in raw_parts) or
+                        re.match(r"^[A-Za-z]:", name)):
                     raise VerificationError("Caminho absoluto ou traversal no ZIP.")
+                if name in seen_names:
+                    raise VerificationError("Nome de entrada ZIP duplicado.")
+                seen_names.add(name)
                 mode = (item.external_attr >> 16) & 0o170000
                 if mode == 0o120000:
                     raise VerificationError("Link simbólico no ZIP.")
@@ -71,7 +79,10 @@ def download_and_verify(artifact_id, expected, destination, token=None):
     try:
         with opener.open(request, timeout=60) as response:
             length = response.headers.get("Content-Length")
-            if length and int(length) > MAX_ARCHIVE:
+            if length is not None:
+                if not re.fullmatch(r"[0-9]+", str(length)):
+                    raise VerificationError("Content-Length inválido.")
+                if int(length) > MAX_ARCHIVE:
                 raise VerificationError("ZIP excede limite de download.")
             with destination.open("xb") as output:
                 created = True
@@ -102,9 +113,17 @@ def verify_bundle(bundle, output_dir, token=None):
     if not isinstance(run, dict) or run.get("status") != "completed" or run.get("conclusion") != "success":
         raise VerificationError("Execução CI não aprovada.")
     run_id = run.get("id")
+    commit_sha = run.get("head_sha")
+    if not isinstance(commit_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", commit_sha):
+        raise VerificationError("SHA do commit da execução inválido.")
     artifacts = bundle.get("artifacts")
     if not isinstance(run_id, int) or isinstance(run_id, bool) or run_id <= 0 or not isinstance(artifacts, list) or len(artifacts) != 6:
         raise VerificationError("Execução ou matriz de artifacts inválida.")
+    expected_names = {
+        f"evolucao-absoluta-portable-{os_name}-py{python_version}"
+        for os_name in ("ubuntu-latest", "windows-latest", "macos-latest")
+        for python_version in ("3.10", "3.13")
+    }
     ids, names, results = set(), set(), []
     for item in artifacts:
         if not isinstance(item, dict):
@@ -115,8 +134,10 @@ def verify_bundle(bundle, output_dir, token=None):
         ids.add(aid); names.add(name)
         result = download_and_verify(aid, item.get("digest"), Path(output_dir) / f"{aid}.zip", token)
         results.append({"name": name, **result})
+    if names != expected_names:
+        raise VerificationError("Nomes de artifacts não correspondem à matriz esperada.")
     return {"schema_version": "1.0", "status": "ARTIFACT_ARCHIVES_VERIFIED",
-            "repository": REPOSITORY, "run_id": run_id, "commit_sha": run.get("head_sha"),
+            "repository": REPOSITORY, "run_id": run_id, "commit_sha": commit_sha,
             "verified_artifacts": results,
             "limitations": ["Verifica bytes e estrutura sem extrair ou executar arquivos.",
                             "Não aprova semântica, agente ou release."]}
