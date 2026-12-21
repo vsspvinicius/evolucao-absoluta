@@ -177,3 +177,9 @@
 - Valida SHA-40 do commit e os seis nomes exatos da matriz antes de baixar artifacts.
 - Adiciona testes offline para caminhos, entradas duplicadas e Content-Length inválido.
 - A execução ponta a ponta do workflow complementar para o commit 5a1f2d5 foi concluída com sucesso; a CI dos commits posteriores de hardening está em andamento.
+
+
+### V12.13.6 — pré-validação sem efeitos de rede
+
+- Valida integralmente os metadados dos seis artifacts e os nomes exatos da matriz antes de iniciar qualquer download.
+- Adiciona testes garantindo que nomes inesperados e digests malformados são rejeitados sem criar arquivos nem iniciar downloads.

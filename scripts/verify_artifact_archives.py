@@ -123,18 +123,27 @@ def verify_bundle(bundle, output_dir, token=None):
         for os_name in ("ubuntu-latest", "windows-latest", "macos-latest")
         for python_version in ("3.10", "3.13")
     }
-    ids, names, results = set(), set(), []
+    ids, names = set(), set()
+    validated = []
     for item in artifacts:
         if not isinstance(item, dict):
             raise VerificationError("Artifact malformado.")
-        aid, name = item.get("id"), item.get("name")
-        if not isinstance(aid, int) or isinstance(aid, bool) or aid <= 0 or not isinstance(name, str) or not name or aid in ids or name in names or item.get("workflow_run_id") != run_id or item.get("expired") is not False:
-            raise VerificationError("ID, nome, vínculo ou expiração de artifact inválido.")
-        ids.add(aid); names.add(name)
-        result = download_and_verify(aid, item.get("digest"), Path(output_dir) / f"{aid}.zip", token)
-        results.append({"name": name, **result})
+        aid, name, digest = item.get("id"), item.get("name"), item.get("digest")
+        if (not isinstance(aid, int) or isinstance(aid, bool) or aid <= 0 or
+                not isinstance(name, str) or not name or
+                not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest) or
+                aid in ids or name in names or
+                item.get("workflow_run_id") != run_id or item.get("expired") is not False):
+            raise VerificationError("ID, nome, digest, vínculo ou expiração de artifact inválido.")
+        ids.add(aid)
+        names.add(name)
+        validated.append((aid, name, digest))
     if names != expected_names:
         raise VerificationError("Nomes de artifacts não correspondem à matriz esperada.")
+    results = []
+    for aid, name, digest in validated:
+        result = download_and_verify(aid, digest, Path(output_dir) / f"{aid}.zip", token)
+        results.append({"name": name, **result})
     return {"schema_version": "1.0", "status": "ARTIFACT_ARCHIVES_VERIFIED",
             "repository": REPOSITORY, "run_id": run_id, "commit_sha": commit_sha,
             "verified_artifacts": results,

@@ -76,6 +76,30 @@ class ArchiveTests(unittest.TestCase):
         b={"repository":mod.REPOSITORY,"run":{"id":2,"head_sha":"bad","status":"completed","conclusion":"success"},
            "artifacts":[{} for _ in range(6)]}
         with self.assertRaises(mod.VerificationError): mod.verify_bundle(b, self.tmp.name)
+    def test_rejects_unexpected_matrix_names_before_network(self):
+        names = [f"evolucao-absoluta-portable-{os_name}-py{version}"
+                 for os_name in ("ubuntu-latest", "windows-latest", "macos-latest")
+                 for version in ("3.10", "3.13")]
+        names[-1] = "unexpected-artifact"
+        bundle = {"repository":mod.REPOSITORY,
+                  "run":{"id":2,"head_sha":"a"*40,"status":"completed","conclusion":"success"},
+                  "artifacts":[{"id":i+1,"name":name,"digest":"sha256:"+"0"*64,
+                                "workflow_run_id":2,"expired":False} for i,name in enumerate(names)]}
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_bundle(bundle, self.tmp.name)
+        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [])
+    def test_rejects_malformed_digest_before_network(self):
+        names = [f"evolucao-absoluta-portable-{os_name}-py{version}"
+                 for os_name in ("ubuntu-latest", "windows-latest", "macos-latest")
+                 for version in ("3.10", "3.13")]
+        bundle = {"repository":mod.REPOSITORY,
+                  "run":{"id":2,"head_sha":"a"*40,"status":"completed","conclusion":"success"},
+                  "artifacts":[{"id":i+1,"name":name,"digest":"sha256:"+"0"*64,
+                                "workflow_run_id":2,"expired":False} for i,name in enumerate(names)]}
+        bundle["artifacts"][5]["digest"] = "bad"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_bundle(bundle, self.tmp.name)
+        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [])
     def test_requires_six_artifacts(self):
         b={"repository":mod.REPOSITORY,"run":{"id":2,"status":"completed","conclusion":"success"},"artifacts":[]}
         with self.assertRaises(mod.VerificationError): mod.verify_bundle(b, self.tmp.name)

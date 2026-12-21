@@ -29,3 +29,8 @@ Falhas durante o download removem somente o arquivo criado pela tentativa atual.
 - Valida `Content-Length` antes de iniciar a gravação e remove somente arquivos parciais criados pela tentativa atual.
 - Valida SHA-40 do commit e exige exatamente os seis nomes de artifacts da matriz Ubuntu/Windows/macOS com Python 3.10/3.13.
 - Essas verificações são cobertas por testes offline; a confirmação da CI para os commits mais recentes ainda é necessária.
+
+
+### Pré-validação integral da matriz
+
+Antes de qualquer download, o verificador valida os seis metadados, IDs, nomes, vínculo à execução, expiração e formato de digest. Só inicia a rede quando todos os seis correspondem exatamente à matriz esperada. Assim, um item inválido no final da lista não provoca downloads parciais dos itens anteriores.
