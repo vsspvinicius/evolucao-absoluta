@@ -87,7 +87,7 @@ class ArchiveTests(unittest.TestCase):
                                 "workflow_run_id":2,"expired":False} for i,name in enumerate(names)]}
         with self.assertRaises(mod.VerificationError):
             mod.verify_bundle(bundle, self.tmp.name)
-        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [])
+        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [self.good])
     def test_rejects_malformed_digest_before_network(self):
         names = [f"evolucao-absoluta-portable-{os_name}-py{version}"
                  for os_name in ("ubuntu-latest", "windows-latest", "macos-latest")
@@ -99,7 +99,7 @@ class ArchiveTests(unittest.TestCase):
         bundle["artifacts"][5]["digest"] = "bad"
         with self.assertRaises(mod.VerificationError):
             mod.verify_bundle(bundle, self.tmp.name)
-        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [])
+        self.assertEqual(list(Path(self.tmp.name).glob("*.zip")), [self.good])
     def test_requires_six_artifacts(self):
         b={"repository":mod.REPOSITORY,"run":{"id":2,"status":"completed","conclusion":"success"},"artifacts":[]}
         with self.assertRaises(mod.VerificationError): mod.verify_bundle(b, self.tmp.name)
