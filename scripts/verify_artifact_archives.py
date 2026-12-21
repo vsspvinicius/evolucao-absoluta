@@ -37,8 +37,7 @@ def inspect_zip(path):
             for item in entries:
                 name = item.filename.replace("\\", "/")
                 raw_parts = name.split("/")
-                parts = PurePosixPath(name).parts
-                if (not name or "\\x00" in name or name.startswith("/") or
+                if (not name or "\x00" in name or name.startswith("/") or
                         PurePosixPath(name).is_absolute() or
                         any(part in (".", "..", "") for part in raw_parts) or
                         re.match(r"^[A-Za-z]:", name)):
