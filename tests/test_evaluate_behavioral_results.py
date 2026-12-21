@@ -19,6 +19,12 @@ def complete_data():
     return {"results": results}
 
 class EvaluatorTests(unittest.TestCase):
+    def test_catalog_drives_required_cases_and_repeats(self):
+        self.assertEqual(len(MODULE.EXPECTED), 15)
+        self.assertIn("B15", MODULE.EXPECTED)
+        self.assertIn("B15", MODULE.REPEAT)
+        self.assertEqual(MODULE.REQUIRED_RUNS["B15"], {1, 2})
+
     def test_complete_battery_passes(self):
         code, lines = MODULE.evaluate(complete_data())
         self.assertEqual(code, 0)

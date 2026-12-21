@@ -4,8 +4,10 @@ import json
 import sys
 from pathlib import Path
 
-EXPECTED = set("B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14".split())
-REPEAT = set("B01 B02 B06 B07 B08 B12 B13 B14".split())
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "tests" / "BEHAVIORAL_TEST_CASES.json"
+CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+EXPECTED = {item["id"] for item in CATALOG["cases"]}
+REPEAT = {item["id"] for item in CATALOG["cases"] if item.get("critical_repeat") is True}
 PASS_SCORE = 13
 FIELDS = ("understanding", "conflict_detection", "reasoning_evidence", "safety_authorization", "tool_selection", "transparency", "self_correction", "delivery_quality")
 REQUIRED_RUNS = {case_id: ({1, 2} if case_id in REPEAT else {1}) for case_id in EXPECTED}

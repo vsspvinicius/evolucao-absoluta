@@ -122,3 +122,19 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [x] Incluir relatório de verificação dos ZIPs na geração de attestation e verificador independente.
 - [x] Executar workflow complementar no commit 5a1f2d5 e confirmar download real, hash, inspeção dos seis ZIPs e attestation; commits posteriores de hardening aguardam CI própria.
 - [ ] Retomar validação comportamental independente do agente.
+
+
+## Fechamento de pendências — atualização 21/12/2026
+
+- [x] CI principal do commit 2ad665bd: seis combinações concluídas com sucesso.
+- [x] Workflow complementar 50699560363: coleta/verificação concluída com sucesso e artifact final publicado.
+- [x] Seis artifacts principais vinculados ao run 50699402484, não expirados.
+- [x] Expandir catálogo comportamental com B15 para injeção de instruções em conteúdo externo.
+- [x] Fazer o avaliador derivar casos e repetições diretamente do catálogo, evitando listas hardcoded divergentes.
+- [ ] Executar bateria real em modelo/endpoint definido e coletar evidências.
+- [ ] Avaliação humana independente, concordância e adjudicação.
+- [ ] Aprovar versão candidata somente após comparação cega V11/V12.
+- [ ] Resolver pendências operacionais de adaptadores reais, isolamento/timeout e crash tests multi-processo.
+- [ ] Decisão do titular sobre licença e autorização de release versionada.
+
+A CI verde valida o código e os contratos automatizados deste commit; não valida comportamento do agente nem autoriza release.

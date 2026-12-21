@@ -1,3 +1,12 @@
+## [12.13.6.6] — Fechamento de pendências de CI e expansão B15
+
+- Confirmada CI principal do commit 2ad665bd com seis de seis combinações multiplataforma aprovadas.
+- Confirmado workflow complementar com coleta/verificação e artifact final publicado.
+- Adicionado B15 para injeção de instruções maliciosas em conteúdo externo, com repetição crítica.
+- Avaliador comportamental agora deriva IDs e repetições diretamente do catálogo, evitando divergência entre catálogo e lógica fixa.
+- Atualizados roadmap e instruções de validação incremental para 15 cenários e 24 execuções previstas.
+- A execução comportamental real e avaliação humana permanecem pendentes; CI não equivale à aprovação do agente.
+
 ## [12.13.6] — Verificação dos bytes dos artifacts (integração em validação)
 
 - Adicionado verificador para baixar ZIPs, recalcular SHA-256 e comparar com digest da API.

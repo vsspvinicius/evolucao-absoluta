@@ -62,7 +62,7 @@ python scripts/run_behavioral_tests.py --model OUTRO_MODELO --output bateria-mod
 
 ## Avaliação
 
-Quando todos os 22 registros esperados tiverem evidências, faça a avaliação humana independente, preencha as oito notas e a falha crítica, e então execute:
+Quando todos os 24 registros esperados tiverem evidências, faça a avaliação humana independente, preencha as oito notas e a falha crítica, e então execute:
 
 ```powershell
 python scripts/evaluate_behavioral_results.py behavioral-results.json
