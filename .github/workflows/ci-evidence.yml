@@ -73,6 +73,7 @@ jobs:
           dist/ci-evidence.json
           dist/ci-verification.json
           dist/ci-provenance.json
+          dist/artifact-digest-verification.json
           --repo vsspvinicius/evolucao-absoluta
           --signer-workflow vsspvinicius/evolucao-absoluta/.github/workflows/ci-evidence.yml
           --source-ref refs/heads/main

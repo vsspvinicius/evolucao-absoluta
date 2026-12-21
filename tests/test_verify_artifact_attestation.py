@@ -36,6 +36,7 @@ class AttestationVerifierTests(unittest.TestCase):
             self.assertIn("--signer-workflow", calls[1])
             self.assertIn("--source-ref", calls[1])
             self.assertIn("--repo", calls[1])
+            self.assertEqual(len(calls), 2)
 
     def test_rejects_cli_older_than_security_floor(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -118,6 +118,7 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [x] Implementar download dos seis ZIPs e recálculo SHA-256 contra os digests da API.
 - [x] Restringir redirects HTTPS e remover credenciais dos redirecionamentos.
 - [x] Inspecionar ZIP sem extração, com limites e bloqueio de traversal/symlink.
-- [ ] Integrar relatório ao registro de proveniência e attestation.
-- [ ] Executar testes e validar CI real.
+- [x] Integrar relatório ao registro de proveniência, conferir run/commit/IDs/digests e incluir o hash no registro.
+- [x] Incluir relatório de verificação dos ZIPs na geração de attestation e verificador independente.
+- [ ] Executar workflow complementar e confirmar download real, hash, inspeção dos seis ZIPs e attestation.
 - [ ] Retomar validação comportamental independente do agente.

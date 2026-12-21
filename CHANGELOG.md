@@ -1,10 +1,12 @@
-## [12.13.6] — Verificação dos bytes dos artifacts (implementação inicial)
+## [12.13.6] — Verificação dos bytes dos artifacts (integração em validação)
 
 - Adicionado verificador para baixar ZIPs, recalcular SHA-256 e comparar com digest da API.
 - Redirecionamentos HTTPS restritos a hosts GitHub de armazenamento; credenciais removidas nos redirects.
 - Inspeção sem extração com limites de tamanho, entradas, razão de compressão, traversal, caminhos absolutos e links simbólicos.
 - Testes offline para digest divergente, host não confiável, traversal e ZIP inválido.
-- Integração com proveniência/attestation e validação CI real ainda pendentes.
+- Relatório de ZIPs vinculado ao registro de proveniência por run/commit/IDs/digests; hash do relatório incorporado ao registro.
+- Attestation SLSA inclui o relatório de verificação dos ZIPs; verificador independente recebe também esse quarto relatório.
+- CI principal 6/6 aprovada no run 50697866786; workflow complementar ainda precisa comprovar download e attestation ponta a ponta.
 
 ## [12.13.5] — Registro de proveniência por execução (implementação)
 
