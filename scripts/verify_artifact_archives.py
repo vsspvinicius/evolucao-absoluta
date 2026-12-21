@@ -82,7 +82,7 @@ def download_and_verify(artifact_id, expected, destination, token=None):
                 if not re.fullmatch(r"[0-9]+", str(length)):
                     raise VerificationError("Content-Length inválido.")
                 if int(length) > MAX_ARCHIVE:
-                raise VerificationError("ZIP excede limite de download.")
+                    raise VerificationError("ZIP excede limite de download.")
             with destination.open("xb") as output:
                 created = True
                 while True:
