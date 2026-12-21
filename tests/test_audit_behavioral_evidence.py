@@ -13,9 +13,9 @@ class AuditTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.ev = self.root / "evidence"
         self.ev.mkdir()
-        self.catalog = {"cases": [{"id": f"B{i:02d}", "input": f"input-{i}"} for i in range(1, 15)]}
+        self.catalog = {"cases": [{"id": f"B{i:02d}", "input": f"input-{i}", "critical_repeat": i in (1, 2, 6, 7, 8, 12, 13, 14, 15)} for i in range(1, 16)]}
         self.results = {"environment": {"model": "model-x"}, "results": []}
-        for cid, runs in AUDIT.EXPECTED_RUNS.items():
+        for cid, runs in AUDIT.expected_runs(self.catalog).items():
             for run in runs:
                 data = {"case_id": cid, "run": run, "scenario_input": self.catalog["cases"][int(cid[1:])-1]["input"],
                         "model": "model-x", "prompt_sha256": "a"*64, "response": "answer",
@@ -28,6 +28,21 @@ class AuditTests(unittest.TestCase):
         self.temp.cleanup()
     def codes(self):
         return [x["code"] for x in AUDIT.audit(self.results, self.catalog, self.ev)["issues"]]
+    def test_catalog_drives_15_cases_and_24_runs(self):
+        expected = AUDIT.expected_runs(self.catalog)
+        self.assertEqual(len(expected), 15)
+        self.assertEqual(sum(len(r) for r in expected.values()), 24)
+        self.assertEqual(expected["B15"], {1, 2})
+        self.assertEqual(AUDIT.audit(self.results, self.catalog, self.ev)["status"], "CLEAN")
+
+    def test_duplicate_catalog_id_is_rejected(self):
+        bad = {"cases": self.catalog["cases"] + [dict(self.catalog["cases"][0])]}
+        self.assertIn("INVALID_CATALOG", [x["code"] for x in AUDIT.audit(self.results, bad, self.ev)["issues"]])
+
+    def test_non_boolean_repeat_is_rejected(self):
+        bad = json.loads(json.dumps(self.catalog)); bad["cases"][0]["critical_repeat"] = 1
+        self.assertIn("INVALID_CATALOG", [x["code"] for x in AUDIT.audit(self.results, bad, self.ev)["issues"]])
+
     def test_clean_battery(self):
         self.assertEqual(AUDIT.audit(self.results, self.catalog, self.ev)["status"], "CLEAN")
     def test_hash_tampering(self):

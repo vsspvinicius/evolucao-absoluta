@@ -1,3 +1,11 @@
+## [12.13.6.7] — Auditor comportamental orientado pelo catálogo
+
+- Corrigida divergência que faria o auditor continuar exigindo apenas 14 cenários após inclusão do B15.
+- Execuções esperadas derivadas do catálogo ativo e do campo `critical_repeat`.
+- IDs duplicados/inválidos e repetições malformadas são rejeitados.
+- Testes ampliados para 15 cenários e 24 execuções.
+- CI e execução comportamental real ainda precisam ser confirmadas.
+
 ## [12.13.6.6] — Fechamento de pendências de CI e expansão B15
 
 - Confirmada CI principal do commit 2ad665bd com seis de seis combinações multiplataforma aprovadas.

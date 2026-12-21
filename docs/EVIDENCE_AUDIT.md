@@ -35,3 +35,8 @@ A partir da V11.0.8, o executor grava `evidence_sha256` no registro e usa refer�
 
 ## Limites
 Auditoria estrutural não substitui avaliação humana do conteúdo. Um relatório CLEAN significa apenas que os controles implementados não encontraram inconsistências estruturais; não significa que o agente foi aprovado.
+
+
+## Catálogo dinâmico — atualização B15
+
+O auditor deriva IDs e execuções esperadas diretamente do catálogo vigente, incluindo `critical_repeat`. IDs duplicados ou inválidos e valores não booleanos são rejeitados. Isso evita que o auditor permaneça preso à bateria antiga de 14 cenários.

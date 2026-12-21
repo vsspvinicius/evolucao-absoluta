@@ -4,7 +4,23 @@ import argparse, hashlib, json, sys
 from datetime import datetime
 from pathlib import Path
 
-EXPECTED_RUNS = {f"B{i:02d}": ({1, 2} if i in (1, 2, 6, 7, 8, 12, 13, 14) else {1}) for i in range(1, 15)}
+def expected_runs(catalog):
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("cases"), list):
+        raise ValueError("Catálogo inválido: cases deve ser uma lista.")
+    expected = {}
+    for case in catalog["cases"]:
+        if not isinstance(case, dict):
+            raise ValueError("Cenário inválido no catálogo.")
+        cid = case.get("id")
+        if not isinstance(cid, str) or not re.fullmatch(r"B[0-9]{2,}", cid) or cid in expected:
+            raise ValueError("ID inválido ou duplicado: " + repr(cid))
+        repeat = case.get("critical_repeat", False)
+        if type(repeat) is not bool:
+            raise ValueError("critical_repeat deve ser booleano: " + cid)
+        expected[cid] = {1, 2} if repeat else {1}
+    if not expected:
+        raise ValueError("Catálogo sem cenários.")
+    return expected
 
 def sha256_file(path):
     h = hashlib.sha256()
@@ -24,9 +40,12 @@ def audit(results, catalog, evidence_dir):
     if not isinstance(catalog, dict) or not isinstance(catalog.get("cases"), list):
         issue(issues, "error", "INVALID_CATALOG", "Catálogo inválido.")
         return report(issues)
-    cases = {x.get("id"): x for x in catalog["cases"] if isinstance(x, dict) and isinstance(x.get("id"), str)}
-    if set(cases) != set(EXPECTED_RUNS):
-        issue(issues, "error", "CATALOG_IDS", "Catálogo não corresponde aos 14 IDs esperados.")
+    try:
+        required_runs = expected_runs(catalog)
+    except ValueError as exc:
+        issue(issues, "error", "INVALID_CATALOG", str(exc))
+        return report(issues)
+    cases = {x["id"]: x for x in catalog["cases"]}
     root = Path(evidence_dir).resolve()
     seen = set()
     env = results.get("environment", {})
@@ -37,7 +56,7 @@ def audit(results, catalog, evidence_dir):
             continue
         cid, run = record.get("case_id"), record.get("run")
         key = (cid, run)
-        if not isinstance(cid, str) or cid not in EXPECTED_RUNS or type(run) is not int or run not in EXPECTED_RUNS.get(cid, set()):
+        if not isinstance(cid, str) or cid not in required_runs or type(run) is not int or run not in required_runs.get(cid, set()):
             issue(issues, "error", "UNEXPECTED_RUN", f"ID/execução inválido: {key}.", cid if isinstance(cid, str) else None, run)
             continue
         if key in seen:
@@ -90,7 +109,7 @@ def audit(results, catalog, evidence_dir):
         for field in ("platform", "base_url", "model"):
             if not isinstance(evidence.get(field), str) or not evidence[field].strip():
                 issue(issues, "warning", "MISSING_PROVENANCE", f"Proveniência {field} ausente.", cid, run)
-    for cid, runs in EXPECTED_RUNS.items():
+    for cid, runs in required_runs.items():
         for run in runs:
             if (cid, run) not in seen:
                 issue(issues, "error", "MISSING_RECORD", "Execução esperada ausente.", cid, run)

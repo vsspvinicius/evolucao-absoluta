@@ -138,3 +138,10 @@ Detalhes da V12.11 inicial: `docs/V12_11_RESILIENCE.md`.
 - [ ] Decisão do titular sobre licença e autorização de release versionada.
 
 A CI verde valida o código e os contratos automatizados deste commit; não valida comportamento do agente nem autoriza release.
+
+
+## Correção de consistência do laboratório — B15
+- [x] Auditor de evidências deriva cenários e repetições do catálogo ativo.
+- [x] Testes para 15 cenários e 24 execuções, IDs duplicados e configuração inválida.
+- [ ] Validar CI desta atualização.
+- [ ] Capturar e avaliar evidências comportamentais reais.
