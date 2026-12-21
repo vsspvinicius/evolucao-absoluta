@@ -64,9 +64,17 @@ def build_record(evidence, verification, evidence_file, verification_file, artif
         expected = {item["id"]: item["digest"] for item in artifacts}
         seen = set()
         for item in verified_archives:
-            if not isinstance(item, dict) or item.get("artifact_id") not in expected or item.get("artifact_id") in seen or item.get("sha256") != expected[item.get("artifact_id")]:
+            if not isinstance(item, dict):
+                raise ValueError("Entrada de ZIP verificado malformada.")
+            artifact_id = item.get("artifact_id")
+            archive_digest = item.get("sha256")
+            if not isinstance(artifact_id, int) or isinstance(artifact_id, bool) or artifact_id <= 0:
+                raise ValueError("ID do ZIP verificado inválido.")
+            if not isinstance(archive_digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", archive_digest):
+                raise ValueError("Digest do ZIP verificado inválido.")
+            if artifact_id not in expected or artifact_id in seen or archive_digest != expected[artifact_id]:
                 raise ValueError("ZIP verificado não corresponde ao artifact coletado.")
-            seen.add(item["artifact_id"])
+            seen.add(artifact_id)
         if len(seen) != 6 or not artifact_verification_file:
             raise ValueError("Relatório de ZIPs incompleto ou sem arquivo de origem.")
         archive_report = {"status": "ARTIFACT_ARCHIVES_VERIFIED", "sha256": file_hash(artifact_verification_file)}

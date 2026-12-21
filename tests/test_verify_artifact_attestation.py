@@ -38,6 +38,19 @@ class AttestationVerifierTests(unittest.TestCase):
             self.assertIn("--repo", calls[1])
             self.assertEqual(len(calls), 2)
 
+    def test_verifies_every_report_in_the_bundle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            files = []
+            for index in range(4):
+                path = Path(folder) / f"report-{index}.json"
+                path.write_text("{}", encoding="utf-8")
+                files.append(path)
+            runner, calls = self.fake_runner()
+            report = verify_artifact_attestations(files, run=runner)
+            self.assertEqual(len(report["verified_artifacts"]), 4)
+            self.assertEqual(len(calls), 5)
+            self.assertEqual([Path(call[3]).name for call in calls[1:]], [p.name for p in files])
+
     def test_rejects_cli_older_than_security_floor(self):
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder) / "report.json"

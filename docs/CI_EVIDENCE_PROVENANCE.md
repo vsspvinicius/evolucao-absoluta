@@ -40,3 +40,8 @@ python scripts/verify_artifact_attestation.py dist/ci-evidence.json dist/ci-veri
 ```
 
 O usuário precisa estar autenticado no GitHub CLI e ter acesso de leitura às attestations. O script nunca recebe token como argumento nem o grava no relatório.
+
+
+### Validação reforçada do relatório de ZIPs
+
+O registro rejeita IDs booleanos ou inválidos, digests ausentes/malformados, IDs duplicados, artifacts fora da execução e qualquer divergência entre o SHA-256 recalculado e o digest publicado pela API. O teste do verificador de attestations confirma que cada relatório do pacote (incluindo o relatório dos ZIPs) é submetido individualmente à verificação de identidade e assinatura.

@@ -162,3 +162,10 @@
 - Repetição com a mesma chave de idempotência é recusada.
 - Corrigida asserção de contagem do ledger após a inclusão de `execution_started`.
 - CI pendente.
+
+
+### V12.13.6 — endurecimento de proveniência
+
+- Rejeita IDs booleanos/ inválidos e digests malformados no relatório de verificação dos ZIPs.
+- Adiciona testes para IDs e digests adulterados e confirma que os quatro relatórios são verificados individualmente por attestation.
+- A CI do commit anterior permanece pendente; estes testes ainda dependem de execução para serem considerados validados.

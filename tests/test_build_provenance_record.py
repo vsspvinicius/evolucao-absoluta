@@ -66,6 +66,24 @@ class ProvenanceRecordTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE.build_record(self.evidence,self.verification,self.evidence_file,self.verification_file,archive,archive_file)
 
+    def test_rejects_boolean_archive_artifact_id(self):
+        archive_file = Path(self.tmp.name) / "archives.json"
+        archive_file.write_text("{}", encoding="utf-8")
+        archive = {"status":"ARTIFACT_ARCHIVES_VERIFIED","repository":MODULE.REPOSITORY,"run_id":99,"commit_sha":"a"*40,
+                   "verified_artifacts":[{"artifact_id":i,"sha256":"sha256:"+format(i,"064x")} for i in range(1,7)]}
+        archive["verified_artifacts"][0]["artifact_id"] = True
+        with self.assertRaises(ValueError):
+            MODULE.build_record(self.evidence,self.verification,self.evidence_file,self.verification_file,archive,archive_file)
+
+    def test_rejects_malformed_archive_digest(self):
+        archive_file = Path(self.tmp.name) / "archives.json"
+        archive_file.write_text("{}", encoding="utf-8")
+        archive = {"status":"ARTIFACT_ARCHIVES_VERIFIED","repository":MODULE.REPOSITORY,"run_id":99,"commit_sha":"a"*40,
+                   "verified_artifacts":[{"artifact_id":i,"sha256":"sha256:"+format(i,"064x")} for i in range(1,7)]}
+        archive["verified_artifacts"][0]["sha256"] = "not-a-digest"
+        with self.assertRaises(ValueError):
+            MODULE.build_record(self.evidence,self.verification,self.evidence_file,self.verification_file,archive,archive_file)
+
     def test_rejects_mismatched_commit(self):
         self.verification["commit_sha"] = "b" * 40
         with self.assertRaises(ValueError):
