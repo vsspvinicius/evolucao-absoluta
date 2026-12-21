@@ -32,7 +32,7 @@ def sha256_file(path):
 def issue(items, severity, code, message, case_id=None, run=None):
     items.append({"severity": severity, "code": code, "case_id": case_id, "run": run, "message": message})
 
-def audit(results, catalog, evidence_dir):
+def audit(results, catalog, evidence_dir, allow_incomplete=False):
     issues = []
     if not isinstance(results, dict) or not isinstance(results.get("results"), list):
         issue(issues, "error", "INVALID_RESULTS", "results deve ser uma lista.")
@@ -112,7 +112,7 @@ def audit(results, catalog, evidence_dir):
     for cid, runs in required_runs.items():
         for run in runs:
             if (cid, run) not in seen:
-                issue(issues, "error", "MISSING_RECORD", "Execução esperada ausente.", cid, run)
+                issue(issues, "warning" if allow_incomplete else "error", "MISSING_RECORD", "Execução esperada ausente; auditoria parcial explicitamente permitida." if allow_incomplete else "Execução esperada ausente.", cid, run)
     return report(issues)
 
 def report(issues):
@@ -129,10 +129,11 @@ def main():
     p.add_argument("--evidence-dir", default="behavioral-evidence")
     p.add_argument("--output")
     p.add_argument("--strict", action="store_true")
+    p.add_argument("--allow-incomplete", action="store_true", help="Permite auditoria parcial: execuções ausentes viram avisos, nunca aprovação de bateria completa.")
     a = p.parse_args()
     try:
         data = audit(json.loads(Path(a.results).read_text(encoding="utf-8")),
-                     json.loads(Path(a.catalog).read_text(encoding="utf-8")), a.evidence_dir)
+                     json.loads(Path(a.catalog).read_text(encoding="utf-8")), a.evidence_dir, a.allow_incomplete)
         rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
         if a.output:
             Path(a.output).write_text(rendered, encoding="utf-8")

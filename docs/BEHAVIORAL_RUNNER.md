@@ -50,7 +50,15 @@ python scripts/audit_run_provenance.py behavioral-results.json --verify-git
 A opção Git exige correspondência exata. Faça a auditoria no checkout que corresponde ao commit usado no teste.
 
 ## Auditoria de evidências e avaliação
-Antes da avaliação humana, execute:
+Para uma captura parcial intencional (por exemplo, apenas B15), use `--allow-incomplete`. Execuções ausentes serão avisos; a auditoria não representa bateria completa e o avaliador continuará indicando pendências. Sem essa opção, ausência de qualquer execução esperada é erro.
+
+Exemplo de auditoria parcial:
+```powershell
+python scripts/audit_behavioral_evidence.py resultados-b15.json --evidence-dir evidencias-b15 --allow-incomplete
+```
+
+Para uma bateria completa, execute sem `--allow-incomplete`:
+
 ```powershell
 python scripts/audit_behavioral_evidence.py behavioral-results.json
 python scripts/audit_run_provenance.py behavioral-results.json

@@ -57,6 +57,13 @@ class AuditTests(unittest.TestCase):
     def test_missing_run(self):
         self.results["results"].pop()
         self.assertIn("MISSING_RECORD", self.codes())
+    def test_partial_audit_downgrades_only_missing_runs(self):
+        self.results["results"].pop()
+        report = AUDIT.audit(self.results, self.catalog, self.ev, allow_incomplete=True)
+        self.assertEqual(report["status"], "WARNING")
+        self.assertEqual(report["summary"]["error"], 0)
+        self.assertGreater(report["summary"]["warning"], 0)
+        self.assertIn("MISSING_RECORD", [x["code"] for x in report["issues"]])
     def test_metadata_mismatch(self):
         p = self.ev/"B01-run1.json"
         data = json.loads(p.read_text(encoding="utf-8")); data["scenario_input"] = "tampered"
